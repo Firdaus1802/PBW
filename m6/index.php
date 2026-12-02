@@ -1190,17 +1190,17 @@ try {
                         <h5 class="fw-bold mb-0" style="letter-spacing: -0.3px;">Laporan Kas</h5>
                         <small class="text-secondary" style="font-size: 11.5px;">Rekapitulasi per <?= tgl_indo(date('Y-m-d')) ?></small>
                     </div>
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <select id="mobExportPeriode" class="ios-select form-select-sm py-1 px-2 flex-grow-1 flex-sm-grow-0" style="font-size: 11.5px; border-radius: 9px; width: auto; min-width: 100px;" onchange="document.getElementById('mobExportExcelLink').href='<?= base_url('export_excel.php') ?>?periode=' + this.value;">
+                    <div class="d-flex align-items-center gap-2">
+                        <select id="mobExportPeriode" class="ios-select form-select-sm px-2 flex-grow-1" style="font-size: 12px; border-radius: 10px; height: 36px; min-width: 95px;" onchange="document.getElementById('mobExportExcelLink').href='<?= base_url('export_excel.php') ?>?periode=' + this.value;">
                             <option value="semua">Semua</option>
                             <option value="bulan_ini">Bulan Ini</option>
                             <option value="bulan_lalu">Bulan Lalu</option>
                             <option value="7_hari">7 Hari</option>
                         </select>
-                        <a id="mobExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm py-1.5 px-2.5 d-flex align-items-center gap-1" title="Unduh File Excel" style="font-size: 12px; border-radius: 9px;">
-                            <i class="bi bi-file-earmark-excel text-success"></i> Excel
+                        <a id="mobExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm px-3 d-flex align-items-center gap-1" title="Unduh File Excel" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
+                            <i class="bi bi-file-earmark-excel"></i> Excel
                         </a>
-                        <button onclick="window.print()" class="btn btn-ios-primary btn-sm py-1.5 px-3 d-flex align-items-center gap-1" style="font-size: 12px; border-radius: 9px;">
+                        <button onclick="window.print()" class="btn btn-ios-primary btn-sm px-3 d-flex align-items-center gap-1" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
                             <i class="bi bi-printer-fill"></i> Cetak PDF
                         </button>
                     </div>
