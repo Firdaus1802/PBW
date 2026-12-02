@@ -1711,34 +1711,34 @@ foreach ($kat_expenses as $ke) {
         <div class="my-3 flex-grow-1">
             <div class="sidebar-heading">Menu Utama</div>
             
-            <a href="#overviewSection" class="nav-link active">
+            <a href="#overviewSection" class="nav-link active" title="Dashboard Overview">
                 <i class="bi bi-speedometer2"></i>
                 <span>Dashboard Overview</span>
             </a>
-            <a href="#transaksiSection" class="nav-link">
+            <a href="#transaksiSection" class="nav-link" title="Riwayat Transaksi">
                 <i class="bi bi-receipt"></i>
                 <span>Riwayat Transaksi</span>
             </a>
-            <a href="#kategoriSection" class="nav-link">
+            <a href="#kategoriSection" class="nav-link" title="Master Kategori">
                 <i class="bi bi-tags"></i>
                 <span>Master Kategori</span>
             </a>
-            <a href="#laporanSection" class="nav-link">
+            <a href="#laporanSection" class="nav-link" title="Rekap Laporan Kas">
                 <i class="bi bi-file-earmark-text"></i>
                 <span>Rekap Laporan Kas</span>
             </a>
 
             <div class="sidebar-heading mt-4">Integrasi & Ekspor</div>
             
-            <a href="<?= base_url('export_excel.php') ?>" class="nav-link">
-                <i class="bi bi-file-earmark-excel text-success"></i>
+            <a href="<?= base_url('export_excel.php') ?>" class="nav-link" title="Unduh Excel (.xls)">
+                <i class="bi bi-file-earmark-excel"></i>
                 <span>Unduh Excel (.xls)</span>
             </a>
-            <a href="<?= base_url('export_json.php') ?>" class="nav-link">
-                <i class="bi bi-download text-info"></i>
+            <a href="<?= base_url('export_json.php') ?>" class="nav-link" title="Backup JSON">
+                <i class="bi bi-download"></i>
                 <span>Backup JSON</span>
             </a>
-            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#modalImportJson">
+            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#modalImportJson" title="Restore JSON">
                 <i class="bi bi-upload"></i>
                 <span>Restore JSON</span>
             </a>
@@ -1754,7 +1754,7 @@ foreach ($kat_expenses as $ke) {
             <div class="sidebar-heading mt-4">Versi Tampilan</div>
 
             <a href="<?= base_url('index.php?view=mobile') ?>" class="nav-link" title="Buka Versi Web Mobile">
-                <i class="bi bi-phone text-primary"></i>
+                <i class="bi bi-phone"></i>
                 <span>Mode Web Mobile</span>
             </a>
         </div>
@@ -2930,6 +2930,19 @@ foreach ($kat_expenses as $ke) {
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
         }
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                e.preventDefault();
+                toggleDesktopSidebar();
+            } else if (!isTyping && e.key === '[') {
+                toggleDesktopSidebar();
+            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+                const s = document.getElementById('topSearchInput');
+                if (s) { e.preventDefault(); s.focus(); }
+            }
+        });
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
@@ -2972,6 +2985,19 @@ foreach ($kat_expenses as $ke) {
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
         }
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                e.preventDefault();
+                toggleDesktopSidebar();
+            } else if (!isTyping && e.key === '[') {
+                toggleDesktopSidebar();
+            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+                const s = document.getElementById('topSearchInput');
+                if (s) { e.preventDefault(); s.focus(); }
+            }
+        });
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
@@ -3006,6 +3032,19 @@ foreach ($kat_expenses as $ke) {
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
         }
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                e.preventDefault();
+                toggleDesktopSidebar();
+            } else if (!isTyping && e.key === '[') {
+                toggleDesktopSidebar();
+            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+                const s = document.getElementById('topSearchInput');
+                if (s) { e.preventDefault(); s.focus(); }
+            }
+        });
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {

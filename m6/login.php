@@ -690,12 +690,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const isShown = pwInput.type === 'text';
             const isFocused = document.activeElement === pwInput;
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            const eyesUnder = document.getElementById('guyEyesUnder');
             if (isShown || isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
+                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(-6deg)';
+                if (eyesUnder) eyesUnder.style.opacity = '1';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
                 setPupils(-2, 0.5);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
+                if (eyesUnder) eyesUnder.style.opacity = '0';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
                 setPupils(0, 0);
             }
@@ -1087,6 +1090,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             border-color: rgba(250, 204, 21, 0.55);
             transform: scale(1.04);
         }
+        @keyframes authShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .auth-card .alert-danger {
+            animation: authShake 0.4s ease;
+        }
         .auth-btn-primary {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
         }
@@ -1234,6 +1245,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             background: rgba(15, 23, 42, 0.92);
             border-color: rgba(250, 204, 21, 0.55);
             transform: scale(1.04);
+        }
+        @keyframes authShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .auth-card .alert-danger {
+            animation: authShake 0.4s ease;
         }
         .auth-btn-primary {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
@@ -1608,10 +1627,6 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             <div class="auth-right" id="authShowcase">
                 <div class="auth-grid-bg"></div>
                 <div>
-                    <div id="statusIsland" class="ios-status-island">
-                        <span id="islandDot" style="width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; transition: background 0.3s ease;"></span>
-                        <span id="islandText">DompetKu Siap</span>
-                    </div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
@@ -1639,8 +1654,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
                                 <div style="width: 10px; height: 16px; border-radius: 6px 0 0 6px; background: #D99B72; margin-right: -4px;"></div>
                                 <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 12px 24px rgba(0,0,0,0.38), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                    <!-- Real Eyes Underneath (visible when sunglasses lift to peek) -->
-                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 10px; margin-top: 10px; margin-bottom: -14px; z-index: 1;">
+                                    <!-- Real Eyes Underneath (hidden until sunglasses lift to peek) -->
+                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 11px; margin-top: 10px; margin-bottom: -15px; z-index: 1; opacity: 0; transition: opacity 0.2s ease;">
                                         <div style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
                                             <div id="pupilLeft" style="width: 5.5px; height: 5.5px; border-radius: 50%; background: #0F172A; position: relative; transition: transform 0.1s ease-out;">
                                                 <div style="width: 2px; height: 2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1px;"></div>
@@ -1652,36 +1667,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- Classy Aviator / Clubmaster Sunglasses (lifts up when peeking) -->
-                                    <div id="guySunglasses" style="position: relative; z-index: 2; margin-top: 1px; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
-                                        <svg viewBox="0 0 64 24" width="54" height="20" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45)); overflow: visible;">
-                                            <defs>
-                                                <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                    <stop offset="0%" stop-color="#334155"/>
-                                                    <stop offset="50%" stop-color="#0F172A"/>
-                                                    <stop offset="100%" stop-color="#020617"/>
-                                                </linearGradient>
-                                                <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                    <stop offset="0%" stop-color="#FDE68A"/>
-                                                    <stop offset="50%" stop-color="#D97706"/>
-                                                    <stop offset="100%" stop-color="#FDE68A"/>
-                                                </linearGradient>
-                                                <clipPath id="aviatorClip">
-                                                    <path d="M5 4 C10 2 22 2 27 5 C28 11 26 19 18 20 C9 20 5 14 5 4 Z"/>
-                                                    <path d="M37 5 C42 2 54 2 59 4 C59 14 55 20 46 20 C38 19 36 11 37 5 Z"/>
-                                                </clipPath>
-                                            </defs>
-                                            <!-- Metallic Gold Bridge & Browline -->
-                                            <path d="M27 5 Q32 3 37 5" stroke="url(#goldFrame)" stroke-width="1.8" fill="none"/>
-                                            <path d="M24 3 Q32 1.5 40 3" stroke="url(#goldFrame)" stroke-width="1.1" fill="none"/>
-                                            <!-- Left & Right Aviator Lenses -->
-                                            <path d="M5 4 C10 2 22 2 27 5 C28 11 26 19 18 20 C9 20 5 14 5 4 Z" fill="url(#lensGrad)" stroke="url(#goldFrame)" stroke-width="1.4"/>
-                                            <path d="M37 5 C42 2 54 2 59 4 C59 14 55 20 46 20 C38 19 36 11 37 5 Z" fill="url(#lensGrad)" stroke="url(#goldFrame)" stroke-width="1.4"/>
-                                            <!-- Specular Glint -->
-                                            <g clip-path="url(#aviatorClip)">
-                                                <rect class="guy-glint" x="-16" y="0" width="12" height="24" fill="rgba(255,255,255,0.75)" transform="skewX(-22)" style="transition: transform 0.5s ease;"/>
-                                            </g>
-                                        </svg>
+                                    <!-- Sleek Big Matte-Black Rectangular Sunglasses -->
+                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 2px; margin-top: 0px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
+                                        <div style="width: 24px; height: 15px; border-radius: 5px; background: linear-gradient(145deg, #1E293B 0%, #020617 100%); border: 1.8px solid #020617; box-shadow: 0 4px 10px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 24px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
+                                        </div>
+                                        <div style="width: 5px; height: 3px; background: #020617; border-radius: 2px; margin-top: -4px;"></div>
+                                        <div style="width: 24px; height: 15px; border-radius: 5px; background: linear-gradient(145deg, #1E293B 0%, #020617 100%); border: 1.8px solid #020617; box-shadow: 0 4px 10px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 24px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
+                                        </div>
                                     </div>
                                     <!-- Subtle Nose -->
                                     <div style="width: 4px; height: 6px; border-right: 1.5px solid rgba(140,74,47,0.35); border-bottom: 1.5px solid rgba(140,74,47,0.35); border-radius: 0 0 3px 0; margin-top: 2px;"></div>
@@ -1966,12 +1960,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const isShown = pwInput.type === 'text';
             const isFocused = document.activeElement === pwInput;
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            const eyesUnder = document.getElementById('guyEyesUnder');
             if (isShown || isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
+                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(-6deg)';
+                if (eyesUnder) eyesUnder.style.opacity = '1';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
                 setPupils(-2, 0.5);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
+                if (eyesUnder) eyesUnder.style.opacity = '0';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
                 setPupils(0, 0);
             }

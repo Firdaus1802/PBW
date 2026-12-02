@@ -644,6 +644,23 @@ try {
             .table-title-text { color: #000 !important; }
             .table-date-text { color: #333 !important; }
         }
+        .artosku-subcard, .ios-list-row {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+        }
+        .artosku-subcard:active, .ios-list-row:active {
+            transform: scale(0.975);
+        }
+        .ios-bottom-dock, .ios-tab-bar {
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+        }
+        .alert {
+            background: var(--boss-card-bg) !important;
+            color: var(--boss-text-primary) !important;
+            border: 1px solid var(--boss-border) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
+        }
+        .alert .btn-close:focus { box-shadow: none !important; }
     </style>
 </head>
 <body>

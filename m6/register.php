@@ -446,6 +446,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             window.location.replace("<?= $target_url ?>");
         }, 2100);
     </script>
+    <script>
+    (function() {
+        const p1 = document.getElementById('inputPassword');
+        const p2 = document.getElementById('inputConfirmPassword');
+        const sTxt = document.getElementById('pwStrengthText');
+        const mTxt = document.getElementById('pwMatchText');
+        if (p1 && sTxt) {
+            p1.addEventListener('input', () => {
+                const v = p1.value;
+                if (!v) { sTxt.textContent = ''; return; }
+                let score = 0;
+                if (v.length >= 6) score++;
+                if (v.length >= 10) score++;
+                if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+                if (score <= 1) { sTxt.textContent = 'Kekuatan: Lemah'; sTxt.style.color = '#DC2626'; }
+                else if (score === 2) { sTxt.textContent = 'Kekuatan: Sedang'; sTxt.style.color = '#D97706'; }
+                else { sTxt.textContent = 'Kekuatan: Kuat'; sTxt.style.color = '#059669'; }
+            });
+        }
+        function checkMatch() {
+            if (!p1 || !p2 || !mTxt) return;
+            if (!p2.value) { mTxt.textContent = ''; return; }
+            if (p1.value === p2.value) { mTxt.textContent = 'Kata sandi cocok'; mTxt.style.color = '#059669'; }
+            else { mTxt.textContent = 'Kata sandi belum cocok'; mTxt.style.color = '#DC2626'; }
+        }
+        if (p1 && p2) {
+            p1.addEventListener('input', checkMatch);
+            p2.addEventListener('input', checkMatch);
+        }
+    })();
+    </script>
 </body>
 </html>
 <?php
@@ -788,6 +819,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
                             <i class="bi bi-eye" id="toggleEyeIcon1"></i>
                         </button>
                     </div>
+                    <small id="pwStrengthText" class="d-block mt-1" style="font-size: 11px; color: var(--auth-text-muted);"></small>
                 </div>
 
                 <div class="mb-4">
@@ -798,6 +830,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
                             <i class="bi bi-eye" id="toggleEyeIcon2"></i>
                         </button>
                     </div>
+                    <small id="pwMatchText" class="d-block mt-1" style="font-size: 11px;"></small>
                 </div>
 
                 <button type="submit" class="btn-auth-primary">
@@ -855,6 +888,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             }
             triggerRegisterTransition();
         });
+    </script>
+    <script>
+    (function() {
+        const p1 = document.getElementById('inputPassword');
+        const p2 = document.getElementById('inputConfirmPassword');
+        const sTxt = document.getElementById('pwStrengthText');
+        const mTxt = document.getElementById('pwMatchText');
+        if (p1 && sTxt) {
+            p1.addEventListener('input', () => {
+                const v = p1.value;
+                if (!v) { sTxt.textContent = ''; return; }
+                let score = 0;
+                if (v.length >= 6) score++;
+                if (v.length >= 10) score++;
+                if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+                if (score <= 1) { sTxt.textContent = 'Kekuatan: Lemah'; sTxt.style.color = '#DC2626'; }
+                else if (score === 2) { sTxt.textContent = 'Kekuatan: Sedang'; sTxt.style.color = '#D97706'; }
+                else { sTxt.textContent = 'Kekuatan: Kuat'; sTxt.style.color = '#059669'; }
+            });
+        }
+        function checkMatch() {
+            if (!p1 || !p2 || !mTxt) return;
+            if (!p2.value) { mTxt.textContent = ''; return; }
+            if (p1.value === p2.value) { mTxt.textContent = 'Kata sandi cocok'; mTxt.style.color = '#059669'; }
+            else { mTxt.textContent = 'Kata sandi belum cocok'; mTxt.style.color = '#DC2626'; }
+        }
+        if (p1 && p2) {
+            p1.addEventListener('input', checkMatch);
+            p2.addEventListener('input', checkMatch);
+        }
+    })();
     </script>
 </body>
 </html>
