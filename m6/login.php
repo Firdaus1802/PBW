@@ -579,8 +579,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
         let cardPopped = false;
         let activeBillValue = 100000;
-        window.setBillAmount = function(val, grad, label) {
+        window.setBillAmount = function(val, grad, label, btnEl) {
             activeBillValue = val;
+            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.outline = 'none'; });
+            if (btnEl) btnEl.style.outline = '1.5px solid currentColor';
             coin.style.background = grad;
             const spans = coin.querySelectorAll('span');
             if (spans[1]) spans[1].textContent = label;
@@ -1641,9 +1643,9 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 <div class="d-flex align-items-center justify-content-between auth-right-footer" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
                     <span>DompetKu</span>
                     <div class="d-flex align-items-center gap-1">
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(56,189,248,0.18); color: inherit;" onclick="setBillAmount(50000, 'linear-gradient(135deg, #38BDF8 0%, #0284C7 55%, #075985 100%)', '50.000')">50K</button>
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(244,63,94,0.22); color: inherit;" onclick="setBillAmount(100000, 'linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%)', '100.000')">100K</button>
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(168,85,247,0.22); color: inherit;" onclick="setBillAmount(500000, 'linear-gradient(135deg, #C084FC 0%, #9333EA 55%, #581C87 100%)', '500.000')">500K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: rgba(56,189,248,0.18); color: inherit;" onclick="event.stopPropagation(); setBillAmount(50000, 'linear-gradient(135deg, #38BDF8 0%, #0284C7 55%, #075985 100%)', '50.000', this)">50K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn active" style="font-size: 10.5px; border-radius: 999px; background: rgba(244,63,94,0.28); color: inherit; outline: 1.5px solid rgba(244,63,94,0.6);" onclick="event.stopPropagation(); setBillAmount(100000, 'linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%)', '100.000', this)">100K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: rgba(168,85,247,0.18); color: inherit;" onclick="event.stopPropagation(); setBillAmount(500000, 'linear-gradient(135deg, #C084FC 0%, #9333EA 55%, #581C87 100%)', '500.000', this)">500K</button>
                     </div>
                 </div>
             </div>
@@ -1740,8 +1742,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
         let cardPopped = false;
         let activeBillValue = 100000;
-        window.setBillAmount = function(val, grad, label) {
+        window.setBillAmount = function(val, grad, label, btnEl) {
             activeBillValue = val;
+            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.outline = 'none'; });
+            if (btnEl) btnEl.style.outline = '1.5px solid currentColor';
             coin.style.background = grad;
             const spans = coin.querySelectorAll('span');
             if (spans[1]) spans[1].textContent = label;
