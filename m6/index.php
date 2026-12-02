@@ -1141,11 +1141,8 @@ try {
                                         <?= htmlspecialchars($kat['nama_kategori']) ?>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="badge fw-semibold px-2 py-0.5" style="background: <?= $is_in ? 'rgba(48, 209, 88, 0.12)' : 'rgba(255, 69, 58, 0.12)' ?>; color: <?= $is_in ? 'var(--boss-green)' : 'var(--boss-red)' ?>; font-size: 10px; border-radius: 6px;">
-                                            <?= $kat['jenis'] ?>
-                                        </span>
                                         <span class="text-secondary" style="font-size: 11px;">
-                                            <?= $kat['total_trx'] ?> mutasi
+                                            <?= $kat['jenis'] ?> • <?= $kat['total_trx'] ?> mutasi
                                         </span>
                                     </div>
                                 </div>
