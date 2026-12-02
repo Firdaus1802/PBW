@@ -1512,7 +1512,7 @@ foreach ($kat_expenses as $ke) {
     <div class="apple-wallet-showcase">
         <div class="haptic-ring haptic-ring-1"></div>
         <div class="haptic-ring haptic-ring-2"></div>
-        <svg class="apple-wallet-svg" viewBox="0 0 120 120" width="108" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="apple-wallet-svg" viewBox="0 0 160 120" width="144" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="guyHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#1E293B"/>
@@ -1522,34 +1522,80 @@ foreach ($kat_expenses as $ke) {
                     <stop offset="0%" stop-color="#FDE6D2"/>
                     <stop offset="100%" stop-color="#F1C2A0"/>
                 </linearGradient>
-                <linearGradient id="guyCoin" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FDE68A"/>
-                    <stop offset="100%" stop-color="#D97706"/>
+                <linearGradient id="guyWallet" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#27272A"/>
+                    <stop offset="100%" stop-color="#09090B"/>
+                </linearGradient>
+                <linearGradient id="guyBill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FEF08A"/>
+                    <stop offset="100%" stop-color="#EAB308"/>
                 </linearGradient>
             </defs>
-            <!-- Shadow -->
-            <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(0,0,0,0.12)"/>
-            <!-- Torso / Hoodie -->
-            <path d="M26 104 C26 82 40 72 60 72 C80 72 94 82 94 104 Z" fill="url(#guyHoodie)"/>
-            <path d="M48 74 L60 88 L72 74" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Neck -->
-            <rect x="53" y="62" width="14" height="14" rx="5" fill="#E8B490"/>
-            <!-- Head -->
-            <rect x="38" y="24" width="44" height="44" rx="20" fill="url(#guySkin)"/>
-            <!-- Hair -->
-            <path d="M36 42 C36 24 46 16 62 16 C78 16 85 26 84 40 C80 31 70 28 58 29 C47 30 40 34 36 42 Z" fill="#111827"/>
-            <!-- Cool Sunglasses -->
-            <rect x="42" y="39" width="15" height="9" rx="3" fill="#0F172A"/>
-            <rect x="63" y="39" width="15" height="9" rx="3" fill="#0F172A"/>
-            <line x1="57" y1="42" x2="63" y2="42" stroke="#0F172A" stroke-width="2"/>
-            <line x1="45" y1="42" x2="50" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="66" y1="42" x2="71" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-            <!-- Smile -->
-            <path d="M54 55 Q60 60 66 55" stroke="#9A5B3C" stroke-width="2" stroke-linecap="round"/>
-            <!-- Floating Coin / Card -->
-            <g class="aw-money-item">
-                <circle cx="92" cy="30" r="12" fill="url(#guyCoin)" stroke="#FFFFFF" stroke-width="1.5"/>
-                <text x="92" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#78350F" text-anchor="middle">Rp</text>
+            <style>
+                @keyframes guyBounce {
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-2.5px); }
+                }
+                @keyframes armToss {
+                    0%, 100% { transform: rotate(0deg); }
+                    35% { transform: rotate(-18deg); }
+                    65% { transform: rotate(8deg); }
+                }
+                @keyframes billDrop {
+                    0% { transform: translate(0px, 0px) rotate(-12deg) scale(1); opacity: 0; }
+                    20% { transform: translate(6px, -10px) rotate(-6deg) scale(1); opacity: 1; }
+                    70% { transform: translate(32px, 14px) rotate(6deg) scale(0.92); opacity: 1; }
+                    100% { transform: translate(36px, 24px) rotate(0deg) scale(0.85); opacity: 0; }
+                }
+                @keyframes walletCatch {
+                    0%, 60%, 100% { transform: scale(1); }
+                    75% { transform: scale(1.06, 0.94); }
+                }
+                .anim-guy { animation: guyBounce 1.4s ease-in-out infinite; transform-origin: 48px 90px; }
+                .anim-arm { animation: armToss 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 64px 76px; }
+                .anim-bill { animation: billDrop 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 76px 52px; }
+                .anim-wallet { animation: walletCatch 1.4s ease-in-out infinite; transform-origin: 118px 86px; }
+            </style>
+            <!-- Ground Shadow -->
+            <ellipse cx="80" cy="110" rx="58" ry="6" fill="rgba(0,0,0,0.12)"/>
+
+            <!-- Stylish Guy -->
+            <g class="anim-guy">
+                <!-- Hoodie Torso -->
+                <path d="M20 106 C20 82 32 70 48 70 C64 70 76 82 76 106 Z" fill="url(#guyHoodie)"/>
+                <path d="M39 72 L48 84 L57 72" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Neck & Head -->
+                <rect x="42" y="60" width="12" height="12" rx="4" fill="#E8B490"/>
+                <rect x="30" y="26" width="36" height="38" rx="17" fill="url(#guySkin)"/>
+                <!-- Hair -->
+                <path d="M29 42 C29 26 37 18 50 18 C63 18 68 27 67 39 C63 31 55 29 45 30 C37 31 32 35 29 42 Z" fill="#111827"/>
+                <!-- Sunglasses -->
+                <rect x="34" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
+                <rect x="51" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
+                <line x1="47" y1="42" x2="51" y2="42" stroke="#0F172A" stroke-width="1.8"/>
+                <line x1="36" y1="42" x2="40" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="53" y1="42" x2="57" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+                <!-- Smirk -->
+                <path d="M44 54 Q49 58 55 53" stroke="#9A5B3C" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Arm tossing -->
+                <g class="anim-arm">
+                    <path d="M62 76 L80 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="81" cy="61" r="4.5" fill="#F1C2A0"/>
+                </g>
+            </g>
+
+            <!-- Floating Rp Bill/Card going into Wallet -->
+            <g class="anim-bill">
+                <rect x="70" y="42" width="24" height="15" rx="3" fill="url(#guyBill)" stroke="#FFFFFF" stroke-width="1.2"/>
+                <text x="82" y="53" font-family="-apple-system, sans-serif" font-size="8" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
+            </g>
+
+            <!-- Sleek Wallet -->
+            <g class="anim-wallet">
+                <rect x="96" y="68" width="44" height="34" rx="8" fill="url(#guyWallet)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+                <path d="M96 77 L140 77" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+                <rect x="126" y="81" width="16" height="8" rx="4" fill="#E2E8F0"/>
+                <circle cx="131" cy="85" r="1.5" fill="#0F172A"/>
             </g>
         </svg>
     </div>
