@@ -613,15 +613,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
                 const distToWallet = Math.hypot(svgX - 184, svgY - 124);
                 const flap = document.getElementById('walletFlap');
+                const grin = document.getElementById('lgGrin');
                 if (distToWallet < 46) {
                     wallet.style.transform = 'scale(1.08)';
                     if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
-                    mouth.setAttribute('d', 'M67 79 Q76 91 85 79');
+                    mouth.style.opacity = '0';
+                    if (grin) grin.style.opacity = '1';
                     sparkles.style.opacity = '1';
                 } else {
                     wallet.style.transform = 'scale(1)';
                     if (flap) flap.style.transform = 'rotateX(0deg)';
-                    mouth.setAttribute('d', 'M69 81 Q76 85 83 81');
+                    mouth.style.opacity = '1';
+                    if (grin) grin.style.opacity = '0';
                     sparkles.style.opacity = '0';
                 }
             }
@@ -1148,21 +1151,27 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <path d="M50 58 C50 38 61 30 76 30 C91 30 102 38 102 58 L100 76 C99 88 88 96 76 96 C64 96 53 88 52 76 Z" fill="url(#lgSkin)"/>
                             <!-- Nose bridge 3D shadow -->
                             <path d="M76 62 L75 72 L79 73" stroke="rgba(160,90,55,0.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- 3D Hair Volume -->
-                            <path d="M46 60 C44 33 58 20 77 20 C97 20 108 34 105 56 C100 42 88 37 72 39 C58 41 51 48 46 60 Z" fill="url(#lgHair)"/>
-                            <path d="M56 27 Q74 21 92 29" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Stylish Memoji-style Hair -->
+                            <path d="M47 58 C44 35 55 18 76 18 C97 18 108 33 105 56 C103 44 95 36 82 34 C69 32 56 38 47 58 Z" fill="url(#lgHair)"/>
+                            <path d="M62 22 C76 16 94 22 101 35 C90 27 74 26 62 22 Z" fill="#334155" opacity="0.55"/>
                             <!-- Eyebrows -->
-                            <path d="M58 55 Q65 51 71 54" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M81 54 Q87 51 94 55" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M58 54 Q65 50 71 53" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M81 53 Q87 50 94 54" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
                             <!-- 3D Glossy Eyes -->
-                            <ellipse cx="65" cy="64" rx="5.8" ry="6" fill="#FFFFFF"/>
-                            <ellipse cx="87" cy="64" rx="5.8" ry="6" fill="#FFFFFF"/>
-                            <circle id="eyeLeft" cx="65" cy="64" r="3.2" fill="#0F172A"/>
-                            <circle id="eyeRight" cx="87" cy="64" r="3.2" fill="#0F172A"/>
-                            <circle cx="63.5" cy="62" r="1.1" fill="#FFFFFF"/>
-                            <circle cx="85.5" cy="62" r="1.1" fill="#FFFFFF"/>
-                            <!-- Mouth -->
-                            <path id="lgMouth" d="M69 82 Q76 86 83 82" stroke="#8C4A2F" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="65" cy="63" rx="5.8" ry="6.2" fill="#FFFFFF"/>
+                            <ellipse cx="87" cy="63" rx="5.8" ry="6.2" fill="#FFFFFF"/>
+                            <circle id="eyeLeft" cx="65" cy="63" r="3.3" fill="#0F172A"/>
+                            <circle id="eyeRight" cx="87" cy="63" r="3.3" fill="#0F172A"/>
+                            <circle cx="63.5" cy="61" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="85.5" cy="61" r="1.2" fill="#FFFFFF"/>
+                            <!-- Neutral Smile -->
+                            <path id="lgMouth" d="M69 81 Q76 85 83 81" stroke="#8C4A2F" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            <!-- Happy White-Teeth Grin (shown when coin is near wallet) -->
+                            <g id="lgGrin" style="opacity: 0; transition: opacity 0.15s ease;">
+                                <path d="M66 78 Q76 77 86 78 C86 88 81 91 76 91 C71 91 66 88 66 78 Z" fill="#7F1D1D"/>
+                                <path d="M67 78.5 Q76 77.5 85 78.5 L84 82.5 Q76 83.5 68 82.5 Z" fill="#FFFFFF"/>
+                                <ellipse cx="76" cy="88" rx="5" ry="2.2" fill="#F87171"/>
+                            </g>
                         </g>
 
                         <!-- 3D Wallet with Opening Flap -->
@@ -1327,15 +1336,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
                 const distToWallet = Math.hypot(svgX - 184, svgY - 124);
                 const flap = document.getElementById('walletFlap');
+                const grin = document.getElementById('lgGrin');
                 if (distToWallet < 46) {
                     wallet.style.transform = 'scale(1.08)';
                     if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
-                    mouth.setAttribute('d', 'M67 79 Q76 91 85 79');
+                    mouth.style.opacity = '0';
+                    if (grin) grin.style.opacity = '1';
                     sparkles.style.opacity = '1';
                 } else {
                     wallet.style.transform = 'scale(1)';
                     if (flap) flap.style.transform = 'rotateX(0deg)';
-                    mouth.setAttribute('d', 'M69 81 Q76 85 83 81');
+                    mouth.style.opacity = '1';
+                    if (grin) grin.style.opacity = '0';
                     sparkles.style.opacity = '0';
                 }
             }
