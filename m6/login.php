@@ -581,7 +581,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         document.addEventListener('mousemove', (e) => {
             const rect = svg.getBoundingClientRect();
             const svgX = ((e.clientX - rect.left) / rect.width) * 240;
-            const svgY = ((e.clientY - rect.top) / rect.height) * 170;
+            const svgY = ((e.clientY - rect.top) / rect.height) * 175;
+
+            const scene = document.getElementById('scene3d');
+            if (scene) {
+                const rotY = Math.max(-14, Math.min(14, (svgX - 120) / 10));
+                const rotX = Math.max(-10, Math.min(10, -(svgY - 87) / 10));
+                scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            }
 
             const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
             const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
@@ -1088,18 +1095,25 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 220px;">
-                    <svg id="loginInteractiveSvg" viewBox="0 0 240 175" width="240" height="175" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 225px; perspective: 900px;">
+                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.15s ease-out; width: 250px; height: 185px; display: flex; align-items: center; justify-content: center;">
+                    <svg id="loginInteractiveSvg" viewBox="0 0 240 175" width="250" height="185" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible; transform: translateZ(20px);">
                         <defs>
                             <linearGradient id="lgHoodie" x1="15%" y1="0%" x2="85%" y2="100%">
-                                <stop offset="0%" stop-color="#475569"/>
-                                <stop offset="50%" stop-color="#334155"/>
+                                <stop offset="0%" stop-color="#64748B"/>
+                                <stop offset="45%" stop-color="#334155"/>
                                 <stop offset="100%" stop-color="#0F172A"/>
                             </linearGradient>
-                            <radialGradient id="lgSkin" cx="40%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#FFE8D6"/>
-                                <stop offset="65%" stop-color="#F1C2A0"/>
-                                <stop offset="100%" stop-color="#D99B72"/>
+                            <radialGradient id="lgSkin" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#FFF1E6"/>
+                                <stop offset="50%" stop-color="#F5C6A5"/>
+                                <stop offset="85%" stop-color="#D99B72"/>
+                                <stop offset="100%" stop-color="#B87650"/>
+                            </radialGradient>
+                            <radialGradient id="lgHair" cx="35%" cy="20%" r="75%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="55%" stop-color="#0F172A"/>
+                                <stop offset="100%" stop-color="#020617"/>
                             </radialGradient>
                             <radialGradient id="lgCoin" cx="35%" cy="30%" r="70%">
                                 <stop offset="0%" stop-color="#FEF9C3"/>
@@ -1107,46 +1121,55 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                 <stop offset="100%" stop-color="#B45309"/>
                             </radialGradient>
                             <linearGradient id="lgWalletBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#27272A"/>
-                                <stop offset="55%" stop-color="#18181B"/>
+                                <stop offset="0%" stop-color="#3F3F46"/>
+                                <stop offset="50%" stop-color="#18181B"/>
                                 <stop offset="100%" stop-color="#09090B"/>
                             </linearGradient>
-                            <filter id="lgShadow3d" x="-20%" y="-20%" width="140%" height="140%">
-                                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+                            <filter id="lgShadow3d" x="-25%" y="-25%" width="150%" height="150%">
+                                <feDropShadow dx="2" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.55"/>
                             </filter>
                         </defs>
-                        <!-- Shadow -->
-                        <ellipse cx="120" cy="162" rx="88" ry="7" fill="rgba(0,0,0,0.32)"/>
+                        <!-- Soft 3D Ground Shadow -->
+                        <ellipse cx="120" cy="164" rx="92" ry="8" fill="rgba(0,0,0,0.38)"/>
 
-                        <!-- Handsome 3D Character -->
+                        <!-- 3D Character -->
                         <g id="lgCharacter" filter="url(#lgShadow3d)">
-                            <!-- Jacket / Hoodie -->
-                            <path d="M34 158 C34 120 52 104 76 104 C100 104 118 120 118 158 Z" fill="url(#lgHoodie)"/>
-                            <path d="M64 106 L76 124 L88 106" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Neck -->
-                            <rect x="67" y="90" width="18" height="16" rx="6" fill="#D99B72"/>
-                            <!-- Face (3D shaded) -->
-                            <path d="M50 58 C50 40 61 32 76 32 C91 32 102 40 102 58 L100 76 C99 88 88 95 76 95 C64 95 53 88 52 76 Z" fill="url(#lgSkin)"/>
-                            <!-- Stylish Hair with highlight -->
-                            <path d="M47 58 C46 34 58 22 77 22 C96 22 106 34 104 54 C99 42 88 38 72 40 C59 42 52 48 47 58 Z" fill="#0F172A"/>
-                            <path d="M58 29 Q74 24 90 31" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Ears with inner depth -->
+                            <ellipse cx="50" cy="66" rx="5.5" ry="8" fill="#D99B72"/>
+                            <ellipse cx="102" cy="66" rx="5.5" ry="8" fill="#C6845C"/>
+                            <!-- Hoodie / Jacket with 3D rim -->
+                            <path d="M32 158 C32 118 51 102 76 102 C101 102 120 118 120 158 Z" fill="url(#lgHoodie)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                            <path d="M62 104 L76 128 L90 104" fill="#0F172A" opacity="0.45"/>
+                            <path d="M63 105 L76 126 L89 105" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Neck + chin shadow -->
+                            <rect x="67" y="88" width="18" height="18" rx="6" fill="#C6845C"/>
+                            <ellipse cx="76" cy="94" rx="10" ry="4" fill="rgba(0,0,0,0.2)"/>
+                            <!-- Face (3D volumetric shading) -->
+                            <path d="M50 58 C50 38 61 30 76 30 C91 30 102 38 102 58 L100 76 C99 88 88 96 76 96 C64 96 53 88 52 76 Z" fill="url(#lgSkin)"/>
+                            <!-- Nose bridge 3D shadow -->
+                            <path d="M76 62 L75 72 L79 73" stroke="rgba(160,90,55,0.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- 3D Hair Volume -->
+                            <path d="M46 60 C44 33 58 20 77 20 C97 20 108 34 105 56 C100 42 88 37 72 39 C58 41 51 48 46 60 Z" fill="url(#lgHair)"/>
+                            <path d="M56 27 Q74 21 92 29" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
                             <!-- Eyebrows -->
-                            <path d="M59 55 Q65 52 71 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M81 55 Q87 52 93 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Eyes -->
-                            <circle cx="65" cy="64" r="5.5" fill="#FFFFFF"/>
-                            <circle cx="87" cy="64" r="5.5" fill="#FFFFFF"/>
-                            <circle id="eyeLeft" cx="65" cy="64" r="3" fill="#0F172A"/>
-                            <circle id="eyeRight" cx="87" cy="64" r="3" fill="#0F172A"/>
+                            <path d="M58 55 Q65 51 71 54" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M81 54 Q87 51 94 55" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- 3D Glossy Eyes -->
+                            <ellipse cx="65" cy="64" rx="5.8" ry="6" fill="#FFFFFF"/>
+                            <ellipse cx="87" cy="64" rx="5.8" ry="6" fill="#FFFFFF"/>
+                            <circle id="eyeLeft" cx="65" cy="64" r="3.2" fill="#0F172A"/>
+                            <circle id="eyeRight" cx="87" cy="64" r="3.2" fill="#0F172A"/>
+                            <circle cx="63.5" cy="62" r="1.1" fill="#FFFFFF"/>
+                            <circle cx="85.5" cy="62" r="1.1" fill="#FFFFFF"/>
                             <!-- Mouth -->
-                            <path id="lgMouth" d="M69 81 Q76 85 83 81" stroke="#9A5B3C" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                            <path id="lgMouth" d="M69 82 Q76 86 83 82" stroke="#8C4A2F" stroke-width="2.4" stroke-linecap="round" fill="none"/>
                         </g>
 
                         <!-- 3D Wallet with Opening Flap -->
                         <g id="loginWallet" filter="url(#lgShadow3d)" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 132px;">
-                            <rect x="150" y="106" width="68" height="48" rx="10" fill="#18181B" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#3F3F46" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
-                            <rect x="150" y="118" width="68" height="36" rx="10" fill="url(#lgWalletBody)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                            <rect x="150" y="106" width="68" height="48" rx="11" fill="#18181B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#3F3F46" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
+                            <rect x="150" y="118" width="68" height="36" rx="11" fill="url(#lgWalletBody)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
                             <rect x="196" y="128" width="24" height="12" rx="6" fill="#E2E8F0"/>
                             <circle cx="203" cy="134" r="2" fill="#0F172A"/>
                         </g>
@@ -1157,7 +1180,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <path d="M140 90 L141.5 94 L145.5 95.5 L141.5 97 L140 101 L138.5 97 L134.5 95.5 L138.5 94 Z" fill="#FDE047"/>
                         </g>
 
-                        <!-- Connected 3D Arm (shoulder stays anchored at 100,122) -->
+                        <!-- Connected 3D Arm -->
                         <path id="lgArmPath" d="M100 122 Q115 110 130 82" stroke="url(#lgHoodie)" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#lgShadow3d)"/>
 
                         <!-- 3D Hand + Rp Coin -->
@@ -1165,11 +1188,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <circle cx="136" cy="72" r="14" fill="url(#lgCoin)" stroke="#FEF08A" stroke-width="1.8"/>
                             <circle cx="136" cy="72" r="10.5" stroke="rgba(180,83,9,0.35)" stroke-width="1" fill="none"/>
                             <text x="136" y="76" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
-                            <!-- 3D Hand & Thumb gripping coin -->
                             <circle cx="130" cy="82" r="6.5" fill="url(#lgSkin)"/>
-                            <ellipse cx="133" cy="79" rx="3.5" ry="2.2" transform="rotate(-25 133 79)" fill="#F1C2A0" stroke="#D99B72" stroke-width="0.6"/>
+                            <ellipse cx="133" cy="79" rx="3.5" ry="2.2" transform="rotate(-25 133 79)" fill="#F5C6A5" stroke="#D99B72" stroke-width="0.6"/>
                         </g>
                     </svg>
+                    </div>
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
@@ -1272,7 +1295,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         document.addEventListener('mousemove', (e) => {
             const rect = svg.getBoundingClientRect();
             const svgX = ((e.clientX - rect.left) / rect.width) * 240;
-            const svgY = ((e.clientY - rect.top) / rect.height) * 170;
+            const svgY = ((e.clientY - rect.top) / rect.height) * 175;
+
+            const scene = document.getElementById('scene3d');
+            if (scene) {
+                const rotY = Math.max(-14, Math.min(14, (svgX - 120) / 10));
+                const rotX = Math.max(-10, Math.min(10, -(svgY - 87) / 10));
+                scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            }
 
             const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
             const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
