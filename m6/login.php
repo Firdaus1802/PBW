@@ -1148,19 +1148,29 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 320px; height: 225px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px;">
 
                         <!-- 3D Guy with Sunglasses (always visible on the left) -->
-                        <div id="guy3d" style="position: relative; width: 108px; height: 148px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
-                            <!-- Hair -->
-                            <div style="width: 64px; height: 26px; background: linear-gradient(145deg, #334155 0%, #020617 100%); border-radius: 32px 32px 8px 8px; margin-bottom: -14px; z-index: 3; box-shadow: inset 0 3px 6px rgba(255,255,255,0.2);"></div>
-                            <!-- Head (3D shaded sphere-like) -->
-                            <div style="width: 60px; height: 64px; border-radius: 28px 28px 24px 24px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 10px 20px rgba(0,0,0,0.35), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                <!-- 3D Sunglasses -->
-                                <div style="display: flex; align-items: center; gap: 4px; margin-top: 6px; position: relative;">
-                                    <div style="width: 22px; height: 13px; border-radius: 4px 4px 6px 6px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 3px 6px rgba(0,0,0,0.4); position: relative; overflow: hidden;">
-                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.75); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                        <div id="guy3d" style="position: relative; width: 108px; height: 152px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                            <!-- Stylish Side-Swept Quiff Hair (not bowl cut) -->
+                            <svg viewBox="0 0 80 42" width="76" height="40" style="margin-bottom: -18px; z-index: 3; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); overflow: visible;">
+                                <defs>
+                                    <linearGradient id="quiffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#475569"/>
+                                        <stop offset="45%" stop-color="#1E293B"/>
+                                        <stop offset="100%" stop-color="#020617"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M10 38 C8 22 14 10 32 6 C46 3 62 7 68 18 C72 24 72 32 69 38 C66 28 58 23 44 24 C32 25 22 28 14 38 Z" fill="url(#quiffGrad)"/>
+                                <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.22)"/>
+                            </svg>
+                            <!-- Head (3D shaded with sharper jawline) -->
+                            <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 10px 20px rgba(0,0,0,0.35), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <!-- 3D Aviator / Wayfarer Sunglasses -->
+                                <div style="display: flex; align-items: center; gap: 3px; margin-top: 8px; position: relative;">
+                                    <div style="width: 23px; height: 14px; border-radius: 5px 4px 8px 7px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.8); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
                                     </div>
-                                    <div style="width: 4px; height: 2px; background: #0F172A;"></div>
-                                    <div style="width: 22px; height: 13px; border-radius: 4px 4px 6px 6px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 3px 6px rgba(0,0,0,0.4); position: relative; overflow: hidden;">
-                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.75); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                                    <div style="width: 4px; height: 2.5px; background: #0F172A;"></div>
+                                    <div style="width: 23px; height: 14px; border-radius: 4px 5px 7px 8px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.8); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
                                     </div>
                                 </div>
                                 <!-- Mouth (turns into happy white-teeth grin) -->
