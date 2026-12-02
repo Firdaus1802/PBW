@@ -1757,7 +1757,7 @@ foreach ($kat_expenses as $ke) {
                                     <i class="bi bi-arrow-down-left"></i>
                                 </div>
                             </div>
-                            <h4 class="fw-bold mb-0" style="color: var(--ios-green); letter-spacing: -0.5px;">
+                            <h4 class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
                                 + <?= format_rupiah($total_masuk) ?>
                             </h4>
                             <small style="color: var(--app-text-muted); font-size: 11px;">Bulan berjalan • Kas Masuk</small>
@@ -1774,7 +1774,7 @@ foreach ($kat_expenses as $ke) {
                                     <i class="bi bi-arrow-up-right"></i>
                                 </div>
                             </div>
-                            <h4 class="fw-bold mb-0" style="color: var(--ios-red); letter-spacing: -0.5px;">
+                            <h4 class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
                                 - <?= format_rupiah($total_keluar) ?>
                             </h4>
                             <small style="color: var(--app-text-muted); font-size: 11px;">Bulan berjalan • Kas Keluar</small>

@@ -823,7 +823,7 @@ try {
                                 </div>
                                 <div class="min-w-0 flex-grow-1">
                                     <span class="artosku-subcard-title text-truncate">Wallet / Masuk</span>
-                                    <strong class="artosku-subcard-val text-income text-truncate">+ <?= format_rupiah($total_masuk) ?></strong>
+                                    <strong class="artosku-subcard-val text-truncate" style="color: var(--boss-text-primary);">+ <?= format_rupiah($total_masuk) ?></strong>
                                 </div>
                             </div>
                         </div>
@@ -834,7 +834,7 @@ try {
                                 </div>
                                 <div class="min-w-0 flex-grow-1">
                                     <span class="artosku-subcard-title text-truncate">Aset / Keluar</span>
-                                    <strong class="artosku-subcard-val text-expense text-truncate">- <?= format_rupiah($total_keluar) ?></strong>
+                                    <strong class="artosku-subcard-val text-truncate" style="color: var(--boss-text-primary);">- <?= format_rupiah($total_keluar) ?></strong>
                                 </div>
                             </div>
                         </div>
