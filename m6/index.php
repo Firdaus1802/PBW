@@ -1228,6 +1228,9 @@ try {
                         <a id="mobExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm px-3 d-flex align-items-center gap-1" title="Unduh File Excel" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
                             <i class="bi bi-file-earmark-excel"></i> Excel
                         </a>
+                        <button type="button" onclick="copyMobWaSummary(this)" class="btn btn-ios-secondary btn-sm px-2.5 d-flex align-items-center gap-1" title="Salin Ringkasan WhatsApp" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
+                            <i class="bi bi-whatsapp"></i> WA
+                        </button>
                         <button onclick="window.print()" class="btn btn-ios-primary btn-sm px-3 d-flex align-items-center gap-1" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
                             <i class="bi bi-printer-fill"></i> Cetak PDF
                         </button>
@@ -2562,6 +2565,16 @@ try {
                 navigator.vibrate(8);
             }
         }, { passive: true });
+        window.copyMobWaSummary = function(btn) {
+            const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check2"></i> Tersalin';
+                    setTimeout(() => { btn.innerHTML = orig; }, 1800);
+                });
+            }
+        };
     })();
     </script>
 </body>

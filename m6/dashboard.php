@@ -2398,6 +2398,9 @@ foreach ($kat_expenses as $ke) {
                         <a id="deskExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1">
                             <i class="bi bi-file-earmark-excel text-success"></i> Unduh Excel (.xls)
                         </a>
+                        <button type="button" onclick="copyDeskWaSummary(this)" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1">
+                            <i class="bi bi-whatsapp"></i> Salin WA
+                        </button>
                         <button onclick="window.print()" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1">
                             <i class="bi bi-printer"></i> Cetak Dokumen
                         </button>
@@ -2944,7 +2947,13 @@ foreach ($kat_expenses as $ke) {
                 toggleDesktopSidebar();
             } else if (!isTyping && e.key === '[') {
                 toggleDesktopSidebar();
-            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                const cp = document.getElementById('modalCommandPalette');
+                if (cp && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(cp).show();
+                }
+            } else if (!isTyping && e.key === '/') {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
             } else if (!isTyping && e.key.toLowerCase() === 'p') {
@@ -3036,7 +3045,13 @@ foreach ($kat_expenses as $ke) {
                 toggleDesktopSidebar();
             } else if (!isTyping && e.key === '[') {
                 toggleDesktopSidebar();
-            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                const cp = document.getElementById('modalCommandPalette');
+                if (cp && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(cp).show();
+                }
+            } else if (!isTyping && e.key === '/') {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
             } else if (!isTyping && e.key.toLowerCase() === 'p') {
@@ -3120,7 +3135,13 @@ foreach ($kat_expenses as $ke) {
                 toggleDesktopSidebar();
             } else if (!isTyping && e.key === '[') {
                 toggleDesktopSidebar();
-            } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                const cp = document.getElementById('modalCommandPalette');
+                if (cp && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(cp).show();
+                }
+            } else if (!isTyping && e.key === '/') {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
             } else if (!isTyping && e.key.toLowerCase() === 'p') {
@@ -3408,5 +3429,50 @@ foreach ($kat_expenses as $ke) {
     }
 </script>
 
+<!-- Command Palette Modal (Ctrl+K) -->
+<div class="modal fade" id="modalCommandPalette" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
+        <div class="modal-content modal-ios-content p-3">
+            <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text border-0" style="background: var(--app-input-bg); color: var(--app-text-muted);"><i class="bi bi-search"></i></span>
+                <input type="text" id="cmdPaletteSearch" class="form-control border-0" style="background: var(--app-input-bg); color: var(--app-text-primary); box-shadow: none;" placeholder="Ketik perintah atau tujuan...">
+            </div>
+            <div class="list-group list-group-flush" id="cmdPaletteList" style="max-height: 280px; overflow-y: auto;">
+                <button type="button" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3 d-flex align-items-center justify-content-between" style="color: var(--app-text-primary);" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#modalTambah"><span><i class="bi bi-plus-circle me-2"></i>Catat Transaksi Baru</span><kbd class="small opacity-50">N</kbd></button>
+                <button type="button" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3 d-flex align-items-center justify-content-between" style="color: var(--app-text-primary);" data-bs-dismiss="modal" onclick="togglePrivacyMode()"><span><i class="bi bi-eye-slash me-2"></i>Mode Privasi (Blur Saldo)</span><kbd class="small opacity-50">P</kbd></button>
+                <button type="button" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3 d-flex align-items-center justify-content-between" style="color: var(--app-text-primary);" data-bs-dismiss="modal" onclick="toggleTheme()"><span><i class="bi bi-moon-stars me-2"></i>Ganti Mode Terang / Gelap</span></button>
+                <button type="button" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3 d-flex align-items-center justify-content-between" style="color: var(--app-text-primary);" data-bs-dismiss="modal" onclick="toggleDesktopSidebar()"><span><i class="bi bi-layout-sidebar me-2"></i>Perkecil / Perbesar Sidebar</span><kbd class="small opacity-50">[</kbd></button>
+                <a href="#transaksiSection" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3" style="color: var(--app-text-primary);" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCommandPalette')).hide()"><i class="bi bi-receipt me-2"></i>Lompat ke Riwayat Transaksi</a>
+                <a href="#kategoriSection" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3" style="color: var(--app-text-primary);" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCommandPalette')).hide()"><i class="bi bi-tags me-2"></i>Lompat ke Master Kategori</a>
+                <a href="<?= base_url('export_excel.php') ?>" class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 py-2 px-3" style="color: var(--app-text-primary);"><i class="bi bi-file-earmark-excel me-2"></i>Unduh Laporan Excel</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function copyDeskWaSummary(btn) {
+    const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2"></i> Tersalin';
+            setTimeout(() => { btn.innerHTML = orig; }, 1800);
+        });
+    }
+}
+(function() {
+    const cp = document.getElementById('modalCommandPalette');
+    const cpIn = document.getElementById('cmdPaletteSearch');
+    if (cp && cpIn) {
+        cp.addEventListener('shown.bs.modal', () => { cpIn.value = ''; cpIn.focus(); cpIn.dispatchEvent(new Event('input')); });
+        cpIn.addEventListener('input', () => {
+            const q = cpIn.value.toLowerCase();
+            document.querySelectorAll('#cmdPaletteList > *').forEach(el => {
+                el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    }
+})();
+</script>
 </body>
 </html>
