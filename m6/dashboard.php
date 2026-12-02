@@ -2291,9 +2291,9 @@ foreach ($kat_expenses as $ke) {
                                         </div>
                                         <div class="min-w-0">
                                             <div class="fw-bold small text-truncate" style="color: var(--app-text-primary);"><?= htmlspecialchars($kat['nama_kategori']) ?></div>
-                                            <span class="badge <?= $is_in ? 'text-success bg-success' : 'text-danger bg-danger' ?> bg-opacity-20 px-2 py-0" style="font-size: 10px;">
+                                            <small class="d-block" style="color: var(--app-text-muted); font-size: 11px;">
                                                 <?= $kat['jenis'] ?> • <?= $kat['total_trx'] ?> data
-                                            </span>
+                                            </small>
                                         </div>
                                     </div>
                                     <a href="<?= base_url('dashboard.php?hapus_kat=' . $kat['id_kategori']) ?>" 
