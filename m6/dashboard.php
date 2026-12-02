@@ -1808,7 +1808,7 @@ foreach ($kat_expenses as $ke) {
 
                     <div class="d-flex align-items-center gap-2">
                         <a href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary d-flex align-items-center gap-2">
-                            <i class="bi bi-file-earmark-excel text-success"></i>
+                            <i class="bi bi-file-earmark-excel"></i>
                             <span>Unduh Excel</span>
                         </a>
                         <button type="button" class="btn btn-ios-primary d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
@@ -1981,9 +1981,6 @@ foreach ($kat_expenses as $ke) {
                     <div class="ios-section-card p-3 p-md-4 h-100 mb-0">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <h6 class="fw-bold mb-0"><i class="bi bi-calendar-week me-1"></i> Perbandingan Mingguan</h6>
-                            <span class="badge rounded-pill px-2 py-1" style="font-size: 11px; background: <?= $is_hemat ? 'rgba(48,209,88,0.14)' : 'rgba(255,69,58,0.14)' ?>; color: <?= $is_hemat ? 'var(--ios-green)' : 'var(--ios-red)' ?>;">
-                                <?= $delta_minggu == 0 ? 'Stabil' : ($is_hemat ? 'Hemat ' . $persen_minggu . '%' : 'Naik ' . $persen_minggu . '%') ?>
-                            </span>
                         </div>
                         <div class="row g-2 mt-1">
                             <div class="col-6">
