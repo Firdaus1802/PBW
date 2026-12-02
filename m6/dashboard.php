@@ -2361,7 +2361,7 @@ foreach ($kat_expenses as $ke) {
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="fw-bold small" style="color: var(--app-text-primary);"><i class="bi bi-bar-chart-line me-1"></i> Kilas Balik Bulan Ini (<?= date('M Y') ?>)</span>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="badge bg-primary bg-opacity-15 text-primary px-2 py-1" style="font-size: 11px;">Rasio Tabungan: <?= $recap_rasio ?>%</span>
+                                <span class="badge px-2 py-1" style="font-size: 11px; background: var(--app-card-inner); color: var(--app-text-secondary); border: 1px solid var(--app-border);">Rasio Tabungan: <?= $recap_rasio ?>%</span>
                                 <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 11px;" onclick="DompetKuSmart.downloadRecapPng({ bulan: '<?= date('M Y') ?>', nama: '<?= htmlspecialchars(addslashes($_SESSION['nama_lengkap'] ?? 'Mahasiswa')) ?>', masuk: '<?= format_rupiah($recap_masuk) ?>', keluar: '<?= format_rupiah($recap_keluar) ?>', rasio: <?= $recap_rasio ?>, topKat: '<?= htmlspecialchars(addslashes($recap_top_kat)) ?>', streak: <?= $streak_hari ?> })">
                                     <i class="bi bi-image me-1"></i>Simpan PNG
                                 </button>
