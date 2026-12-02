@@ -740,6 +740,12 @@ foreach ($kat_expenses as $ke) {
         }
 
         .macos-sidebar .sidebar-heading {
+            padding: 0 22px !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.7px !important;
+            color: var(--app-text-muted) !important;
             white-space: nowrap;
             overflow: hidden;
             transition: opacity 0.2s ease, max-height 0.3s ease, margin 0.3s ease;
