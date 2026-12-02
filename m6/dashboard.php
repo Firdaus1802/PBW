@@ -807,6 +807,27 @@ foreach ($kat_expenses as $ke) {
         .alert .btn-close:focus {
             box-shadow: none !important;
         }
+        .ios-kpi-card h4, td, strong {
+            font-variant-numeric: tabular-nums;
+        }
+        .macos-content-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .macos-content-area::-webkit-scrollbar-thumb {
+            background: rgba(142, 142, 147, 0.25);
+            border-radius: 99px;
+        }
+        body.privacy-mode .ios-kpi-card h4,
+        body.privacy-mode table td:nth-child(4),
+        body.privacy-mode .privacy-blur {
+            filter: blur(7px);
+            user-select: none;
+            transition: filter 0.2s ease;
+        }
+        @media print {
+            .macos-sidebar, .macos-topbar, .btn, .modal, form { display: none !important; }
+            .macos-main-viewport, .macos-content-area { overflow: visible !important; height: auto !important; width: 100% !important; padding: 0 !important; }
+        }
 
         .macos-sidebar::-webkit-scrollbar {
             width: 5px;
@@ -1785,7 +1806,7 @@ foreach ($kat_expenses as $ke) {
             
             <div class="position-relative">
                 <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary" style="font-size: 13px;"></i>
-                <input type="text" id="topSearchInput" class="topbar-search-input" placeholder="Cari transaksi kas..." onkeyup="filterAdminTransaksi()">
+                <input type="text" id="topSearchInput" class="topbar-search-input" placeholder="Cari transaksi kas... (/)" onkeyup="filterAdminTransaksi()">
             </div>
 
             
@@ -1798,9 +1819,12 @@ foreach ($kat_expenses as $ke) {
                     <span class="ms-1" style="color: var(--app-text-muted);">• <?= $streak_hari ?>h aktif</span>
                 </span>
 
-                
+                <button type="button" id="privacyToggleBtn" onclick="togglePrivacyMode()" class="btn btn-ios-secondary py-1 px-2.5 d-flex align-items-center gap-1" title="Sembunyikan / Tampilkan Saldo (P)">
+                    <i class="bi bi-eye fs-6" id="privacyToggleIcon"></i>
+                </button>
+
                 <a href="<?= base_url('index.php?view=mobile') ?>" class="btn btn-ios-secondary py-1 px-3 d-flex align-items-center gap-2" title="Buka Versi Web Mobile">
-                    <i class="bi bi-phone fs-6 text-primary"></i>
+                    <i class="bi bi-phone fs-6"></i>
                     <span class="d-none d-sm-inline small fw-semibold">Web Mobile</span>
                 </a>
 
@@ -2925,7 +2949,28 @@ foreach ($kat_expenses as $ke) {
         localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
     }
 
+    function togglePrivacyMode() {
+        const active = document.body.classList.toggle('privacy-mode');
+        localStorage.setItem('dompetku_privacy', active ? '1' : '0');
+        const ic = document.getElementById('privacyToggleIcon');
+        if (ic) ic.className = active ? 'bi bi-eye-slash fs-6' : 'bi bi-eye fs-6';
+    }
+
     (function() {
+        if (localStorage.getItem('dompetku_privacy') === '1') {
+            document.body.classList.add('privacy-mode');
+            const ic = document.getElementById('privacyToggleIcon');
+            if (ic) ic.className = 'bi bi-eye-slash fs-6';
+        }
+        document.querySelectorAll('.alert.alert-dismissible').forEach((al) => {
+            setTimeout(() => {
+                if (window.bootstrap && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(al).close();
+                } else {
+                    al.style.display = 'none';
+                }
+            }, 4500);
+        });
         const sb = document.getElementById('desktopSidebar');
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
@@ -2941,8 +2986,24 @@ foreach ($kat_expenses as $ke) {
             } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
+            } else if (!isTyping && e.key.toLowerCase() === 'p') {
+                e.preventDefault();
+                togglePrivacyMode();
+            } else if (!isTyping && e.key.toLowerCase() === 'n') {
+                const mEl = document.getElementById('modalTambah');
+                if (mEl && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(mEl).show();
+                }
             }
         });
+        const modalTambahEl = document.getElementById('modalTambah');
+        if (modalTambahEl) {
+            modalTambahEl.addEventListener('shown.bs.modal', () => {
+                const jEl = document.getElementById('inputJumlah');
+                if (jEl) jEl.focus();
+            });
+        }
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
@@ -2980,7 +3041,28 @@ foreach ($kat_expenses as $ke) {
         localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
     }
 
+    function togglePrivacyMode() {
+        const active = document.body.classList.toggle('privacy-mode');
+        localStorage.setItem('dompetku_privacy', active ? '1' : '0');
+        const ic = document.getElementById('privacyToggleIcon');
+        if (ic) ic.className = active ? 'bi bi-eye-slash fs-6' : 'bi bi-eye fs-6';
+    }
+
     (function() {
+        if (localStorage.getItem('dompetku_privacy') === '1') {
+            document.body.classList.add('privacy-mode');
+            const ic = document.getElementById('privacyToggleIcon');
+            if (ic) ic.className = 'bi bi-eye-slash fs-6';
+        }
+        document.querySelectorAll('.alert.alert-dismissible').forEach((al) => {
+            setTimeout(() => {
+                if (window.bootstrap && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(al).close();
+                } else {
+                    al.style.display = 'none';
+                }
+            }, 4500);
+        });
         const sb = document.getElementById('desktopSidebar');
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
@@ -2996,8 +3078,24 @@ foreach ($kat_expenses as $ke) {
             } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
+            } else if (!isTyping && e.key.toLowerCase() === 'p') {
+                e.preventDefault();
+                togglePrivacyMode();
+            } else if (!isTyping && e.key.toLowerCase() === 'n') {
+                const mEl = document.getElementById('modalTambah');
+                if (mEl && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(mEl).show();
+                }
             }
         });
+        const modalTambahEl = document.getElementById('modalTambah');
+        if (modalTambahEl) {
+            modalTambahEl.addEventListener('shown.bs.modal', () => {
+                const jEl = document.getElementById('inputJumlah');
+                if (jEl) jEl.focus();
+            });
+        }
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
@@ -3027,7 +3125,28 @@ foreach ($kat_expenses as $ke) {
         localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
     }
 
+    function togglePrivacyMode() {
+        const active = document.body.classList.toggle('privacy-mode');
+        localStorage.setItem('dompetku_privacy', active ? '1' : '0');
+        const ic = document.getElementById('privacyToggleIcon');
+        if (ic) ic.className = active ? 'bi bi-eye-slash fs-6' : 'bi bi-eye fs-6';
+    }
+
     (function() {
+        if (localStorage.getItem('dompetku_privacy') === '1') {
+            document.body.classList.add('privacy-mode');
+            const ic = document.getElementById('privacyToggleIcon');
+            if (ic) ic.className = 'bi bi-eye-slash fs-6';
+        }
+        document.querySelectorAll('.alert.alert-dismissible').forEach((al) => {
+            setTimeout(() => {
+                if (window.bootstrap && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(al).close();
+                } else {
+                    al.style.display = 'none';
+                }
+            }, 4500);
+        });
         const sb = document.getElementById('desktopSidebar');
         if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
             sb.classList.add('collapsed');
@@ -3043,8 +3162,24 @@ foreach ($kat_expenses as $ke) {
             } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (!isTyping && e.key === '/')) {
                 const s = document.getElementById('topSearchInput');
                 if (s) { e.preventDefault(); s.focus(); }
+            } else if (!isTyping && e.key.toLowerCase() === 'p') {
+                e.preventDefault();
+                togglePrivacyMode();
+            } else if (!isTyping && e.key.toLowerCase() === 'n') {
+                const mEl = document.getElementById('modalTambah');
+                if (mEl && window.bootstrap) {
+                    e.preventDefault();
+                    bootstrap.Modal.getOrCreateInstance(mEl).show();
+                }
             }
         });
+        const modalTambahEl = document.getElementById('modalTambah');
+        if (modalTambahEl) {
+            modalTambahEl.addEventListener('shown.bs.modal', () => {
+                const jEl = document.getElementById('inputJumlah');
+                if (jEl) jEl.focus();
+            });
+        }
     })();
 
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {

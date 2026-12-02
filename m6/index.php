@@ -661,6 +661,14 @@ try {
             box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
         }
         .alert .btn-close:focus { box-shadow: none !important; }
+        .artosku-subcard-val, strong {
+            font-variant-numeric: tabular-nums;
+        }
+        @media (max-width: 767.98px) {
+            input.ios-input, input.form-control, select.ios-select, textarea.ios-input {
+                font-size: 16px !important;
+            }
+        }
     </style>
 </head>
 <body>
