@@ -348,6 +348,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             100% { width: 100%; }
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M23 11V9a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 16a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2Z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='16' r='1' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <style>
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .auth-card { animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        body::before, body::after {
+            content: ''; position: fixed; width: 360px; height: 360px; border-radius: 50%;
+            pointer-events: none; filter: blur(80px); z-index: 0; opacity: 0.32;
+        }
+        body::before { top: -120px; left: -100px; background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%); }
+        body::after { bottom: -120px; right: -100px; background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%); }
+    </style>
 </head>
 <body>
     <div class="auth-vault-card">
@@ -704,6 +718,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             opacity: 1;
             pointer-events: all;
         }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M23 11V9a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 16a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2Z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='16' r='1' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <style>
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .auth-card { animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        body::before, body::after {
+            content: ''; position: fixed; width: 360px; height: 360px; border-radius: 50%;
+            pointer-events: none; filter: blur(80px); z-index: 0; opacity: 0.32;
+        }
+        body::before { top: -120px; left: -100px; background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%); }
+        body::after { bottom: -120px; right: -100px; background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%); }
     </style>
 </head>
 <body>
