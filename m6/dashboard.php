@@ -753,6 +753,19 @@ foreach ($kat_expenses as $ke) {
             gap: 0;
         }
 
+        .alert {
+            background: var(--app-card-bg) !important;
+            color: var(--app-text-primary) !important;
+            border: 1px solid var(--app-border) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .alert .btn-close:focus {
+            box-shadow: none !important;
+        }
+
         .macos-sidebar::-webkit-scrollbar {
             width: 5px;
         }
