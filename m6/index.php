@@ -803,14 +803,6 @@ try {
                                     <i class="bi bi-eye-fill" id="toggleBalanceEye"></i>
                                 </button>
                             </div>
-                            <?php
-                            $is_surplus = ($saldo_akhir >= 0);
-                            $surplus_pct = $total_masuk > 0 ? round(($saldo_akhir / $total_masuk) * 100) : ($is_surplus ? 100 : 0);
-                            ?>
-                            <div class="artosku-trend-badge mt-1" style="color: <?= $is_surplus ? 'var(--boss-green)' : 'var(--boss-red)' ?>;">
-                                <i class="bi <?= $is_surplus ? 'bi-arrow-up-right' : 'bi-arrow-down-right' ?>"></i>
-                                <span><?= $is_surplus ? 'Surplus kas +' . $surplus_pct . '%' : 'Defisit kas berjalan' ?> • <?= $streak_hari ?> hari aktif</span>
-                            </div>
                         </div>
                         <div class="artosku-piggy-badge">
                             <div class="artosku-piggy-circle">
@@ -841,16 +833,6 @@ try {
                                     <strong class="artosku-subcard-val text-expense text-truncate">- <?= format_rupiah($total_keluar) ?></strong>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-2 pt-1">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <small class="text-secondary" style="font-size: 10.5px;">Rasio Tabungan Terjaga</small>
-                            <small class="text-success fw-bold" style="font-size: 10.5px;"><?= $rasio_simpan ?>% Tersimpan</small>
-                        </div>
-                        <div class="progress" style="height: 6px; background-color: rgba(120, 120, 128, 0.16); border-radius: 9999px;">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: <?= $rasio_simpan ?>%; border-radius: 9999px;" aria-valuenow="<?= $rasio_simpan ?>" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                     </div>
                 </div>
@@ -904,7 +886,6 @@ try {
                         <div class="mb-3">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <small class="fw-bold" style="font-size: 12px; color: var(--boss-text-primary);"><i class="bi bi-speedometer2 me-1"></i> Limit Bulanan</small>
-                                <small class="fw-semibold" style="font-size: 11px; color: <?= $b_color ?>;"><?= $b_label ?> (<?= $persen_budget ?>%)</small>
                             </div>
                             <div class="progress mb-1" style="height: 6px; background-color: rgba(120, 120, 128, 0.16); border-radius: 9999px;">
                                 <div class="progress-bar" style="width: <?= $bar_width ?>%; background-color: <?= $b_color ?>; border-radius: 9999px;"></div>
