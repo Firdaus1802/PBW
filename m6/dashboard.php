@@ -2370,11 +2370,11 @@ foreach ($kat_expenses as $ke) {
                         <div class="row g-2">
                             <div class="col-md-4">
                                 <small class="d-block" style="color: var(--app-text-muted); font-size: 11px;">Pemasukan Bulan Ini</small>
-                                <strong class="text-success" style="font-size: 14px;"><?= format_rupiah($recap_masuk) ?></strong>
+                                <strong style="font-size: 14px; color: var(--app-text-primary);"><?= format_rupiah($recap_masuk) ?></strong>
                             </div>
                             <div class="col-md-4">
                                 <small class="d-block" style="color: var(--app-text-muted); font-size: 11px;">Pengeluaran Bulan Ini</small>
-                                <strong class="text-danger" style="font-size: 14px;"><?= format_rupiah($recap_keluar) ?></strong>
+                                <strong style="font-size: 14px; color: var(--app-text-primary);"><?= format_rupiah($recap_keluar) ?></strong>
                             </div>
                             <div class="col-md-4">
                                 <small class="d-block" style="color: var(--app-text-muted); font-size: 11px;">Pos Pengeluaran Terbesar</small>
@@ -2387,13 +2387,13 @@ foreach ($kat_expenses as $ke) {
                         <div class="col-6 col-md">
                             <div class="p-3 rounded-3" style="background-color: var(--app-card-inner); border: 1px solid var(--app-border);">
                                 <small class="text-uppercase fw-bold d-block mb-1" style="color: var(--app-text-muted); font-size: 10px; letter-spacing: 0.5px;">Total Pemasukan</small>
-                                <span class="fw-bold" style="color: var(--ios-green); font-size: 15px;">+ <?= format_rupiah($total_masuk) ?></span>
+                                <span class="fw-bold" style="color: var(--app-text-primary); font-size: 15px;">+ <?= format_rupiah($total_masuk) ?></span>
                             </div>
                         </div>
                         <div class="col-6 col-md">
                             <div class="p-3 rounded-3" style="background-color: var(--app-card-inner); border: 1px solid var(--app-border);">
                                 <small class="text-uppercase fw-bold d-block mb-1" style="color: var(--app-text-muted); font-size: 10px; letter-spacing: 0.5px;">Total Pengeluaran</small>
-                                <span class="fw-bold" style="color: var(--ios-red); font-size: 15px;">- <?= format_rupiah($total_keluar) ?></span>
+                                <span class="fw-bold" style="color: var(--app-text-primary); font-size: 15px;">- <?= format_rupiah($total_keluar) ?></span>
                             </div>
                         </div>
                         <div class="col-6 col-md">
@@ -2405,7 +2405,7 @@ foreach ($kat_expenses as $ke) {
                         <div class="col-6 col-md">
                             <div class="p-3 rounded-3" style="background-color: var(--app-card-inner); border: 1px solid var(--app-border);">
                                 <small class="text-uppercase fw-bold d-block mb-1" style="color: var(--app-text-muted); font-size: 10px; letter-spacing: 0.5px;">Rasio Tabungan</small>
-                                <span class="fw-bold" style="color: var(--ios-green); font-size: 15px;"><?= $rasio_simpan ?>% Terjaga</span>
+                                <span class="fw-bold" style="color: var(--app-text-primary); font-size: 15px;"><?= $rasio_simpan ?>% Terjaga</span>
                             </div>
                         </div>
                         <div class="col-12 col-md">
