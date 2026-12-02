@@ -669,14 +669,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const isShown = pwInput.type === 'text';
             const isFocused = document.activeElement === pwInput;
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
-            if (isShown) {
+            if (isShown || isFocused) {
                 if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-12deg) scale(1)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
                 setPupils(-2, 0.5);
-            } else if (isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
-                setPupils(0, 0);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
@@ -885,7 +881,41 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             max-width: 390px;
         }
 
+        .auth-input-group {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .auth-input-group:focus-within {
+            box-shadow: 0 0 0 3.5px rgba(15, 23, 42, 0.12);
+        }
+        [data-theme="dark"] .auth-input-group:focus-within {
+            box-shadow: 0 0 0 3.5px rgba(248, 250, 252, 0.14);
+        }
+        body {
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.35;
+        }
+        body::before {
+            top: -120px; left: -100px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+        }
+        body::after {
+            bottom: -120px; right: -100px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%);
+        }
         .auth-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 900px;
         }
@@ -1768,14 +1798,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const isShown = pwInput.type === 'text';
             const isFocused = document.activeElement === pwInput;
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
-            if (isShown) {
+            if (isShown || isFocused) {
                 if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-12deg) scale(1)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
                 setPupils(-2, 0.5);
-            } else if (isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
-                setPupils(0, 0);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
