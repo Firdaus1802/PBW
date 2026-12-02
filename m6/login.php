@@ -578,6 +578,22 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         if (!showcase || !scene || !coin || !wallet || !atm) return;
 
         let cardPopped = false;
+        let activeBillValue = 100000;
+        window.setBillAmount = function(val, grad, label) {
+            activeBillValue = val;
+            coin.style.background = grad;
+            const spans = coin.querySelectorAll('span');
+            if (spans[1]) spans[1].textContent = label;
+            cardPopped = false;
+            coin.style.opacity = '1';
+            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
+            atm.style.opacity = '0';
+            atm.classList.remove('popped');
+            wallet.style.width = '146px';
+            wallet.style.height = '74px';
+            const wBack = document.getElementById('walletBackLayer');
+            if (wBack) { wBack.style.opacity = '0'; wBack.style.width = '146px'; wBack.style.height = '74px'; }
+        };
         showcase.addEventListener('mousemove', (e) => {
             const rect = scene.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -630,10 +646,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const amtEl = document.getElementById('atmAmountText');
                 if (amtEl) {
                     let cur = 0;
+                    const stepSize = Math.ceil(activeBillValue / 14);
                     const step = () => {
-                        cur = Math.min(100000, cur + 8000);
+                        cur = Math.min(activeBillValue, cur + stepSize);
                         amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < 100000) requestAnimationFrame(step);
+                        if (cur < activeBillValue) requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);
                 }
@@ -681,7 +698,17 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         if (pwInput && guyEl2) {
             pwInput.addEventListener('focus', updatePrivacyPeek);
-            pwInput.addEventListener('blur', () => setTimeout(updatePrivacyPeek, 120));
+            pwInput.addEventListener('blur', () => {
+                setTimeout(updatePrivacyPeek, 120);
+                const ch = document.getElementById('capsLockHint');
+                if (ch) ch.classList.add('d-none');
+            });
+            pwInput.addEventListener('keyup', (e) => {
+                const ch = document.getElementById('capsLockHint');
+                if (ch && e.getModifierState) {
+                    ch.classList.toggle('d-none', !e.getModifierState('CapsLock'));
+                }
+            });
         }
         if (eyeBtn) {
             eyeBtn.addEventListener('click', () => setTimeout(updatePrivacyPeek, 20));
@@ -738,10 +765,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const amtEl = document.getElementById('atmAmountText');
                 if (amtEl) {
                     let cur = 0;
+                    const stepSize = Math.ceil(activeBillValue / 14);
                     const step = () => {
-                        cur = Math.min(100000, cur + 8000);
+                        cur = Math.min(activeBillValue, cur + stepSize);
                         amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < 100000) requestAnimationFrame(step);
+                        if (cur < activeBillValue) requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);
                 }
@@ -1459,6 +1487,9 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <i class="bi bi-eye" id="toggleEyeIcon"></i>
                         </button>
                     </div>
+                    <small id="capsLockHint" class="d-none mt-1" style="font-size: 11px; color: #D97706;">
+                        <i class="bi bi-capslock-fill me-1"></i>Caps Lock aktif
+                    </small>
                 </div>
 
                 <button type="submit" class="btn-auth-primary">
@@ -1489,9 +1520,6 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             <div class="auth-right" id="authShowcase">
                 <div class="auth-grid-bg"></div>
-                <div class="auth-3d-badge">
-                    <i class="bi bi-stars me-1" style="color: #FACC15;"></i>Interactive 3D
-                </div>
                 <div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
@@ -1612,7 +1640,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
                 <div class="d-flex align-items-center justify-content-between auth-right-footer" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
                     <span>DompetKu</span>
-                    <span>Catatan Keuangan</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(56,189,248,0.18); color: inherit;" onclick="setBillAmount(50000, 'linear-gradient(135deg, #38BDF8 0%, #0284C7 55%, #075985 100%)', '50.000')">50K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(244,63,94,0.22); color: inherit;" onclick="setBillAmount(100000, 'linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%)', '100.000')">100K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0" style="font-size: 10.5px; border-radius: 999px; background: rgba(168,85,247,0.22); color: inherit;" onclick="setBillAmount(500000, 'linear-gradient(135deg, #C084FC 0%, #9333EA 55%, #581C87 100%)', '500.000')">500K</button>
+                    </div>
                 </div>
             </div>
 
@@ -1707,6 +1739,22 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         if (!showcase || !scene || !coin || !wallet || !atm) return;
 
         let cardPopped = false;
+        let activeBillValue = 100000;
+        window.setBillAmount = function(val, grad, label) {
+            activeBillValue = val;
+            coin.style.background = grad;
+            const spans = coin.querySelectorAll('span');
+            if (spans[1]) spans[1].textContent = label;
+            cardPopped = false;
+            coin.style.opacity = '1';
+            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
+            atm.style.opacity = '0';
+            atm.classList.remove('popped');
+            wallet.style.width = '146px';
+            wallet.style.height = '74px';
+            const wBack = document.getElementById('walletBackLayer');
+            if (wBack) { wBack.style.opacity = '0'; wBack.style.width = '146px'; wBack.style.height = '74px'; }
+        };
         showcase.addEventListener('mousemove', (e) => {
             const rect = scene.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -1759,10 +1807,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const amtEl = document.getElementById('atmAmountText');
                 if (amtEl) {
                     let cur = 0;
+                    const stepSize = Math.ceil(activeBillValue / 14);
                     const step = () => {
-                        cur = Math.min(100000, cur + 8000);
+                        cur = Math.min(activeBillValue, cur + stepSize);
                         amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < 100000) requestAnimationFrame(step);
+                        if (cur < activeBillValue) requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);
                 }
@@ -1810,7 +1859,17 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         if (pwInput && guyEl2) {
             pwInput.addEventListener('focus', updatePrivacyPeek);
-            pwInput.addEventListener('blur', () => setTimeout(updatePrivacyPeek, 120));
+            pwInput.addEventListener('blur', () => {
+                setTimeout(updatePrivacyPeek, 120);
+                const ch = document.getElementById('capsLockHint');
+                if (ch) ch.classList.add('d-none');
+            });
+            pwInput.addEventListener('keyup', (e) => {
+                const ch = document.getElementById('capsLockHint');
+                if (ch && e.getModifierState) {
+                    ch.classList.toggle('d-none', !e.getModifierState('CapsLock'));
+                }
+            });
         }
         if (eyeBtn) {
             eyeBtn.addEventListener('click', () => setTimeout(updatePrivacyPeek, 20));
@@ -1867,10 +1926,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const amtEl = document.getElementById('atmAmountText');
                 if (amtEl) {
                     let cur = 0;
+                    const stepSize = Math.ceil(activeBillValue / 14);
                     const step = () => {
-                        cur = Math.min(100000, cur + 8000);
+                        cur = Math.min(activeBillValue, cur + stepSize);
                         amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < 100000) requestAnimationFrame(step);
+                        if (cur < activeBillValue) requestAnimationFrame(step);
                     };
                     requestAnimationFrame(step);
                 }
