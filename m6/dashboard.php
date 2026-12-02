@@ -2066,11 +2066,11 @@ foreach ($kat_expenses as $ke) {
                                 <span class="small fw-bold text-uppercase" style="color: var(--app-text-muted); font-size: 11px; letter-spacing: 0.6px;">
                                     Pengeluaran Terbesar
                                 </span>
-                                <div class="ios-kpi-pill" style="color: var(--ios-red);">
+                                <div class="ios-kpi-pill">
                                     <i class="bi bi-receipt"></i>
                                 </div>
                             </div>
-                            <h4 class="fw-bold mb-1" style="color: var(--ios-red); letter-spacing: -0.5px;"><?= format_rupiah($max_keluar_nominal) ?></h4>
+                            <h4 class="fw-bold mb-1" style="color: var(--app-text-primary); letter-spacing: -0.5px;"><?= format_rupiah($max_keluar_nominal) ?></h4>
                         </div>
                         <small class="d-block text-truncate" style="color: var(--app-text-muted); font-size: 11px;"><?= htmlspecialchars($max_keluar_judul) ?></small>
                     </div>
@@ -2082,11 +2082,11 @@ foreach ($kat_expenses as $ke) {
                                 <span class="small fw-bold text-uppercase" style="color: var(--app-text-muted); font-size: 11px; letter-spacing: 0.6px;">
                                     Saran Aman / Hari
                                 </span>
-                                <div class="ios-kpi-pill" style="color: var(--ios-green);">
+                                <div class="ios-kpi-pill">
                                     <i class="bi bi-shield-check"></i>
                                 </div>
                             </div>
-                            <h4 class="fw-bold mb-1" style="color: var(--ios-green); letter-spacing: -0.5px;"><?= format_rupiah($batas_aman_harian) ?></h4>
+                            <h4 class="fw-bold mb-1" style="color: var(--app-text-primary); letter-spacing: -0.5px;"><?= format_rupiah($batas_aman_harian) ?></h4>
                         </div>
                         <small style="color: var(--app-text-muted); font-size: 11px;">Untuk <?= $sisa_hari_bln ?> hari tersisa bulan ini</small>
                     </div>

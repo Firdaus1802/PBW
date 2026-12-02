@@ -881,7 +881,7 @@ try {
                         <div class="col-4">
                             <div class="artosku-subcard p-2 text-center d-block">
                                 <span class="artosku-subcard-title d-block" style="font-size: 9.5px;">Aman / Hari</span>
-                                <strong class="d-block text-truncate text-income" style="font-size: 11.5px;"><?= format_rupiah($batas_aman_harian) ?></strong>
+                                <strong class="d-block text-truncate" style="font-size: 11.5px; color: var(--boss-text-primary);"><?= format_rupiah($batas_aman_harian) ?></strong>
                             </div>
                         </div>
                     </div>
