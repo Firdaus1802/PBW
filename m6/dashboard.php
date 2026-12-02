@@ -1551,10 +1551,23 @@ foreach ($kat_expenses as $ke) {
                     0%, 60%, 100% { transform: scale(1); }
                     75% { transform: scale(1.06, 0.94); }
                 }
+                @keyframes glassesGlint {
+                    0%, 68% { transform: translateX(-14px) skewX(-20deg); opacity: 0; }
+                    76% { opacity: 0.95; }
+                    90% { transform: translateX(34px) skewX(-20deg); opacity: 0; }
+                    100% { opacity: 0; }
+                }
+                @keyframes sparklePop {
+                    0%, 70%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+                    82% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+                    94% { transform: scale(0.8) rotate(45deg); opacity: 0; }
+                }
                 .anim-guy { animation: guyBounce 1.4s ease-in-out infinite; transform-origin: 48px 90px; }
                 .anim-arm { animation: armToss 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 64px 76px; }
                 .anim-bill { animation: billDrop 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 76px 52px; }
                 .anim-wallet { animation: walletCatch 1.4s ease-in-out infinite; transform-origin: 118px 86px; }
+                .anim-glint { animation: glassesGlint 1.4s ease-out infinite; }
+                .anim-sparkle { animation: sparklePop 1.4s ease-out infinite; transform-origin: 67px 37px; }
             </style>
             <!-- Ground Shadow -->
             <ellipse cx="80" cy="110" rx="58" ry="6" fill="rgba(0,0,0,0.12)"/>
@@ -1570,11 +1583,18 @@ foreach ($kat_expenses as $ke) {
                 <!-- Hair -->
                 <path d="M29 42 C29 26 37 18 50 18 C63 18 68 27 67 39 C63 31 55 29 45 30 C37 31 32 35 29 42 Z" fill="#111827"/>
                 <!-- Sunglasses -->
+                <clipPath id="glassesClip">
+                    <rect x="34" y="39" width="13" height="8" rx="2.5"/>
+                    <rect x="51" y="39" width="13" height="8" rx="2.5"/>
+                </clipPath>
                 <rect x="34" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
                 <rect x="51" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
                 <line x1="47" y1="42" x2="51" y2="42" stroke="#0F172A" stroke-width="1.8"/>
-                <line x1="36" y1="42" x2="40" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
-                <line x1="53" y1="42" x2="57" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+                <g clip-path="url(#glassesClip)">
+                    <rect class="anim-glint" x="34" y="38" width="6" height="10" fill="rgba(255,255,255,0.85)"/>
+                </g>
+                <!-- Sparkle -->
+                <path class="anim-sparkle" d="M67 32 L68.5 35.5 L72 37 L68.5 38.5 L67 42 L65.5 38.5 L62 37 L65.5 35.5 Z" fill="#FACC15"/>
                 <!-- Smirk -->
                 <path d="M44 54 Q49 58 55 53" stroke="#9A5B3C" stroke-width="1.8" stroke-linecap="round"/>
                 <!-- Arm tossing -->
