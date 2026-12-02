@@ -666,13 +666,79 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             max-width: 390px;
         }
 
+        .auth-container {
+            width: 100%;
+            max-width: 900px;
+        }
         .auth-card {
             background-color: var(--auth-card-bg);
             border: 1px solid var(--auth-border);
-            border-radius: 18px;
-            padding: 34px 28px;
+            border-radius: 22px;
+            padding: 0;
             box-shadow: var(--auth-shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
             transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .auth-left {
+            padding: 32px 26px;
+        }
+        .auth-right {
+            display: none;
+            background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+            color: #F8FAFC;
+            padding: 34px;
+            position: relative;
+            overflow: hidden;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (min-width: 768px) {
+            .auth-card {
+                grid-template-columns: 1fr 1.05fr;
+            }
+            .auth-left {
+                padding: 38px 36px;
+            }
+            .auth-right {
+                display: flex;
+            }
+        }
+        @keyframes authFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes authFloatAlt {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(7px) rotate(2deg); }
+        }
+        .auth-float-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 18px 20px;
+            animation: authFloat 4s ease-in-out infinite;
+        }
+        .auth-float-pill {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            animation: authFloatAlt 5s ease-in-out infinite;
+        }
+        .alert-success, .auth-card .alert {
+            background: var(--auth-input-bg, #F8FAFC) !important;
+            color: var(--auth-text-primary, #0F172A) !important;
+            border: 1px solid var(--auth-border) !important;
+            border-radius: 12px !important;
         }
 
         .auth-header {
@@ -877,7 +943,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
     <div class="auth-container">
         <div class="auth-card">
-            
+            <div class="auth-left">
             <div class="auth-header">
                 <div class="auth-brand">
                     <div class="auth-brand-icon">
@@ -959,6 +1025,35 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             <div class="auth-footer">
                 Universitas Gunadarma • Sistem Informasi PBW
+            </div>
+            </div>
+
+            <div class="auth-right">
+                <div>
+                    <div class="auth-float-pill mb-4">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Catatan Kas Aman & Terstruktur</span>
+                    </div>
+                    <h3 class="fw-bold mb-2" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku dan tagihan lebih rapi.</h3>
+                    <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13.5px;">Pantau pemasukan, pengeluaran harian, dan target tabungan dalam satu tempat.</p>
+                </div>
+
+                <div class="auth-float-card my-4">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: rgba(248,250,252,0.65);">Ringkasan Bulan Ini</span>
+                        <i class="bi bi-wallet2" style="opacity: 0.8;"></i>
+                    </div>
+                    <div class="fw-bold" style="font-size: 22px; letter-spacing: -0.5px;">DompetKu</div>
+                    <div class="mt-2 pt-2 d-flex justify-content-between" style="border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: rgba(248,250,252,0.8);">
+                        <span>Limit Harian</span>
+                        <span class="fw-semibold">Terkontrol</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
+                    <span>Dark & Light Mode</span>
+                    <span>Desktop & Mobile</span>
+                </div>
             </div>
 
         </div>
