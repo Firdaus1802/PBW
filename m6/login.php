@@ -653,6 +653,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
         });
 
+        const pwInput = document.getElementById('inputPassword');
+        const guyEl2 = document.getElementById('guy3d');
+        if (pwInput && guyEl2) {
+            pwInput.addEventListener('focus', () => {
+                guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
+            });
+            pwInput.addEventListener('blur', () => {
+                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
+            });
+        }
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
@@ -1570,6 +1582,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
         });
+
+        const pwInput = document.getElementById('inputPassword');
+        const guyEl2 = document.getElementById('guy3d');
+        if (pwInput && guyEl2) {
+            pwInput.addEventListener('focus', () => {
+                guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
+            });
+            pwInput.addEventListener('blur', () => {
+                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
+            });
+        }
 
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
