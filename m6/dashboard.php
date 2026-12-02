@@ -2041,7 +2041,7 @@ foreach ($kat_expenses as $ke) {
                                     Pengeluaran Terbesar
                                 </span>
                                 <div class="ios-kpi-pill" style="color: var(--ios-red);">
-                                    <i class="bi bi-fire"></i>
+                                    <i class="bi bi-receipt"></i>
                                 </div>
                             </div>
                             <h4 class="fw-bold mb-1" style="color: var(--ios-red); letter-spacing: -0.5px;"><?= format_rupiah($max_keluar_nominal) ?></h4>
