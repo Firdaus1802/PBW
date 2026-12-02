@@ -777,6 +777,18 @@ foreach ($kat_expenses as $ke) {
             gap: 0;
         }
 
+        .macos-sidebar.collapsed .sidebar-footer-card {
+            padding: 10px !important;
+            margin: 10px !important;
+        }
+        .macos-sidebar.collapsed .sidebar-footer-card > div {
+            justify-content: center;
+            gap: 0 !important;
+        }
+        .macos-sidebar.collapsed .sidebar-footer-card > div > div:last-child {
+            display: none;
+        }
+
         .alert {
             background: var(--app-card-bg) !important;
             color: var(--app-text-primary) !important;
@@ -1744,7 +1756,7 @@ foreach ($kat_expenses as $ke) {
         
         <div class="sidebar-footer-card">
             <div class="d-flex align-items-center gap-2">
-                <div class="d-flex align-items-center justify-content-center fw-bold" style="width: 34px; height: 34px; border-radius: 10px; background: var(--ios-center-circle-bg); color: var(--ios-center-circle-color); font-size: 13px;">
+                <div class="d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 34px; height: 34px; border-radius: 10px; background: var(--ios-center-circle-bg); color: var(--ios-center-circle-color); font-size: 13px;">
                     FD
                 </div>
                 <div>
