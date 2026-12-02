@@ -729,7 +729,6 @@ foreach ($kat_expenses as $ke) {
         }
 
         .macos-sidebar .brand-text,
-        .macos-sidebar .sidebar-heading,
         .macos-sidebar .nav-link span {
             white-space: nowrap;
             overflow: hidden;
@@ -737,6 +736,12 @@ foreach ($kat_expenses as $ke) {
             max-width: 200px;
             opacity: 1;
             transform: translateX(0);
+        }
+
+        .macos-sidebar .sidebar-heading {
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.2s ease, max-height 0.3s ease, margin 0.3s ease;
         }
 
         .macos-sidebar.collapsed {
@@ -750,11 +755,17 @@ foreach ($kat_expenses as $ke) {
         }
 
         .macos-sidebar.collapsed .brand-text,
-        .macos-sidebar.collapsed .sidebar-heading,
         .macos-sidebar.collapsed .nav-link span {
             opacity: 0;
             max-width: 0;
             transform: translateX(-6px);
+            pointer-events: none;
+        }
+
+        .macos-sidebar.collapsed .sidebar-heading {
+            opacity: 0;
+            max-height: 0;
+            margin: 0;
             pointer-events: none;
         }
 
