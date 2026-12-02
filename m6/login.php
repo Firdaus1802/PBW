@@ -602,6 +602,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
+                const guyReact = document.getElementById('guyReact3d');
+                if (guyReact) {
+                    guyReact.style.opacity = '1';
+                    guyReact.style.transform = 'translateY(0px) scale(1) translateZ(50px)';
+                }
             }
 
             if (glare && cardPopped) {
@@ -618,6 +623,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
+            const guyReact = document.getElementById('guyReact3d');
+            if (guyReact) {
+                guyReact.style.opacity = '0';
+                guyReact.style.transform = 'translateY(12px) scale(0.75) translateZ(50px)';
+            }
         });
     })();
     </script>
@@ -1135,6 +1145,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <span style="font-size: 13px; font-weight: 800; letter-spacing: -0.3px;">100.000</span>
                         </div>
 
+                        <!-- Guy Reaction Pill (pops up when 100k enters wallet & ATM appears) -->
+                        <div id="guyReact3d" style="position: absolute; top: -6px; right: -6px; background: rgba(15, 23, 42, 0.92); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px; box-shadow: 0 12px 24px rgba(0,0,0,0.35); z-index: 5; transform: translateY(12px) scale(0.75) translateZ(50px); opacity: 0; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; pointer-events: none;">
+                            <span style="width: 24px; height: 24px; border-radius: 50%; background: #FACC15; color: #0F172A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">😎</span>
+                            <span style="font-size: 11.5px; font-weight: 600;">+Rp 100.000</span>
+                        </div>
+
                     </div>
                 </div>
 
@@ -1259,6 +1275,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
+                const guyReact = document.getElementById('guyReact3d');
+                if (guyReact) {
+                    guyReact.style.opacity = '1';
+                    guyReact.style.transform = 'translateY(0px) scale(1) translateZ(50px)';
+                }
             }
 
             if (glare && cardPopped) {
@@ -1275,6 +1296,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
+            const guyReact = document.getElementById('guyReact3d');
+            if (guyReact) {
+                guyReact.style.opacity = '0';
+                guyReact.style.transform = 'translateY(12px) scale(0.75) translateZ(50px)';
+            }
         });
     })();
     </script>
