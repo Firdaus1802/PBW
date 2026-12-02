@@ -591,6 +591,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.classList.remove('popped');
+            setIslandState(false, 'DompetKu Siap');
             wallet.style.width = '146px';
             wallet.style.height = '74px';
             const wBack = document.getElementById('walletBackLayer');
@@ -635,6 +636,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 atm.classList.add('popped');
+                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
@@ -753,6 +755,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 atm.classList.add('popped');
+                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
@@ -778,6 +781,49 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
         });
 
+        const atmAmtEl = document.getElementById('atmAmountText');
+        let balanceMasked = false;
+        if (atm) {
+            atm.style.pointerEvents = 'auto';
+            atm.style.cursor = 'pointer';
+            atm.title = 'Klik untuk sembunyikan/tampilkan nominal';
+            atm.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                balanceMasked = !balanceMasked;
+                if (atmAmtEl) {
+                    atmAmtEl.textContent = balanceMasked ? '+ Rp •••••••' : '+ Rp ' + activeBillValue.toLocaleString('id-ID');
+                }
+            });
+        }
+
+        function setIslandState(active, text) {
+            const isl = document.getElementById('statusIsland');
+            const dot = document.getElementById('islandDot');
+            const txt = document.getElementById('islandText');
+            if (isl) isl.classList.toggle('active', active);
+            if (dot) dot.style.background = active ? '#FACC15' : '#94A3B8';
+            if (txt) txt.textContent = text;
+        }
+
+        const loginFormEl = document.querySelector('form[action*="login.php"], form');
+        if (userInput) {
+            const savedUser = localStorage.getItem('dompetku_last_user');
+            if (savedUser && !userInput.value) userInput.value = savedUser;
+            userInput.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' && pwInput) {
+                    ev.preventDefault();
+                    pwInput.focus();
+                }
+            });
+        }
+        if (loginFormEl) {
+            loginFormEl.addEventListener('submit', () => {
+                if (userInput && userInput.value.trim()) {
+                    localStorage.setItem('dompetku_last_user', userInput.value.trim());
+                }
+            });
+        }
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
@@ -786,6 +832,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
             atm.classList.remove('popped');
+            setIslandState(false, 'DompetKu Siap');
             document.querySelectorAll('.spark-dot').forEach(s => s.classList.remove('active'));
             const amtEl = document.getElementById('atmAmountText');
             if (amtEl) amtEl.textContent = '+ Rp 0';
@@ -1021,6 +1068,25 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         #coin3d {
             animation: coinIdle 2.6s ease-in-out infinite;
         }
+        .btn-auth-secondary, .btn-auth-outline {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease !important;
+        }
+        .btn-auth-secondary:hover, .btn-auth-outline:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+        }
+        .ios-status-island {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(15, 23, 42, 0.72); color: #F8FAFC;
+            border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(12px);
+            border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 600;
+            margin-bottom: 12px; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ios-status-island.active {
+            background: rgba(15, 23, 42, 0.92);
+            border-color: rgba(250, 204, 21, 0.55);
+            transform: scale(1.04);
+        }
         .auth-btn-primary {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
         }
@@ -1149,6 +1215,25 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         #coin3d {
             animation: coinIdle 2.6s ease-in-out infinite;
+        }
+        .btn-auth-secondary, .btn-auth-outline {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease !important;
+        }
+        .btn-auth-secondary:hover, .btn-auth-outline:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+        }
+        .ios-status-island {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(15, 23, 42, 0.72); color: #F8FAFC;
+            border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(12px);
+            border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 600;
+            margin-bottom: 12px; transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ios-status-island.active {
+            background: rgba(15, 23, 42, 0.92);
+            border-color: rgba(250, 204, 21, 0.55);
+            transform: scale(1.04);
         }
         .auth-btn-primary {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
@@ -1523,6 +1608,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             <div class="auth-right" id="authShowcase">
                 <div class="auth-grid-bg"></div>
                 <div>
+                    <div id="statusIsland" class="ios-status-island">
+                        <span id="islandDot" style="width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; transition: background 0.3s ease;"></span>
+                        <span id="islandText">DompetKu Siap</span>
+                    </div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
@@ -1778,6 +1867,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.classList.remove('popped');
+            setIslandState(false, 'DompetKu Siap');
             wallet.style.width = '146px';
             wallet.style.height = '74px';
             const wBack = document.getElementById('walletBackLayer');
@@ -1822,6 +1912,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 atm.classList.add('popped');
+                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
@@ -1940,6 +2031,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 atm.classList.add('popped');
+                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
@@ -1965,6 +2057,49 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
         });
 
+        const atmAmtEl = document.getElementById('atmAmountText');
+        let balanceMasked = false;
+        if (atm) {
+            atm.style.pointerEvents = 'auto';
+            atm.style.cursor = 'pointer';
+            atm.title = 'Klik untuk sembunyikan/tampilkan nominal';
+            atm.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                balanceMasked = !balanceMasked;
+                if (atmAmtEl) {
+                    atmAmtEl.textContent = balanceMasked ? '+ Rp •••••••' : '+ Rp ' + activeBillValue.toLocaleString('id-ID');
+                }
+            });
+        }
+
+        function setIslandState(active, text) {
+            const isl = document.getElementById('statusIsland');
+            const dot = document.getElementById('islandDot');
+            const txt = document.getElementById('islandText');
+            if (isl) isl.classList.toggle('active', active);
+            if (dot) dot.style.background = active ? '#FACC15' : '#94A3B8';
+            if (txt) txt.textContent = text;
+        }
+
+        const loginFormEl = document.querySelector('form[action*="login.php"], form');
+        if (userInput) {
+            const savedUser = localStorage.getItem('dompetku_last_user');
+            if (savedUser && !userInput.value) userInput.value = savedUser;
+            userInput.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' && pwInput) {
+                    ev.preventDefault();
+                    pwInput.focus();
+                }
+            });
+        }
+        if (loginFormEl) {
+            loginFormEl.addEventListener('submit', () => {
+                if (userInput && userInput.value.trim()) {
+                    localStorage.setItem('dompetku_last_user', userInput.value.trim());
+                }
+            });
+        }
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
@@ -1973,6 +2108,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
             atm.classList.remove('popped');
+            setIslandState(false, 'DompetKu Siap');
             document.querySelectorAll('.spark-dot').forEach(s => s.classList.remove('active'));
             const amtEl = document.getElementById('atmAmountText');
             if (amtEl) amtEl.textContent = '+ Rp 0';
