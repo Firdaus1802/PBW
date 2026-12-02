@@ -384,7 +384,8 @@
             const jenis = btn.getAttribute('data-kat-jenis') || '';
             const id = btn.getAttribute('data-kat-id') || '';
             const visible = !hiddenJenis || jenis === hiddenJenis;
-            btn.style.display = visible ? 'inline-flex' : 'none';
+            btn.classList.toggle('d-none', !visible);
+            btn.classList.toggle('d-inline-flex', visible);
             if (id === currentVal && visible) {
                 btn.classList.remove('btn-ios-secondary');
                 btn.classList.add('btn-ios-primary', 'active');
