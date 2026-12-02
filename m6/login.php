@@ -1,0 +1,1041 @@
+<?php
+require_once __DIR__ . '/config/koneksi.php';
+
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$is_mobile_device = preg_match('/(android|iphone|ipad|ipod|mobile|blackberry|iemobile|opera mini)/i', $ua);
+
+if (!isset($_SESSION['user_id']) && isset($_COOKIE['dompetku_remember'])) {
+    $cookie_data = explode(':', $_COOKIE['dompetku_remember']);
+    if (count($cookie_data) === 2) {
+        $saved_uid = (int)$cookie_data[0];
+        $saved_tok = $cookie_data[1];
+        try {
+            $stmt_auto = $pdo->prepare("SELECT * FROM users WHERE id_user = ?");
+            $stmt_auto->execute([$saved_uid]);
+            $u_auto = $stmt_auto->fetch();
+            if ($u_auto) {
+                $expected_tok = hash('sha256', $u_auto['id_user'] . $u_auto['password'] . 'dompetku_pbw_secret');
+                if (hash_equals($expected_tok, $saved_tok)) {
+                    $_SESSION['user_id']      = $u_auto['id_user'];
+                    $_SESSION['username']     = $u_auto['username'];
+                    $_SESSION['nama_lengkap'] = $u_auto['nama_lengkap'];
+                    dompetku_sync_trx_cookie($pdo, $u_auto['id_user']);
+                    
+                    if ($is_mobile_device) {
+                        header("Location: " . base_url("index.php"));
+                    } else {
+                        header("Location: " . base_url("dashboard.php"));
+                    }
+                    exit;
+                }
+            }
+        } catch (PDOException $e) {
+        }
+    }
+}
+
+if (isset($_SESSION['user_id'])) {
+    if ($is_mobile_device) {
+        header("Location: " . base_url("index.php"));
+    } else {
+        header("Location: " . base_url("dashboard.php"));
+    }
+    exit;
+}
+
+$error_msg = '';
+$success_msg = '';
+
+if (isset($_GET['msg']) && $_GET['msg'] === 'logged_out') {
+    $success_msg = 'Anda telah berhasil keluar dari sistem.';
+} elseif (isset($_GET['msg']) && $_GET['msg'] === 'registered') {
+    $success_msg = 'Akun berhasil dibuat! Silakan masuk dengan akun baru Anda.';
+} elseif (isset($_GET['msg']) && $_GET['msg'] === 'pw_reset_ok') {
+    $success_msg = 'Kata sandi berhasil direset! Silakan masuk dengan kata sandi baru Anda.';
+}
+
+try {
+    $pdo->exec("ALTER TABLE users ADD COLUMN recovery_hash VARCHAR(255) NULL");
+} catch (Throwable $ignore_rec_col) {}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf_token() && isset($_POST['guest_demo'])) {
+    try {
+        $guest_user = 'guest_' . bin2hex(random_bytes(3));
+        $guest_pass = password_hash(bin2hex(random_bytes(8)), PASSWORD_BCRYPT);
+        $pdo->prepare("INSERT INTO users (username, password, nama_lengkap) VALUES (?, ?, ?)")
+            ->execute([$guest_user, $guest_pass, 'Tamu Demo']);
+        $guest_id = (int)$pdo->lastInsertId();
+        if ($guest_id > 0) {
+            session_regenerate_id(true);
+            $_SESSION['user_id']      = $guest_id;
+            $_SESSION['username']     = $guest_user;
+            $_SESSION['nama_lengkap'] = 'Tamu Demo';
+            $_SESSION['is_guest_demo'] = true;
+
+            $sess_payload = [
+                'id_user'       => $guest_id,
+                'username'      => $guest_user,
+                'nama_lengkap'  => 'Tamu Demo',
+                'password_hash' => $guest_pass,
+                'exp'           => time() + (86400 * 30)
+            ];
+            dompetku_set_secure_cookie('dompetku_session', dompetku_sign_payload($sess_payload));
+            $remember_token = hash('sha256', $guest_id . $guest_pass . 'dompetku_pbw_secret');
+            dompetku_set_secure_cookie('dompetku_remember', $guest_id . ':' . $remember_token, time() + (86400 * 30));
+            dompetku_sync_trx_cookie($pdo, $guest_id);
+            dompetku_sync_vault($pdo, $guest_id);
+
+            $target_guest = ((isset($_POST['client_is_mobile']) && $_POST['client_is_mobile'] === '1') || $is_mobile_device)
+                ? base_url("index.php")
+                : base_url("dashboard.php");
+            header("Location: " . $target_guest);
+            exit;
+        }
+    } catch (Throwable $e_guest) {
+        error_log("Gagal mode tamu: " . $e_guest->getMessage());
+        $error_msg = 'Gagal memulai mode tamu. Silakan coba lagi.';
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf_token() && isset($_POST['reset_password_action'])) {
+    $r_user = strtolower(trim(sanitize($_POST['reset_username'] ?? '')));
+    $r_code = strtoupper(trim($_POST['recovery_code'] ?? ''));
+    $r_new  = trim($_POST['new_password'] ?? '');
+    $r_conf = trim($_POST['confirm_password'] ?? '');
+
+    if ($r_user === '' || $r_code === '' || strlen($r_new) < 6) {
+        $error_msg = 'Lengkapi username, kode pemulihan, dan kata sandi baru minimal 6 karakter.';
+    } elseif ($r_new !== $r_conf) {
+        $error_msg = 'Konfirmasi kata sandi baru tidak cocok.';
+    } else {
+        try {
+            $st_r = $pdo->prepare("SELECT id_user, recovery_hash FROM users WHERE LOWER(username) = LOWER(?) LIMIT 1");
+            $st_r->execute([$r_user]);
+            $ru = $st_r->fetch();
+            if ($ru && !empty($ru['recovery_hash']) && password_verify($r_code, $ru['recovery_hash'])) {
+                $new_hash = password_hash($r_new, PASSWORD_BCRYPT);
+                $pdo->prepare("UPDATE users SET password = ? WHERE id_user = ?")->execute([$new_hash, (int)$ru['id_user']]);
+                header("Location: " . base_url("login.php?msg=pw_reset_ok"));
+                exit;
+            }
+            $error_msg = 'Username atau Kode Pemulihan tidak valid.';
+        } catch (Throwable $e_reset) {
+            error_log("Gagal reset password: " . $e_reset->getMessage());
+            $error_msg = 'Terjadi kesalahan saat mereset kata sandi.';
+        }
+    }
+}
+
+$ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+$fail_key = 'login_fails_' . md5($ip);
+$fails = $_SESSION[$fail_key] ?? ['count' => 0, 'last_time' => 0];
+
+if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
+    $remaining = 60 - (time() - $fails['last_time']);
+    $error_msg = 'Terlalu banyak percobaan login gagal. Mohon tunggu ' . $remaining . ' detik demi keamanan.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
+    $error_msg = 'Sesi formulir kedaluwarsa. Silakan muat ulang halaman dan coba lagi.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['guest_demo']) && !isset($_POST['reset_password_action'])) {
+    $username = strtolower(trim(sanitize($_POST['username'] ?? '')));
+    $password = trim($_POST['password'] ?? '');
+
+    if (!empty($username) && !empty($password)) {
+        try {
+            $stmt = $pdo->prepare("SELECT * FROM users WHERE LOWER(username) = LOWER(?)");
+            $stmt->execute([$username]);
+            $user = $stmt->fetch();
+
+            if (!$user && isset($_COOKIE['dompetku_vault'])) {
+                $cached_vault = dompetku_verify_payload($_COOKIE['dompetku_vault']);
+                if ($cached_vault && strtolower($cached_vault['username'] ?? '') === $username) {
+                    if (password_verify($password, $cached_vault['password_hash'])) {
+                        $u_restore = $pdo->prepare("INSERT OR REPLACE INTO users (id_user, username, password, nama_lengkap) VALUES (?, ?, ?, ?)");
+                        $u_restore->execute([$cached_vault['id_user'], $cached_vault['username'], $cached_vault['password_hash'], $cached_vault['nama_lengkap']]);
+                        $user = [
+                            'id_user'      => $cached_vault['id_user'],
+                            'username'     => $cached_vault['username'],
+                            'nama_lengkap' => $cached_vault['nama_lengkap'],
+                            'password'     => $cached_vault['password_hash']
+                        ];
+                        if (!empty($cached_vault['items'])) {
+                            $ins_v = $pdo->prepare("INSERT OR IGNORE INTO transaksi (id_transaksi, id_user, id_kategori, tanggal, judul, jenis, jumlah, catatan) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+                            foreach ($cached_vault['items'] as $item) {
+                                $ins_v->execute([
+                                    $item['id_transaksi'],
+                                    (int)$cached_vault['id_user'],
+                                    $item['id_kategori'],
+                                    $item['tanggal'],
+                                    $item['judul'],
+                                    $item['jenis'],
+                                    $item['jumlah'],
+                                    $item['catatan'] ?? ''
+                                ]);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!$user && isset($_COOKIE['dompetku_session'])) {
+                $cached_sess = dompetku_verify_payload($_COOKIE['dompetku_session']);
+                if ($cached_sess && strtolower($cached_sess['username'] ?? '') === $username) {
+                    $u_restore = $pdo->prepare("INSERT OR REPLACE INTO users (id_user, username, password, nama_lengkap) VALUES (?, ?, ?, ?)");
+                    $u_restore->execute([$cached_sess['id_user'], $cached_sess['username'], $cached_sess['password_hash'], $cached_sess['nama_lengkap']]);
+                    $user = [
+                        'id_user'      => $cached_sess['id_user'],
+                        'username'     => $cached_sess['username'],
+                        'nama_lengkap' => $cached_sess['nama_lengkap'],
+                        'password'     => $cached_sess['password_hash']
+                    ];
+                }
+            }
+
+            if ($user && password_verify($password, $user['password'])) {
+                unset($_SESSION[$fail_key]);
+                session_regenerate_id(true);
+
+                $_SESSION['user_id']      = (int)$user['id_user'];
+                $_SESSION['username']     = $user['username'];
+                $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
+
+                $sess_payload = [
+                    'id_user'       => (int)$user['id_user'],
+                    'username'      => $user['username'],
+                    'nama_lengkap'  => $user['nama_lengkap'],
+                    'password_hash' => $user['password'],
+                    'exp'           => time() + (86400 * 30)
+                ];
+                dompetku_set_secure_cookie('dompetku_session', dompetku_sign_payload($sess_payload));
+
+                $remember_token = hash('sha256', $user['id_user'] . $user['password'] . 'dompetku_pbw_secret');
+                dompetku_set_secure_cookie('dompetku_remember', $user['id_user'] . ':' . $remember_token, time() + (86400 * 30));
+                dompetku_sync_trx_cookie($pdo, $user['id_user']);
+                dompetku_sync_vault($pdo, $user['id_user']);
+                
+                $client_is_mobile = (isset($_POST['client_is_mobile']) && $_POST['client_is_mobile'] === '1') || $is_mobile_device;
+                $target_url = $client_is_mobile ? base_url("index.php") : base_url("dashboard.php");
+                $sel_name = htmlspecialchars($user['nama_lengkap'] ?: $user['username']);
+                ?>
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Mengautentikasi - DompetKu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="<?= base_url('assets/css/ios-theme.css?v=' . time()) ?>" rel="stylesheet">
+    <script src="<?= base_url('assets/js/theme.js') ?>"></script>
+    <noscript><meta http-equiv="refresh" content="1;url=<?= $target_url ?>"></noscript>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.06) 0%, rgba(9, 10, 15, 0) 70%), #090A0F;
+            color: #F8FAFC;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            margin: 0;
+            padding: 24px;
+        }
+        [data-theme="light"] body, [data-bs-theme="light"] body {
+            background: radial-gradient(circle at 50% 32%, rgba(0, 0, 0, 0.04) 0%, rgba(248, 250, 252, 0) 70%), #F8FAFC;
+            color: #0F172A;
+        }
+        .auth-vault-card {
+            background: rgba(18, 20, 28, 0.88);
+            backdrop-filter: blur(36px);
+            -webkit-backdrop-filter: blur(36px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 30px;
+            padding: 40px 28px;
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            animation: authCardScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+            position: relative;
+        }
+        [data-theme="light"] .auth-vault-card, [data-bs-theme="light"] .auth-vault-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 24px 50px rgba(100, 116, 139, 0.16), inset 0 1px 1px #FFFFFF;
+        }
+        .apple-wallet-showcase {
+            position: relative;
+            width: 110px;
+            height: 104px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 600px;
+        }
+        .haptic-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .haptic-ring-1 {
+            width: 80px;
+            height: 80px;
+            animation: hapticWave1 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        .haptic-ring-2 {
+            width: 105px;
+            height: 105px;
+            animation: hapticWave2 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        @keyframes hapticWave1 {
+            0%, 55% {
+                transform: scale(0.65);
+                opacity: 0;
+            }
+            62% {
+                opacity: 0.55;
+            }
+            82% {
+                transform: scale(1.15);
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        @keyframes hapticWave2 {
+            0%, 60% {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            68% {
+                opacity: 0.35;
+            }
+            90% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        .apple-wallet-svg {
+            position: relative;
+            z-index: 1;
+            transform-origin: center bottom;
+            animation: awWalletBounce 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+        }
+        .aw-money-item {
+            transform-origin: center center;
+            animation: awInsertMoney 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+        }
+        @keyframes awInsertMoney {
+            0% {
+                transform: translateY(-26px) scale(0.92) rotate(-2deg);
+                opacity: 0;
+            }
+            22% {
+                opacity: 1;
+                transform: translateY(-16px) scale(1) rotate(0deg);
+            }
+            60% {
+                transform: translateY(22px) scale(0.96);
+                opacity: 1;
+            }
+            85% {
+                transform: translateY(27px) scale(0.92);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(30px) scale(0.88);
+                opacity: 0;
+            }
+        }
+        @keyframes awWalletBounce {
+            0%, 50% {
+                transform: scale(1);
+            }
+            62% {
+                transform: scale(1.06, 0.94);
+            }
+            75% {
+                transform: scale(0.97, 1.02);
+            }
+            88% {
+                transform: scale(1.01, 0.99);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .aw-card-shimmer {
+            animation: awShimmerSweep 2.2s ease-in-out infinite;
+        }
+        @keyframes awShimmerSweep {
+            0%, 25% {
+                transform: translateX(-40px);
+                opacity: 0;
+            }
+            45% {
+                opacity: 0.6;
+            }
+            65% {
+                transform: translateX(40px);
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        .aw-clasp-gleam {
+            animation: awClaspSparkle 2.2s ease-in-out infinite;
+        }
+        @keyframes awClaspSparkle {
+            0%, 60% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+            85%, 100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+        }
+        .apple-sec-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 16px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        [data-theme="light"] .apple-sec-badge, [data-bs-theme="light"] .apple-sec-badge {
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            color: #0F172A;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .apple-sec-icon {
+            font-size: 12px;
+            color: #CBD5E1;
+        }
+        [data-theme="light"] .apple-sec-icon, [data-bs-theme="light"] .apple-sec-icon {
+            color: #475569;
+        }
+        .auth-title {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+        .auth-subtitle {
+            font-size: 13px;
+            color: #94A3B8;
+            margin-bottom: 22px;
+        }
+        [data-theme="light"] .auth-subtitle, [data-bs-theme="light"] .auth-subtitle {
+            color: #64748B;
+        }
+        .auth-progress-track {
+            width: 100%;
+            height: 4.5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+        [data-theme="light"] .auth-progress-track, [data-bs-theme="light"] .auth-progress-track {
+            background: rgba(0, 0, 0, 0.06);
+        }
+        .auth-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0.9) 100%);
+            border-radius: 99px;
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+            animation: fillLaserProgress 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        [data-theme="light"] .auth-progress-bar, [data-bs-theme="light"] .auth-progress-bar {
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.2) 0%, #0F172A 50%, rgba(15, 23, 42, 0.9) 100%);
+            box-shadow: 0 0 10px rgba(15, 23, 42, 0.5);
+        }
+        @keyframes authCardScale {
+            0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes fillLaserProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-vault-card">
+        <div class="apple-wallet-showcase">
+            <div class="haptic-ring haptic-ring-1"></div>
+            <div class="haptic-ring haptic-ring-2"></div>
+            <svg class="apple-wallet-svg" viewBox="0 0 120 110" width="100" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="awLeatherBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2D303D"/>
+                        <stop offset="50%" stop-color="#1B1C24"/>
+                        <stop offset="100%" stop-color="#101117"/>
+                    </linearGradient>
+                    <linearGradient id="awLeatherFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#242633"/>
+                        <stop offset="50%" stop-color="#161820"/>
+                        <stop offset="100%" stop-color="#0B0C10"/>
+                    </linearGradient>
+                    <linearGradient id="awCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="40%" stop-color="#F1F5F9"/>
+                        <stop offset="70%" stop-color="#CBD5E1"/>
+                        <stop offset="100%" stop-color="#94A3B8"/>
+                    </linearGradient>
+                    <linearGradient id="awGoldChip" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FDE68A"/>
+                        <stop offset="50%" stop-color="#D97706"/>
+                        <stop offset="100%" stop-color="#78350F"/>
+                    </linearGradient>
+                    <linearGradient id="awPlatinumClasp" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="50%" stop-color="#E2E8F0"/>
+                        <stop offset="100%" stop-color="#64748B"/>
+                    </linearGradient>
+                    <linearGradient id="shimmerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                        <stop offset="50%" stop-color="rgba(255,255,255,0.7)"/>
+                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                    </linearGradient>
+                    <filter id="billShadow" x="-10%" y="-10%" width="120%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.45"/>
+                    </filter>
+                </defs>
+                <ellipse cx="60" cy="72" rx="46" ry="16" fill="rgba(255,255,255,0.05)"/>
+                <g class="aw-wallet-back-group">
+                    <rect x="18" y="38" width="84" height="60" rx="16" fill="url(#awLeatherBack)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                    <rect x="22" y="42" width="76" height="52" rx="12" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
+                </g>
+                <g class="aw-money-item" filter="url(#billShadow)">
+                    <rect x="30" y="10" width="60" height="38" rx="7" fill="url(#awCardGrad)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                    <rect x="37" y="18" width="10" height="8" rx="2" fill="url(#awGoldChip)" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                    <text x="76" y="25" font-family="-apple-system, SF Pro Text, sans-serif" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.5">RP</text>
+                    <circle cx="76" cy="22" r="7" stroke="#64748B" stroke-width="0.8" fill="none" opacity="0.6"/>
+                    <line x1="37" y1="31" x2="52" y2="31" stroke="#64748B" stroke-width="1" stroke-linecap="round"/>
+                    <line x1="37" y1="34" x2="47" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
+                    <line x1="70" y1="34" x2="82" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
+                    <rect class="aw-card-shimmer" x="30" y="10" width="60" height="38" rx="7" fill="url(#shimmerBeam)" opacity="0.45"/>
+                </g>
+                <g class="aw-wallet-front-group">
+                    <path d="M18 56 C18 50 24 50 32 50 L46 50 C50 50 54 55 60 55 C66 55 70 50 74 50 L88 50 C96 50 102 50 102 56 L102 82 C102 91 93 98 84 98 L36 98 C27 98 18 91 18 82 Z" fill="url(#awLeatherFront)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                    <path d="M22 60 L44 60 C49 60 53 64 60 64 C67 64 71 60 76 60 L98 60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
+                    <rect class="aw-clasp" x="51" y="47" width="18" height="10" rx="5" fill="url(#awPlatinumClasp)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    <circle cx="60" cy="52" r="2" fill="#0F172A"/>
+                    <circle class="aw-clasp-gleam" cx="54" cy="50" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                </g>
+            </svg>
+        </div>
+        <div>
+            <span class="apple-sec-badge">
+                <span class="apple-sec-icon"><i class="bi bi-shield-check"></i></span>
+                Akses Diverifikasi
+            </span>
+        </div>
+        <div class="auth-title">Selamat Datang, <?= $sel_name ?></div>
+        <div class="auth-subtitle">Sinkronisasi brankas kas Anda...</div>
+        <div class="auth-progress-track">
+            <div class="auth-progress-bar"></div>
+        </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            window.location.replace("<?= $target_url ?>");
+        }, 2100);
+    </script>
+</body>
+</html>
+<?php
+                exit;
+            } else {
+                $fails['count'] = (time() - $fails['last_time'] > 60) ? 1 : ($fails['count'] + 1);
+                $fails['last_time'] = time();
+                $_SESSION[$fail_key] = $fails;
+                $error_msg = 'Username atau kata sandi tidak sesuai. Silakan periksa kembali.';
+            }
+        } catch (PDOException $e) {
+            $error_msg = 'Terjadi kesalahan sistem: ' . $e->getMessage();
+        }
+    } else {
+        $error_msg = 'Silakan isi username dan kata sandi.';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0C0D12" id="metaThemeColor">
+    <title>Masuk - DompetKu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="<?= base_url('assets/css/ios-theme.css?v=' . time()) ?>" rel="stylesheet">
+    <script src="<?= base_url('assets/js/theme.js') ?>"></script>
+
+    <style>
+        :root, [data-theme="dark"], [data-bs-theme="dark"] {
+            --auth-bg: #0C0D12;
+            --auth-card-bg: #141620;
+            --auth-border: rgba(255, 255, 255, 0.08);
+            --auth-border-focus: rgba(255, 255, 255, 0.28);
+            --auth-focus-ring: rgba(255, 255, 255, 0.06);
+            --auth-input-bg: #1A1D27;
+            --auth-text-title: #F8FAFC;
+            --auth-text-label: #94A3B8;
+            --auth-text-muted: #64748B;
+            --auth-text-body: #F8FAFC;
+            --auth-placeholder: #475569;
+            --auth-btn-primary-bg: #FFFFFF;
+            --auth-btn-primary-text: #090A0F;
+            --auth-btn-sec-bg: #1C1E2A;
+            --auth-btn-sec-text: #CBD5E1;
+            --auth-btn-sec-border: rgba(255, 255, 255, 0.08);
+            --auth-icon-bg: #1C1E2A;
+            --auth-icon-color: #F8FAFC;
+            --auth-icon-border: rgba(255, 255, 255, 0.1);
+            --auth-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"], [data-bs-theme="light"] {
+            --auth-bg: #F8F9FA;
+            --auth-card-bg: #FFFFFF;
+            --auth-border: #E2E8F0;
+            --auth-border-focus: #0F172A;
+            --auth-focus-ring: rgba(15, 23, 42, 0.06);
+            --auth-input-bg: #F8FAFC;
+            --auth-text-title: #0F172A;
+            --auth-text-label: #475569;
+            --auth-text-muted: #64748B;
+            --auth-text-body: #0F172A;
+            --auth-placeholder: #94A3B8;
+            --auth-btn-primary-bg: #0F172A;
+            --auth-btn-primary-text: #FFFFFF;
+            --auth-btn-sec-bg: #F1F5F9;
+            --auth-btn-sec-text: #334155;
+            --auth-btn-sec-border: #E2E8F0;
+            --auth-icon-bg: #F1F5F9;
+            --auth-icon-color: #0F172A;
+            --auth-icon-border: #E2E8F0;
+            --auth-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background-color: var(--auth-bg);
+            color: var(--auth-text-body);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .auth-card {
+            background-color: var(--auth-card-bg);
+            border: 1px solid var(--auth-border);
+            border-radius: 18px;
+            padding: 34px 28px;
+            box-shadow: var(--auth-shadow);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .auth-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .auth-brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background-color: var(--auth-icon-bg);
+            border: 1px solid var(--auth-icon-border);
+            color: var(--auth-icon-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .auth-brand-title {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0;
+            color: var(--auth-text-title);
+            line-height: 1.2;
+        }
+
+        .auth-brand-subtitle {
+            font-size: 12px;
+            color: var(--auth-text-muted);
+            margin: 0;
+        }
+
+        .auth-theme-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background-color: var(--auth-btn-sec-bg);
+            border: 1px solid var(--auth-btn-sec-border);
+            color: var(--auth-text-label);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+            outline: none;
+        }
+
+        .auth-theme-btn:active {
+            transform: scale(0.92);
+        }
+
+        .form-label-custom {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--auth-text-label);
+            margin-bottom: 7px;
+            display: block;
+        }
+
+        .auth-input-group {
+            display: flex;
+            align-items: center;
+            background-color: var(--auth-input-bg);
+            border: 1px solid var(--auth-border);
+            border-radius: 10px;
+            padding: 0 14px;
+            height: 44px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .auth-input-group:focus-within {
+            border-color: var(--auth-border-focus);
+            box-shadow: 0 0 0 3px var(--auth-focus-ring);
+        }
+
+        .auth-input-group input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--auth-text-body);
+            font-family: inherit;
+        }
+
+        .auth-input-group input::placeholder {
+            color: var(--auth-placeholder);
+        }
+
+        .auth-eye-btn {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--auth-text-muted);
+            padding: 2px 0 2px 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-auth-primary {
+            background-color: var(--auth-btn-primary-bg);
+            color: var(--auth-btn-primary-text) !important;
+            border: none;
+            border-radius: 10px;
+            height: 44px;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            margin-top: 6px;
+        }
+
+        .btn-auth-primary:hover {
+            opacity: 0.92;
+        }
+
+        .btn-auth-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-auth-secondary {
+            background-color: var(--auth-btn-sec-bg);
+            color: var(--auth-btn-sec-text) !important;
+            border: 1px solid var(--auth-btn-sec-border);
+            border-radius: 10px;
+            height: 40px;
+            width: 100%;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+            margin-top: 10px;
+        }
+
+        .btn-auth-secondary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-auth-secondary:active {
+            transform: scale(0.99);
+        }
+
+        .auth-footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--auth-border);
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--auth-text-muted);
+        }
+
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 13, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .auth-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="auth-header">
+                <div class="auth-brand">
+                    <div class="auth-brand-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <div>
+                        <h1 class="auth-brand-title">DompetKu</h1>
+                        <p class="auth-brand-subtitle">Sistem Kas Mahasiswa</p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="toggleTheme()" class="auth-theme-btn" title="Mode Tampilan">
+                    <i class="theme-toggle-icon fs-6"></i>
+                </button>
+            </div>
+
+            <?php if (!empty($error_msg)): ?>
+                <div class="alert alert-danger rounded-3 py-2 px-3 small mb-3 border-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span><?= $error_msg ?></span>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!empty($success_msg)): ?>
+                <div class="alert alert-success rounded-3 py-2 px-3 small mb-3 border-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span><?= $success_msg ?></span>
+                </div>
+            <?php endif; ?>
+
+            <form action="login.php" method="POST" id="loginForm">
+    <?= csrf_field() ?>
+                <input type="hidden" name="client_is_mobile" id="clientIsMobile" value="0">
+
+                <div class="mb-3">
+                    <label class="form-label-custom">Username</label>
+                    <div class="auth-input-group">
+                        <input type="text" name="username" id="inputUsername" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="form-label-custom mb-0">Kata Sandi</label>
+                        <button type="button" class="btn btn-link p-0 text-decoration-none" style="font-size: 12px; color: var(--auth-text-muted);" data-bs-toggle="modal" data-bs-target="#modalLupaPassword">Lupa kata sandi?</button>
+                    </div>
+                    <div class="auth-input-group mt-2">
+                        <input type="password" name="password" id="inputPassword" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+                        <button type="button" class="auth-eye-btn" onclick="togglePassVisibility()" tabindex="-1">
+                            <i class="bi bi-eye" id="toggleEyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-auth-primary">
+                    <span>Masuk ke Sistem</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+
+            <form action="login.php" method="POST" class="mt-2" onsubmit="if(document.getElementById('guestIsMobile')) document.getElementById('guestIsMobile').value = (window.innerWidth < 992) ? '1' : '0';">
+                <?= csrf_field() ?>
+                <input type="hidden" name="guest_demo" value="1">
+                <input type="hidden" name="client_is_mobile" id="guestIsMobile" value="0">
+                <button type="submit" class="btn btn-outline-secondary w-100 py-2 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" style="font-size: 13px; border-color: var(--auth-input-border); color: var(--auth-text-title);">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Coba Mode Tamu (Demo Terpisah)</span>
+                </button>
+            </form>
+
+            <div class="text-center mt-3 pt-1">
+                <span style="font-size: 13px; color: var(--auth-text-muted);">Belum punya akun?</span>
+                <a href="<?= base_url('register.php') ?>" class="fw-semibold text-decoration-none ms-1" style="color: var(--auth-text-title); text-decoration: underline !important; font-size: 13px;">Daftar Akun Baru</a>
+            </div>
+
+            <div class="auth-footer">
+                Universitas Gunadarma • Sistem Informasi PBW
+            </div>
+
+        </div>
+    </div>
+
+    <div id="loginTransitionOverlay" class="auth-overlay">
+        <div class="text-center px-4">
+            <div class="spinner-border text-light mb-3" style="width: 2.2rem; height: 2.2rem; border-width: 2.5px;" role="status">
+                <span class="visually-hidden">Memuat...</span>
+            </div>
+            <div class="fw-semibold text-white small">Memverifikasi Sesi...</div>
+        </div>
+    </div>
+
+    <!-- Modal Lupa Kata Sandi -->
+    <div class="modal fade" id="modalLupaPassword" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3 rounded-4 border" style="background: var(--auth-card-bg); color: var(--auth-text-title); border-color: var(--auth-card-border) !important;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Reset Kata Sandi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="login.php" method="POST">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="reset_password_action" value="1">
+                    <div class="modal-body py-3">
+                        <p class="small mb-3" style="color: var(--auth-text-muted);">Masukkan username dan <strong>Kode Pemulihan</strong> (<code>DKU-...</code>) yang Anda simpan saat daftar atau dari menu Profil.</p>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Username</label>
+                            <input type="text" name="reset_username" class="form-control form-control-sm rounded-3" placeholder="Username Anda" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Kode Pemulihan</label>
+                            <input type="text" name="recovery_code" class="form-control form-control-sm rounded-3 text-uppercase" placeholder="DKU-XXXX-XXXX" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Kata Sandi Baru (min. 6 karakter)</label>
+                            <input type="password" name="new_password" class="form-control form-control-sm rounded-3" minlength="6" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold">Konfirmasi Kata Sandi Baru</label>
+                            <input type="password" name="confirm_password" class="form-control form-control-sm rounded-3" minlength="6" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-sm btn-dark rounded-3 px-3">Reset Kata Sandi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function togglePassVisibility() {
+            const passInput = document.getElementById('inputPassword');
+            const icon = document.getElementById('toggleEyeIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                passInput.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+
+        function triggerLoginTransition() {
+            const overlay = document.getElementById('loginTransitionOverlay');
+            if (overlay) {
+                overlay.classList.add('show');
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            if (document.getElementById('clientIsMobile')) {
+                document.getElementById('clientIsMobile').value = (window.innerWidth < 992) ? '1' : '0';
+            }
+            triggerLoginTransition();
+        });
+    </script>
+</body>
+</html>
