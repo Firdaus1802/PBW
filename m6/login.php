@@ -569,65 +569,28 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
     </script>
     <script>
     (function() {
-        const svg = document.getElementById('loginInteractiveSvg');
-        const eyeL = document.getElementById('eyeLeft');
-        const eyeR = document.getElementById('eyeRight');
-        const coin = document.getElementById('cursorBill');
-        const wallet = document.getElementById('loginWallet');
-        const mouth = document.getElementById('lgMouth');
-        const sparkles = document.getElementById('lgSparkles');
-        if (!svg || !eyeL || !eyeR || !coin) return;
+        const showcase = document.getElementById('authShowcase');
+        const scene = document.getElementById('scene3d');
+        const glare = document.getElementById('cardGlare');
+        if (!showcase || !scene) return;
 
-        document.addEventListener('mousemove', (e) => {
-            const rect = svg.getBoundingClientRect();
-            const svgX = ((e.clientX - rect.left) / rect.width) * 240;
-            const svgY = ((e.clientY - rect.top) / rect.height) * 175;
-
-            const scene = document.getElementById('scene3d');
-            if (scene) {
-                const rotY = Math.max(-14, Math.min(14, (svgX - 120) / 10));
-                const rotX = Math.max(-10, Math.min(10, -(svgY - 87) / 10));
-                scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+        showcase.addEventListener('mousemove', (e) => {
+            const rect = scene.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
+            const rotY = Math.max(-16, Math.min(16, ((x - rect.width / 2) / (rect.width / 2)) * 14));
+            const rotX = Math.max(-12, Math.min(12, -((y - rect.height / 2) / (rect.height / 2)) * 12));
+            scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            if (glare) {
+                glare.style.opacity = '1';
+                glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
-
-            const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
-            const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
-            eyeL.setAttribute('cx', 67 + dx);
-            eyeL.setAttribute('cy', 64 + dy);
-            eyeR.setAttribute('cx', 91 + dx);
-            eyeR.setAttribute('cy', 64 + dy);
-
-            if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
-                const tx = Math.max(-45, Math.min(60, svgX - 132));
-                const ty = Math.max(-35, Math.min(60, svgY - 70));
-                coin.style.transform = `translate(${tx}px, ${ty}px)`;
-
-                const armPath = document.getElementById('lgArmPath');
-                if (armPath) {
-                    const hx = 130 + tx;
-                    const hy = 82 + ty;
-                    const cx = (100 + hx) / 2 + 4;
-                    const cy = Math.max(hy, 122) + 14;
-                    armPath.setAttribute('d', `M100 122 Q${cx} ${cy} ${hx} ${hy}`);
-                }
-
-                const distToWallet = Math.hypot(svgX - 184, svgY - 124);
-                const flap = document.getElementById('walletFlap');
-                const grin = document.getElementById('lgGrin');
-                if (distToWallet < 46) {
-                    wallet.style.transform = 'scale(1.08)';
-                    if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
-                    mouth.style.opacity = '0';
-                    if (grin) grin.style.opacity = '1';
-                    sparkles.style.opacity = '1';
-                } else {
-                    wallet.style.transform = 'scale(1)';
-                    if (flap) flap.style.transform = 'rotateX(0deg)';
-                    mouth.style.opacity = '1';
-                    if (grin) grin.style.opacity = '0';
-                    sparkles.style.opacity = '0';
-                }
-            }
+        });
+        showcase.addEventListener('mouseleave', () => {
+            scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            if (glare) glare.style.opacity = '0';
         });
     })();
     </script>
@@ -1098,109 +1061,24 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 225px; perspective: 900px;">
-                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.15s ease-out; width: 250px; height: 185px; display: flex; align-items: center; justify-content: center;">
-                    <svg id="loginInteractiveSvg" viewBox="0 0 240 175" width="250" height="185" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible; transform: translateZ(20px);">
-                        <defs>
-                            <linearGradient id="lgHoodie" x1="15%" y1="0%" x2="85%" y2="100%">
-                                <stop offset="0%" stop-color="#64748B"/>
-                                <stop offset="45%" stop-color="#334155"/>
-                                <stop offset="100%" stop-color="#0F172A"/>
-                            </linearGradient>
-                            <radialGradient id="lgSkin" cx="35%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#FFF1E6"/>
-                                <stop offset="50%" stop-color="#F5C6A5"/>
-                                <stop offset="85%" stop-color="#D99B72"/>
-                                <stop offset="100%" stop-color="#B87650"/>
-                            </radialGradient>
-                            <radialGradient id="lgHair" cx="35%" cy="20%" r="75%">
-                                <stop offset="0%" stop-color="#334155"/>
-                                <stop offset="55%" stop-color="#0F172A"/>
-                                <stop offset="100%" stop-color="#020617"/>
-                            </radialGradient>
-                            <radialGradient id="lgCoin" cx="35%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#FEF9C3"/>
-                                <stop offset="45%" stop-color="#FACC15"/>
-                                <stop offset="100%" stop-color="#B45309"/>
-                            </radialGradient>
-                            <linearGradient id="lgWalletBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#3F3F46"/>
-                                <stop offset="50%" stop-color="#18181B"/>
-                                <stop offset="100%" stop-color="#09090B"/>
-                            </linearGradient>
-                            <filter id="lgShadow3d" x="-25%" y="-25%" width="150%" height="150%">
-                                <feDropShadow dx="2" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.55"/>
-                            </filter>
-                        </defs>
-                        <!-- Soft 3D Ground Shadow -->
-                        <ellipse cx="120" cy="164" rx="92" ry="8" fill="rgba(0,0,0,0.38)"/>
+                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 210px; perspective: 1000px;">
+                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 290px; height: 176px; position: relative; border-radius: 20px; background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 24px 48px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
+                        <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.24) 0%, transparent 60%); opacity: 0; transition: opacity 0.2s ease;"></div>
 
-                        <!-- 3D Character -->
-                        <g id="lgCharacter" filter="url(#lgShadow3d)">
-                            <!-- Ears with inner depth -->
-                            <ellipse cx="50" cy="66" rx="5.5" ry="8" fill="#D99B72"/>
-                            <ellipse cx="102" cy="66" rx="5.5" ry="8" fill="#C6845C"/>
-                            <!-- Hoodie / Jacket with 3D rim -->
-                            <path d="M32 158 C32 118 51 102 76 102 C101 102 120 118 120 158 Z" fill="url(#lgHoodie)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-                            <path d="M62 104 L76 128 L90 104" fill="#0F172A" opacity="0.45"/>
-                            <path d="M63 105 L76 126 L89 105" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Neck + chin shadow -->
-                            <rect x="67" y="88" width="18" height="18" rx="6" fill="#C6845C"/>
-                            <ellipse cx="76" cy="94" rx="10" ry="4" fill="rgba(0,0,0,0.2)"/>
-                            <!-- Face (3D volumetric shading) -->
-                            <path d="M50 58 C50 38 61 30 76 30 C91 30 102 38 102 58 L100 76 C99 88 88 96 76 96 C64 96 53 88 52 76 Z" fill="url(#lgSkin)"/>
-                            <!-- Nose bridge 3D shadow -->
-                            <path d="M76 62 L75 72 L79 73" stroke="rgba(160,90,55,0.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Stylish Memoji-style Hair -->
-                            <path d="M47 58 C44 35 55 18 76 18 C97 18 108 33 105 56 C103 44 95 36 82 34 C69 32 56 38 47 58 Z" fill="url(#lgHair)"/>
-                            <path d="M62 22 C76 16 94 22 101 35 C90 27 74 26 62 22 Z" fill="#334155" opacity="0.55"/>
-                            <!-- Eyebrows -->
-                            <path d="M58 54 Q65 50 71 53" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M81 53 Q87 50 94 54" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
-                            <!-- 3D Glossy Eyes -->
-                            <ellipse cx="65" cy="63" rx="5.8" ry="6.2" fill="#FFFFFF"/>
-                            <ellipse cx="87" cy="63" rx="5.8" ry="6.2" fill="#FFFFFF"/>
-                            <circle id="eyeLeft" cx="65" cy="63" r="3.3" fill="#0F172A"/>
-                            <circle id="eyeRight" cx="87" cy="63" r="3.3" fill="#0F172A"/>
-                            <circle cx="63.5" cy="61" r="1.2" fill="#FFFFFF"/>
-                            <circle cx="85.5" cy="61" r="1.2" fill="#FFFFFF"/>
-                            <!-- Neutral Smile -->
-                            <path id="lgMouth" d="M69 81 Q76 85 83 81" stroke="#8C4A2F" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                            <!-- Happy White-Teeth Grin (shown when coin is near wallet) -->
-                            <g id="lgGrin" style="opacity: 0; transition: opacity 0.15s ease;">
-                                <path d="M66 78 Q76 77 86 78 C86 88 81 91 76 91 C71 91 66 88 66 78 Z" fill="#7F1D1D"/>
-                                <path d="M67 78.5 Q76 77.5 85 78.5 L84 82.5 Q76 83.5 68 82.5 Z" fill="#FFFFFF"/>
-                                <ellipse cx="76" cy="88" rx="5" ry="2.2" fill="#F87171"/>
-                            </g>
-                        </g>
+                        <div class="d-flex align-items-center justify-content-between" style="transform: translateZ(20px);">
+                            <div style="width: 34px; height: 24px; border-radius: 6px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);"></div>
+                            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(248,250,252,0.75);">DompetKu</span>
+                        </div>
 
-                        <!-- 3D Wallet with Opening Flap -->
-                        <g id="loginWallet" filter="url(#lgShadow3d)" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 132px;">
-                            <rect x="150" y="106" width="68" height="48" rx="11" fill="#18181B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#3F3F46" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
-                            <rect x="150" y="118" width="68" height="36" rx="11" fill="url(#lgWalletBody)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-                            <rect x="196" y="128" width="24" height="12" rx="6" fill="#E2E8F0"/>
-                            <circle cx="203" cy="134" r="2" fill="#0F172A"/>
-                        </g>
+                        <div style="transform: translateZ(30px);">
+                            <div style="font-size: 11px; color: rgba(248,250,252,0.6); margin-bottom: 2px;">Saldo Kas Mahasiswa</div>
+                            <div class="fw-bold" style="font-size: 22px; letter-spacing: -0.5px; color: #FFFFFF;">Rp •••••••</div>
+                        </div>
 
-                        <!-- Sparkles -->
-                        <g id="lgSparkles" style="opacity: 0; transition: opacity 0.2s ease;">
-                            <path d="M184 74 L186 80 L192 82 L186 84 L184 90 L182 84 L176 82 L182 80 Z" fill="#FACC15"/>
-                            <path d="M140 90 L141.5 94 L145.5 95.5 L141.5 97 L140 101 L138.5 97 L134.5 95.5 L138.5 94 Z" fill="#FDE047"/>
-                        </g>
-
-                        <!-- Connected 3D Arm -->
-                        <path id="lgArmPath" d="M100 122 Q115 110 130 82" stroke="url(#lgHoodie)" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#lgShadow3d)"/>
-
-                        <!-- 3D Hand + Rp Coin -->
-                        <g id="cursorBill" filter="url(#lgShadow3d)" style="transition: transform 0.08s ease-out;">
-                            <circle cx="136" cy="72" r="14" fill="url(#lgCoin)" stroke="#FEF08A" stroke-width="1.8"/>
-                            <circle cx="136" cy="72" r="10.5" stroke="rgba(180,83,9,0.35)" stroke-width="1" fill="none"/>
-                            <text x="136" y="76" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
-                            <circle cx="130" cy="82" r="6.5" fill="url(#lgSkin)"/>
-                            <ellipse cx="133" cy="79" rx="3.5" ry="2.2" transform="rotate(-25 133 79)" fill="#F5C6A5" stroke="#D99B72" stroke-width="0.6"/>
-                        </g>
-                    </svg>
+                        <div class="d-flex align-items-center justify-content-between" style="transform: translateZ(18px); font-size: 11.5px; color: rgba(248,250,252,0.75);">
+                            <span>Catatan Harian</span>
+                            <span class="fw-semibold" style="color: #FDE047;">Auto-Sync</span>
+                        </div>
                     </div>
                 </div>
 
@@ -1292,65 +1170,28 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
     </script>
     <script>
     (function() {
-        const svg = document.getElementById('loginInteractiveSvg');
-        const eyeL = document.getElementById('eyeLeft');
-        const eyeR = document.getElementById('eyeRight');
-        const coin = document.getElementById('cursorBill');
-        const wallet = document.getElementById('loginWallet');
-        const mouth = document.getElementById('lgMouth');
-        const sparkles = document.getElementById('lgSparkles');
-        if (!svg || !eyeL || !eyeR || !coin) return;
+        const showcase = document.getElementById('authShowcase');
+        const scene = document.getElementById('scene3d');
+        const glare = document.getElementById('cardGlare');
+        if (!showcase || !scene) return;
 
-        document.addEventListener('mousemove', (e) => {
-            const rect = svg.getBoundingClientRect();
-            const svgX = ((e.clientX - rect.left) / rect.width) * 240;
-            const svgY = ((e.clientY - rect.top) / rect.height) * 175;
-
-            const scene = document.getElementById('scene3d');
-            if (scene) {
-                const rotY = Math.max(-14, Math.min(14, (svgX - 120) / 10));
-                const rotX = Math.max(-10, Math.min(10, -(svgY - 87) / 10));
-                scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+        showcase.addEventListener('mousemove', (e) => {
+            const rect = scene.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
+            const rotY = Math.max(-16, Math.min(16, ((x - rect.width / 2) / (rect.width / 2)) * 14));
+            const rotX = Math.max(-12, Math.min(12, -((y - rect.height / 2) / (rect.height / 2)) * 12));
+            scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            if (glare) {
+                glare.style.opacity = '1';
+                glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
-
-            const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
-            const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
-            eyeL.setAttribute('cx', 67 + dx);
-            eyeL.setAttribute('cy', 64 + dy);
-            eyeR.setAttribute('cx', 91 + dx);
-            eyeR.setAttribute('cy', 64 + dy);
-
-            if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
-                const tx = Math.max(-45, Math.min(60, svgX - 132));
-                const ty = Math.max(-35, Math.min(60, svgY - 70));
-                coin.style.transform = `translate(${tx}px, ${ty}px)`;
-
-                const armPath = document.getElementById('lgArmPath');
-                if (armPath) {
-                    const hx = 130 + tx;
-                    const hy = 82 + ty;
-                    const cx = (100 + hx) / 2 + 4;
-                    const cy = Math.max(hy, 122) + 14;
-                    armPath.setAttribute('d', `M100 122 Q${cx} ${cy} ${hx} ${hy}`);
-                }
-
-                const distToWallet = Math.hypot(svgX - 184, svgY - 124);
-                const flap = document.getElementById('walletFlap');
-                const grin = document.getElementById('lgGrin');
-                if (distToWallet < 46) {
-                    wallet.style.transform = 'scale(1.08)';
-                    if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
-                    mouth.style.opacity = '0';
-                    if (grin) grin.style.opacity = '1';
-                    sparkles.style.opacity = '1';
-                } else {
-                    wallet.style.transform = 'scale(1)';
-                    if (flap) flap.style.transform = 'rotateX(0deg)';
-                    mouth.style.opacity = '1';
-                    if (grin) grin.style.opacity = '0';
-                    sparkles.style.opacity = '0';
-                }
-            }
+        });
+        showcase.addEventListener('mouseleave', () => {
+            scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            if (glare) glare.style.opacity = '0';
         });
     })();
     </script>
