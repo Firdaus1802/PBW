@@ -1,8 +1,8 @@
-# KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web
+# DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web
 
 Aplikasi web untuk mencatat, mengelola, dan memonitor keuangan kas mahasiswa dan kas kelas secara transparan, akuntabel, dan rapi. Proyek akhir mata kuliah **Pemrograman Berbasis Web (PBW)** Universitas Gunadarma, dibangun dengan PHP native (PDO) dan MySQL/MariaDB, dan dijalankan di localhost (XAMPP).
 
-Pengelolaan kas kelas atau kas organisasi mahasiswa sering kali masih dilakukan secara konvensional (buku tulis manual atau spreadsheet chat grup) yang rawan hilang, sulit dilacak riwayat perubahannya, dan kurang transparan bagi seluruh anggota. KasMahasiswa hadir sebagai solusi terpusat bagi bendahara dan mahasiswa untuk **mencatat pemasukan/pengeluaran**, **mengelompokkan transaksi berdasarkan kategori**, **menyaring laporan keuangan per periode**, serta **mengekspor rekapitulasi ke format Excel**.
+Pengelolaan kas kelas atau kas organisasi mahasiswa sering kali masih dilakukan secara konvensional (buku tulis manual atau spreadsheet chat grup) yang rawan hilang, sulit dilacak riwayat perubahannya, dan kurang transparan bagi seluruh anggota. DompetKu hadir sebagai solusi terpusat bagi bendahara dan mahasiswa untuk **mencatat pemasukan/pengeluaran**, **mengelompokkan transaksi berdasarkan kategori**, **menyaring laporan keuangan per periode**, serta **mengekspor rekapitulasi ke format Excel**.
 
 ## Fitur Utama
 
@@ -36,8 +36,18 @@ Pengelolaan kas kelas atau kas organisasi mahasiswa sering kali masih dilakukan 
 
 - **Penyaringan Rentang Tanggal & Periode**: Filter transaksi kas berdasarkan periode (*Semua*, *Bulan Ini*, *Bulan Lalu*, *7 Hari Terakhir*) saat mengekspor ke Excel.
 - **Kilas Balik Bulan Ini & Ekspor PNG**: Kartu ringkasan bulanan otomatis (*Rasio Tabungan* & *Pos Terbesar*) yang dapat diunduh sebagai gambar `.png`.
-- **Ekspor Excel, Backup & Restore JSON**: Ekspor rekapitulasi ke `.xls`, cadangan `.json` (`export_json.php`), serta pemulihan data (`import_json.php`) tanpa duplikasi.
-- **PWA & Keamanan Ekstra**: Mendukung instalasi PWA (`sw.js`), ubah password, dan kunci layar **PIN 4-Digit**.
+- **Ekspor Excel, Backup, Restore JSON & Salin WA**: Ekspor rekapitulasi ke `.xls`, cadangan `.json` (`export_json.php`), pemulihan data (`import_json.php`), serta tombol **Salin Ringkasan WhatsApp** 1-klik di desktop dan mobile.
+- **PWA, Mode Privasi & Keamanan Ekstra**: Mendukung instalasi PWA (`sw.js`), indikator status offline, **Mode Privasi (Blur Saldo)**, ubah password, dan kunci layar **PIN 4-Digit**.
+
+### Shortcut Keyboard (Dashboard Desktop)
+
+| Shortcut | Fungsi |
+| --- | --- |
+| `Ctrl + K` (atau `⌘K`) | Buka **Command Palette** untuk navigasi dan aksi cepat |
+| `N` | Buka modal **Catat Transaksi** dengan auto-fokus ke nominal |
+| `P` | Aktifkan / nonaktifkan **Mode Privasi** (blur nominal saldo) |
+| `Ctrl + B` atau `[` | Perkecil / perbesar **Sidebar** ke mode mini |
+| `/` | Fokus langsung ke kolom **Pencarian Transaksi** |
 
 ## Teknologi
 
@@ -112,7 +122,8 @@ Pengelolaan kas kelas atau kas organisasi mahasiswa sering kali masih dilakukan 
 - **Proteksi CSRF**: Seluruh formulir `POST` (login, registrasi, transaksi, dan kategori) dilindungi token CSRF yang diverifikasi menggunakan `hash_equals()`.
 - **Enkripsi Kredensial & Sesi Aman**: Password disimpan dengan algoritma BCRYPT (`password_hash` / `password_verify`), disertai *rate limiting* login, cookie sesi `httponly` + `SameSite=Lax`, dan *security headers* (`X-Frame-Options`, `X-Content-Type-Options`).
 - **Anti-IDOR & Integritas Referensial**: Kueri edit/hapus memverifikasi kepemilikan `id_user`, serta basis data menerapkan *Foreign Key Constraint* (`ON UPDATE CASCADE`, `ON DELETE RESTRICT`).
-- **Proteksi Direktori & Error Handling**: Akses langsung ke `database/` dan `m6/config/` diblokir lewat `.htaccess`, dan pesan galat basis data dicatat ke `error_log` tanpa diekspos ke pengguna.
+- **Proteksi Direktori, Vercel & Error Handling**: Akses langsung ke `database/`, `m6/config/`, `tests/`, dan `docs/` diblokir lewat `.htaccess` dan `vercel.json` (status `403`), serta pesan galat basis data dicatat ke `error_log` tanpa diekspos ke pengguna.
+- **Health Check & CI**: Tersedia endpoint `/api/health.php` dan workflow GitHub Actions (`.github/workflows/php-lint.yml`) untuk memeriksa sintaks seluruh berkas PHP secara otomatis setiap push.
 
 ## Dokumentasi & Pengujian
 
