@@ -665,6 +665,49 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             });
         }
 
+        showcase.addEventListener('click', () => {
+            if (!cardPopped) {
+                cardPopped = true;
+                coin.style.opacity = '0';
+                coin.style.transform = 'translate3d(0px, 115px, 10px) scale(0.5)';
+                wallet.style.width = '196px';
+                wallet.style.height = '96px';
+                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
+                const wBack = document.getElementById('walletBackLayer');
+                if (wBack) {
+                    wBack.style.width = '196px';
+                    wBack.style.height = '96px';
+                    wBack.style.opacity = '1';
+                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
+                }
+                atm.style.opacity = '1';
+                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
+                atm.classList.add('popped');
+                const wr = document.getElementById('walletRipple');
+                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
+                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const gm = document.getElementById('guyMouth3d');
+                if (gm) {
+                    gm.style.height = '10px';
+                    gm.style.background = '#FFFFFF';
+                    gm.style.border = '1.5px solid #7F1D1D';
+                    gm.style.borderRadius = '2px 2px 12px 12px';
+                }
+                const amtEl = document.getElementById('atmAmountText');
+                if (amtEl) {
+                    let cur = 0;
+                    const step = () => {
+                        cur = Math.min(100000, cur + 8000);
+                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
+                        if (cur < 100000) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                }
+            }
+        });
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
@@ -851,6 +894,30 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         [data-theme="light"] .auth-grid-bg {
             background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
         }
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes coinIdle {
+            0%, 100% { margin-top: 0px; }
+            50% { margin-top: -7px; }
+        }
+        .auth-card {
+            animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #coin3d {
+            animation: coinIdle 2.6s ease-in-out infinite;
+        }
+        .auth-btn-primary {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
+        }
+        .auth-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+        }
+        .auth-btn-primary:active {
+            transform: translateY(0px) scale(0.98);
+        }
         .wallet-ripple {
             position: absolute; inset: -6px; border-radius: 22px;
             border: 2px solid rgba(250, 204, 21, 0.7);
@@ -946,6 +1013,30 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         [data-theme="light"] .auth-grid-bg {
             background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+        }
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes coinIdle {
+            0%, 100% { margin-top: 0px; }
+            50% { margin-top: -7px; }
+        }
+        .auth-card {
+            animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #coin3d {
+            animation: coinIdle 2.6s ease-in-out infinite;
+        }
+        .auth-btn-primary {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease !important;
+        }
+        .auth-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+        }
+        .auth-btn-primary:active {
+            transform: translateY(0px) scale(0.98);
         }
         .wallet-ripple {
             position: absolute; inset: -6px; border-radius: 22px;
@@ -1306,6 +1397,9 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             <div class="auth-right" id="authShowcase">
                 <div class="auth-grid-bg"></div>
+                <div style="position: absolute; top: 18px; right: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.85); pointer-events: none;">
+                    <i class="bi bi-stars me-1" style="color: #FACC15;"></i>Interactive 3D
+                </div>
                 <div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
@@ -1594,6 +1688,49 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
             });
         }
+
+        showcase.addEventListener('click', () => {
+            if (!cardPopped) {
+                cardPopped = true;
+                coin.style.opacity = '0';
+                coin.style.transform = 'translate3d(0px, 115px, 10px) scale(0.5)';
+                wallet.style.width = '196px';
+                wallet.style.height = '96px';
+                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
+                const wBack = document.getElementById('walletBackLayer');
+                if (wBack) {
+                    wBack.style.width = '196px';
+                    wBack.style.height = '96px';
+                    wBack.style.opacity = '1';
+                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
+                }
+                atm.style.opacity = '1';
+                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
+                atm.classList.add('popped');
+                const wr = document.getElementById('walletRipple');
+                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
+                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const gm = document.getElementById('guyMouth3d');
+                if (gm) {
+                    gm.style.height = '10px';
+                    gm.style.background = '#FFFFFF';
+                    gm.style.border = '1.5px solid #7F1D1D';
+                    gm.style.borderRadius = '2px 2px 12px 12px';
+                }
+                const amtEl = document.getElementById('atmAmountText');
+                if (amtEl) {
+                    let cur = 0;
+                    const step = () => {
+                        cur = Math.min(100000, cur + 8000);
+                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
+                        if (cur < 100000) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                }
+            }
+        });
 
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
