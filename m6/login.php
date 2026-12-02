@@ -581,8 +581,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         let activeBillValue = 100000;
         window.setBillAmount = function(val, grad, label, btnEl) {
             activeBillValue = val;
-            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.outline = 'none'; });
-            if (btnEl) btnEl.style.outline = '1.5px solid currentColor';
+            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.background = 'transparent'; b.style.fontWeight = '600'; });
+            if (btnEl) { btnEl.style.background = 'rgba(255,255,255,0.2)'; btnEl.style.fontWeight = '700'; }
             coin.style.background = grad;
             const spans = coin.querySelectorAll('span');
             if (spans[1]) spans[1].textContent = label;
@@ -638,7 +638,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
                 const guyEl = document.getElementById('guy3d');
                 if (guyEl) {
                     guyEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
@@ -756,7 +756,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
                     gm.style.height = '10px';
@@ -800,7 +800,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
             const arm = document.getElementById('guyArm3d');
             if (arm) arm.style.transform = 'rotate(-28deg)';
-            document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
+            document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(0px) skewX(-22deg)'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
                 gm.style.height = '6px';
@@ -1563,15 +1563,36 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- 3D Wayfarer Sunglasses (lifts up when peeking) -->
-                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 3px; margin-top: 2px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
-                                        <div style="width: 23px; height: 14px; border-radius: 5px 4px 8px 7px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
-                                        </div>
-                                        <div style="width: 4px; height: 2.5px; background: #0F172A;"></div>
-                                        <div style="width: 23px; height: 14px; border-radius: 4px 5px 7px 8px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
-                                        </div>
+                                    <!-- Classy Aviator / Clubmaster Sunglasses (lifts up when peeking) -->
+                                    <div id="guySunglasses" style="position: relative; z-index: 2; margin-top: 1px; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
+                                        <svg viewBox="0 0 64 24" width="54" height="20" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45)); overflow: visible;">
+                                            <defs>
+                                                <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#334155"/>
+                                                    <stop offset="50%" stop-color="#0F172A"/>
+                                                    <stop offset="100%" stop-color="#020617"/>
+                                                </linearGradient>
+                                                <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#FDE68A"/>
+                                                    <stop offset="50%" stop-color="#D97706"/>
+                                                    <stop offset="100%" stop-color="#FDE68A"/>
+                                                </linearGradient>
+                                                <clipPath id="aviatorClip">
+                                                    <path d="M5 4 C10 2 22 2 27 5 C28 11 26 19 18 20 C9 20 5 14 5 4 Z"/>
+                                                    <path d="M37 5 C42 2 54 2 59 4 C59 14 55 20 46 20 C38 19 36 11 37 5 Z"/>
+                                                </clipPath>
+                                            </defs>
+                                            <!-- Metallic Gold Bridge & Browline -->
+                                            <path d="M27 5 Q32 3 37 5" stroke="url(#goldFrame)" stroke-width="1.8" fill="none"/>
+                                            <path d="M24 3 Q32 1.5 40 3" stroke="url(#goldFrame)" stroke-width="1.1" fill="none"/>
+                                            <!-- Left & Right Aviator Lenses -->
+                                            <path d="M5 4 C10 2 22 2 27 5 C28 11 26 19 18 20 C9 20 5 14 5 4 Z" fill="url(#lensGrad)" stroke="url(#goldFrame)" stroke-width="1.4"/>
+                                            <path d="M37 5 C42 2 54 2 59 4 C59 14 55 20 46 20 C38 19 36 11 37 5 Z" fill="url(#lensGrad)" stroke="url(#goldFrame)" stroke-width="1.4"/>
+                                            <!-- Specular Glint -->
+                                            <g clip-path="url(#aviatorClip)">
+                                                <rect class="guy-glint" x="-16" y="0" width="12" height="24" fill="rgba(255,255,255,0.75)" transform="skewX(-22)" style="transition: transform 0.5s ease;"/>
+                                            </g>
+                                        </svg>
                                     </div>
                                     <!-- Subtle Nose -->
                                     <div style="width: 4px; height: 6px; border-right: 1.5px solid rgba(140,74,47,0.35); border-bottom: 1.5px solid rgba(140,74,47,0.35); border-radius: 0 0 3px 0; margin-top: 2px;"></div>
@@ -1631,10 +1652,13 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             </div>
                         </div>
 
-                        <!-- Floating 3D Rp 100.000 Banknote (follows cursor) -->
-                        <div id="coin3d" style="position: absolute; top: 10px; left: 45%; width: 92px; height: 46px; border-radius: 8px; background: linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%); border: 1.5px solid rgba(255,255,255,0.45); box-shadow: 0 12px 24px rgba(0,0,0,0.4), inset 0 0 0 3px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #FFF1F2; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
-                            <span style="font-size: 9px; font-weight: 700; opacity: 0.85;">RP</span>
-                            <span style="font-size: 12.5px; font-weight: 800; letter-spacing: -0.3px;">100.000</span>
+                        <!-- Floating iOS-Style Currency Pass (follows cursor) -->
+                        <div id="coin3d" style="position: absolute; top: 8px; left: 43%; width: 112px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(225, 29, 72, 0.92) 0%, rgba(159, 18, 57, 0.95) 100%); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 14px 28px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.35); display: flex; flex-direction: column; justify-content: space-between; padding: 7px 11px; color: #FFFFFF; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                            <div class="d-flex align-items-center justify-content-between" style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.85;">
+                                <span>IDR</span>
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <span style="font-size: 13.5px; font-weight: 800; letter-spacing: -0.4px; line-height: 1;">Rp 100.000</span>
                         </div>
 
                     </div>
@@ -1642,10 +1666,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
                 <div class="d-flex align-items-center justify-content-between auth-right-footer" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
                     <span>DompetKu</span>
-                    <div class="d-flex align-items-center gap-1">
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: rgba(56,189,248,0.18); color: inherit;" onclick="event.stopPropagation(); setBillAmount(50000, 'linear-gradient(135deg, #38BDF8 0%, #0284C7 55%, #075985 100%)', '50.000', this)">50K</button>
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn active" style="font-size: 10.5px; border-radius: 999px; background: rgba(244,63,94,0.28); color: inherit; outline: 1.5px solid rgba(244,63,94,0.6);" onclick="event.stopPropagation(); setBillAmount(100000, 'linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%)', '100.000', this)">100K</button>
-                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: rgba(168,85,247,0.18); color: inherit;" onclick="event.stopPropagation(); setBillAmount(500000, 'linear-gradient(135deg, #C084FC 0%, #9333EA 55%, #581C87 100%)', '500.000', this)">500K</button>
+                    <div class="d-flex align-items-center gap-1 p-1" style="background: rgba(120,120,128,0.16); border-radius: 999px;">
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: transparent; color: inherit; font-weight: 600;" onclick="event.stopPropagation(); setBillAmount(50000, 'linear-gradient(135deg, rgba(14,165,233,0.92) 0%, rgba(3,105,161,0.95) 100%)', 'Rp 50.000', this)">50K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn active" style="font-size: 10.5px; border-radius: 999px; background: rgba(255,255,255,0.2); color: inherit; font-weight: 700;" onclick="event.stopPropagation(); setBillAmount(100000, 'linear-gradient(135deg, rgba(225,29,72,0.92) 0%, rgba(159,18,57,0.95) 100%)', 'Rp 100.000', this)">100K</button>
+                        <button type="button" class="btn btn-sm py-0 px-2 border-0 bill-opt-btn" style="font-size: 10.5px; border-radius: 999px; background: transparent; color: inherit; font-weight: 600;" onclick="event.stopPropagation(); setBillAmount(500000, 'linear-gradient(135deg, rgba(147,51,234,0.92) 0%, rgba(88,28,135,0.95) 100%)', 'Rp 500.000', this)">500K</button>
                     </div>
                 </div>
             </div>
@@ -1744,8 +1768,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         let activeBillValue = 100000;
         window.setBillAmount = function(val, grad, label, btnEl) {
             activeBillValue = val;
-            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.outline = 'none'; });
-            if (btnEl) btnEl.style.outline = '1.5px solid currentColor';
+            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.background = 'transparent'; b.style.fontWeight = '600'; });
+            if (btnEl) { btnEl.style.background = 'rgba(255,255,255,0.2)'; btnEl.style.fontWeight = '700'; }
             coin.style.background = grad;
             const spans = coin.querySelectorAll('span');
             if (spans[1]) spans[1].textContent = label;
@@ -1801,7 +1825,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
                 const guyEl = document.getElementById('guy3d');
                 if (guyEl) {
                     guyEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
@@ -1919,7 +1943,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const wr = document.getElementById('walletRipple');
                 if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
                 document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
                     gm.style.height = '10px';
@@ -1963,7 +1987,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
             const arm = document.getElementById('guyArm3d');
             if (arm) arm.style.transform = 'rotate(-28deg)';
-            document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
+            document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(0px) skewX(-22deg)'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
                 gm.style.height = '6px';
