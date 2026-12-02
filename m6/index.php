@@ -1422,7 +1422,7 @@ try {
             </div>
 
             
-            <div id="tabViewAkun" class="tab-view-panel">
+            <div id="tabViewAkun" class="tab-view-panel pb-5 mb-4">
                 <div class="ios-card p-3 mb-3">
                     <div class="d-flex align-items-center gap-3">
                         <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px; border-radius: 16px; background: var(--ios-center-circle-bg); color: var(--ios-center-circle-color); font-size: 18px; font-weight: 700; letter-spacing: -0.3px;">
