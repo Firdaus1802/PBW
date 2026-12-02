@@ -595,14 +595,17 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const ty = Math.max(-45, Math.min(65, svgY - 70));
                 coin.style.transform = `translate(${tx}px, ${ty}px)`;
 
-                const distToWallet = Math.hypot(svgX - 182, svgY - 122);
-                if (distToWallet < 42) {
-                    wallet.style.transform = 'scale(1.1)';
-                    mouth.setAttribute('d', 'M69 78 Q79 90 89 78');
+                const distToWallet = Math.hypot(svgX - 184, svgY - 124);
+                const flap = document.getElementById('walletFlap');
+                if (distToWallet < 46) {
+                    wallet.style.transform = 'scale(1.08)';
+                    if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
+                    mouth.setAttribute('d', 'M67 79 Q76 91 85 79');
                     sparkles.style.opacity = '1';
                 } else {
                     wallet.style.transform = 'scale(1)';
-                    mouth.setAttribute('d', 'M71 80 Q79 84 87 80');
+                    if (flap) flap.style.transform = 'rotateX(0deg)';
+                    mouth.setAttribute('d', 'M69 81 Q76 85 83 81');
                     sparkles.style.opacity = '0';
                 }
             }
@@ -1072,16 +1075,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             <div class="auth-right" id="authShowcase">
                 <div>
-                    <div class="auth-float-pill mb-3">
-                        <i class="bi bi-cursor-fill"></i>
-                        <span>Arahkan kursor ke dompet!</span>
-                    </div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
-                    <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Gerakkan kursor untuk memasukkan koin ke dompet.</p>
+                    <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 210px;">
-                    <svg id="loginInteractiveSvg" viewBox="0 0 240 170" width="240" height="170" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 220px;">
+                    <svg id="loginInteractiveSvg" viewBox="0 0 240 175" width="240" height="175" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
                         <defs>
                             <linearGradient id="lgHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#334155"/>
@@ -1097,41 +1096,55 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             </linearGradient>
                         </defs>
                         <!-- Shadow -->
-                        <ellipse cx="120" cy="158" rx="85" ry="7" fill="rgba(0,0,0,0.28)"/>
+                        <ellipse cx="120" cy="162" rx="88" ry="7" fill="rgba(0,0,0,0.28)"/>
 
-                        <!-- Character -->
+                        <!-- Handsome Character -->
                         <g id="lgCharacter">
-                            <path d="M36 154 C36 118 54 102 78 102 C102 102 120 118 120 154 Z" fill="url(#lgHoodie)"/>
-                            <rect x="69" y="88" width="18" height="16" rx="6" fill="#E8B490"/>
-                            <rect x="50" y="38" width="56" height="56" rx="26" fill="url(#lgSkin)"/>
-                            <path d="M48 62 C48 36 60 26 79 26 C98 26 107 40 106 58 C100 46 88 43 73 45 C60 46 53 52 48 62 Z" fill="#0F172A"/>
+                            <!-- Jacket / Hoodie -->
+                            <path d="M34 158 C34 120 52 104 76 104 C100 104 118 120 118 158 Z" fill="url(#lgHoodie)"/>
+                            <path d="M64 106 L76 124 L88 106" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Neck -->
+                            <rect x="67" y="90" width="18" height="16" rx="6" fill="#E8B490"/>
+                            <!-- Face (sharper jawline) -->
+                            <path d="M50 58 C50 40 61 32 76 32 C91 32 102 40 102 58 L100 76 C99 88 88 95 76 95 C64 95 53 88 52 76 Z" fill="url(#lgSkin)"/>
+                            <!-- Stylish Hair -->
+                            <path d="M47 58 C46 34 58 22 77 22 C96 22 106 34 104 54 C99 42 88 38 72 40 C59 42 52 48 47 58 Z" fill="#0F172A"/>
+                            <!-- Eyebrows -->
+                            <path d="M59 55 Q65 52 71 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M81 55 Q87 52 93 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
                             <!-- Eyes -->
-                            <circle cx="67" cy="64" r="6" fill="#FFFFFF"/>
-                            <circle cx="91" cy="64" r="6" fill="#FFFFFF"/>
-                            <circle id="eyeLeft" cx="67" cy="64" r="3.2" fill="#0F172A"/>
-                            <circle id="eyeRight" cx="91" cy="64" r="3.2" fill="#0F172A"/>
-                            <!-- Mouth (changes when happy) -->
-                            <path id="lgMouth" d="M71 80 Q79 84 87 80" stroke="#9A5B3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <circle cx="65" cy="64" r="5.5" fill="#FFFFFF"/>
+                            <circle cx="87" cy="64" r="5.5" fill="#FFFFFF"/>
+                            <circle id="eyeLeft" cx="65" cy="64" r="3" fill="#0F172A"/>
+                            <circle id="eyeRight" cx="87" cy="64" r="3" fill="#0F172A"/>
+                            <!-- Mouth -->
+                            <path id="lgMouth" d="M69 81 Q76 85 83 81" stroke="#9A5B3C" stroke-width="2.3" stroke-linecap="round" fill="none"/>
                         </g>
 
-                        <!-- Wallet -->
-                        <g id="loginWallet" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 182px 128px;">
-                            <rect x="148" y="102" width="68" height="50" rx="12" fill="#09090B" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
-                            <path d="M148 116 L216 116" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
-                            <rect x="194" y="122" width="24" height="12" rx="6" fill="#E2E8F0"/>
-                            <circle cx="201" cy="128" r="2" fill="#0F172A"/>
+                        <!-- Wallet with Opening Flap -->
+                        <g id="loginWallet" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 132px;">
+                            <!-- Wallet Back -->
+                            <rect x="150" y="106" width="68" height="48" rx="10" fill="#18181B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                            <!-- Wallet Opening Flap -->
+                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#27272A" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
+                            <!-- Wallet Front -->
+                            <rect x="150" y="118" width="68" height="36" rx="10" fill="#09090B" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                            <rect x="196" y="128" width="24" height="12" rx="6" fill="#E2E8F0"/>
+                            <circle cx="203" cy="134" r="2" fill="#0F172A"/>
                         </g>
 
-                        <!-- Sparkles when coin near wallet -->
+                        <!-- Sparkles -->
                         <g id="lgSparkles" style="opacity: 0; transition: opacity 0.2s ease;">
-                            <path d="M182 78 L184 84 L190 86 L184 88 L182 94 L180 88 L174 86 L180 84 Z" fill="#FACC15"/>
-                            <path d="M138 92 L139.5 96 L143.5 97.5 L139.5 99 L138 103 L136.5 99 L132.5 97.5 L136.5 96 Z" fill="#FDE047"/>
+                            <path d="M184 74 L186 80 L192 82 L186 84 L184 90 L182 84 L176 82 L182 80 Z" fill="#FACC15"/>
+                            <path d="M140 90 L141.5 94 L145.5 95.5 L141.5 97 L140 101 L138.5 97 L134.5 95.5 L138.5 94 Z" fill="#FDE047"/>
                         </g>
 
-                        <!-- Interactive Rp Coin -->
+                        <!-- Arm + Hand holding Rp Coin -->
                         <g id="cursorBill" style="transition: transform 0.12s ease-out;">
-                            <circle cx="132" cy="70" r="15" fill="url(#lgCoin)" stroke="#FFFFFF" stroke-width="2"/>
-                            <text x="132" y="75" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
+                            <path d="M98 118 L128 84" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+                            <circle cx="130" cy="82" r="6" fill="#F1C2A0"/>
+                            <circle cx="136" cy="72" r="14" fill="url(#lgCoin)" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="136" y="76" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
                         </g>
                     </svg>
                 </div>
@@ -1250,14 +1263,17 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const ty = Math.max(-45, Math.min(65, svgY - 70));
                 coin.style.transform = `translate(${tx}px, ${ty}px)`;
 
-                const distToWallet = Math.hypot(svgX - 182, svgY - 122);
-                if (distToWallet < 42) {
-                    wallet.style.transform = 'scale(1.1)';
-                    mouth.setAttribute('d', 'M69 78 Q79 90 89 78');
+                const distToWallet = Math.hypot(svgX - 184, svgY - 124);
+                const flap = document.getElementById('walletFlap');
+                if (distToWallet < 46) {
+                    wallet.style.transform = 'scale(1.08)';
+                    if (flap) flap.style.transform = 'rotateX(-48deg) translateY(-4px)';
+                    mouth.setAttribute('d', 'M67 79 Q76 91 85 79');
                     sparkles.style.opacity = '1';
                 } else {
                     wallet.style.transform = 'scale(1)';
-                    mouth.setAttribute('d', 'M71 80 Q79 84 87 80');
+                    if (flap) flap.style.transform = 'rotateX(0deg)';
+                    mouth.setAttribute('d', 'M69 81 Q76 85 83 81');
                     sparkles.style.opacity = '0';
                 }
             }
