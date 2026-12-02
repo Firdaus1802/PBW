@@ -571,26 +571,53 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
     (function() {
         const showcase = document.getElementById('authShowcase');
         const scene = document.getElementById('scene3d');
+        const coin = document.getElementById('coin3d');
+        const wallet = document.getElementById('wallet3d');
+        const atm = document.getElementById('atmCard3d');
         const glare = document.getElementById('cardGlare');
-        if (!showcase || !scene) return;
+        if (!showcase || !scene || !coin || !wallet || !atm) return;
 
+        let cardPopped = false;
         showcase.addEventListener('mousemove', (e) => {
             const rect = scene.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
-            const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
-            const rotY = Math.max(-16, Math.min(16, ((x - rect.width / 2) / (rect.width / 2)) * 14));
-            const rotX = Math.max(-12, Math.min(12, -((y - rect.height / 2) / (rect.height / 2)) * 12));
+            const rotY = Math.max(-14, Math.min(14, ((x - rect.width / 2) / (rect.width / 2)) * 12));
+            const rotX = Math.max(-10, Math.min(10, -((y - rect.height / 2) / (rect.height / 2)) * 10));
             scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-            if (glare) {
-                glare.style.opacity = '1';
+
+            const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
+            const cy = Math.max(-10, Math.min(130, y - 32));
+            if (!cardPopped) {
+                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px)`;
+            }
+
+            const wRect = wallet.getBoundingClientRect();
+            const nearWallet = (e.clientX >= wRect.left && e.clientX <= wRect.right && e.clientY >= wRect.top - 15 && e.clientY <= wRect.bottom);
+            if (nearWallet && !cardPopped) {
+                cardPopped = true;
+                coin.style.opacity = '0';
+                coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
+                wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
+                atm.style.opacity = '1';
+                atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
+            }
+
+            if (glare && cardPopped) {
+                const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
                 glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
         });
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
-            if (glare) glare.style.opacity = '0';
+            cardPopped = false;
+            coin.style.opacity = '1';
+            coin.style.transform = 'translate3d(0px, 0px, 42px)';
+            atm.style.opacity = '0';
+            atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
         });
     })();
     </script>
@@ -1061,24 +1088,38 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 210px; perspective: 1000px;">
-                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 290px; height: 176px; position: relative; border-radius: 20px; background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 24px 48px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
-                        <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.24) 0%, transparent 60%); opacity: 0; transition: opacity 0.2s ease;"></div>
+                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 235px; perspective: 1000px;">
+                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 290px; height: 220px; position: relative; display: flex; align-items: flex-end; justify-content: center;">
 
-                        <div class="d-flex align-items-center justify-content-between" style="transform: translateZ(20px);">
-                            <div style="width: 34px; height: 24px; border-radius: 6px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);"></div>
-                            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(248,250,252,0.75);">DompetKu</span>
+                        <!-- 3D Glass ATM Card (pops up from wallet when coin enters) -->
+                        <div id="atmCard3d" style="position: absolute; bottom: 42px; width: 248px; height: 146px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 20px 40px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(38px) scale(0.88) translateZ(10px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
+                            <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, transparent 62%); opacity: 0.7;"></div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div style="width: 30px; height: 21px; border-radius: 5px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);"></div>
+                                <span style="font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(248,250,252,0.8);">DompetKu</span>
+                            </div>
+                            <div>
+                                <div style="font-size: 10px; color: rgba(248,250,252,0.65);">Saldo Kas Mahasiswa</div>
+                                <div class="fw-bold" style="font-size: 19px; letter-spacing: -0.4px; color: #FFFFFF;">Rp •••••••</div>
+                            </div>
                         </div>
 
-                        <div style="transform: translateZ(30px);">
-                            <div style="font-size: 11px; color: rgba(248,250,252,0.6); margin-bottom: 2px;">Saldo Kas Mahasiswa</div>
-                            <div class="fw-bold" style="font-size: 22px; letter-spacing: -0.5px; color: #FFFFFF;">Rp •••••••</div>
+                        <!-- 3D Wallet -->
+                        <div id="wallet3d" style="position: relative; width: 268px; height: 112px; border-radius: 20px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 22px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; transform: translateZ(24px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
+                            <!-- Top Slot Line -->
+                            <div style="position: absolute; top: 12px; left: 20px; right: 20px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
+                            <div style="font-size: 12px; font-weight: 600; color: rgba(248,250,252,0.7); margin-top: 8px;">DompetKu Wallet</div>
+                            <!-- Clasp -->
+                            <div style="width: 42px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 7px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 8px;">
+                                <div style="width: 6px; height: 6px; border-radius: 50%; background: #0F172A;"></div>
+                            </div>
                         </div>
 
-                        <div class="d-flex align-items-center justify-content-between" style="transform: translateZ(18px); font-size: 11.5px; color: rgba(248,250,252,0.75);">
-                            <span>Catatan Harian</span>
-                            <span class="fw-semibold" style="color: #FDE047;">Auto-Sync</span>
+                        <!-- Floating 3D Rp Coin (follows cursor) -->
+                        <div id="coin3d" style="position: absolute; top: 10px; left: 50%; margin-left: -22px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FEF9C3 0%, #FACC15 50%, #B45309 100%); border: 2px solid #FEF08A; box-shadow: 0 12px 24px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #713F12; z-index: 4; transform: translateZ(42px); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                            Rp
                         </div>
+
                     </div>
                 </div>
 
@@ -1172,26 +1213,53 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
     (function() {
         const showcase = document.getElementById('authShowcase');
         const scene = document.getElementById('scene3d');
+        const coin = document.getElementById('coin3d');
+        const wallet = document.getElementById('wallet3d');
+        const atm = document.getElementById('atmCard3d');
         const glare = document.getElementById('cardGlare');
-        if (!showcase || !scene) return;
+        if (!showcase || !scene || !coin || !wallet || !atm) return;
 
+        let cardPopped = false;
         showcase.addEventListener('mousemove', (e) => {
             const rect = scene.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
-            const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
-            const rotY = Math.max(-16, Math.min(16, ((x - rect.width / 2) / (rect.width / 2)) * 14));
-            const rotX = Math.max(-12, Math.min(12, -((y - rect.height / 2) / (rect.height / 2)) * 12));
+            const rotY = Math.max(-14, Math.min(14, ((x - rect.width / 2) / (rect.width / 2)) * 12));
+            const rotX = Math.max(-10, Math.min(10, -((y - rect.height / 2) / (rect.height / 2)) * 10));
             scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-            if (glare) {
-                glare.style.opacity = '1';
+
+            const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
+            const cy = Math.max(-10, Math.min(130, y - 32));
+            if (!cardPopped) {
+                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px)`;
+            }
+
+            const wRect = wallet.getBoundingClientRect();
+            const nearWallet = (e.clientX >= wRect.left && e.clientX <= wRect.right && e.clientY >= wRect.top - 15 && e.clientY <= wRect.bottom);
+            if (nearWallet && !cardPopped) {
+                cardPopped = true;
+                coin.style.opacity = '0';
+                coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
+                wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
+                atm.style.opacity = '1';
+                atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
+            }
+
+            if (glare && cardPopped) {
+                const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
                 glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
         });
+
         showcase.addEventListener('mouseleave', () => {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
-            if (glare) glare.style.opacity = '0';
+            cardPopped = false;
+            coin.style.opacity = '1';
+            coin.style.transform = 'translate3d(0px, 0px, 42px)';
+            atm.style.opacity = '0';
+            atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
         });
     })();
     </script>
