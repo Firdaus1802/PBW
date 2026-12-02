@@ -654,16 +654,60 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         });
 
         const pwInput = document.getElementById('inputPassword');
+        const userInput = document.querySelector('input[name="username"]');
         const guyEl2 = document.getElementById('guy3d');
-        if (pwInput && guyEl2) {
-            pwInput.addEventListener('focus', () => {
-                guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        const glassesEl = document.getElementById('guySunglasses');
+        const eyeBtn = document.querySelector('.auth-eye-btn');
+        const pL = document.getElementById('pupilLeft');
+        const pR = document.getElementById('pupilRight');
+        function setPupils(px, py) {
+            if (pL) pL.style.transform = `translate(${px}px, ${py}px)`;
+            if (pR) pR.style.transform = `translate(${px}px, ${py}px)`;
+        }
+        function updatePrivacyPeek() {
+            if (!pwInput || !guyEl2) return;
+            const isShown = pwInput.type === 'text';
+            const isFocused = document.activeElement === pwInput;
+            guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            if (isShown) {
+                if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-12deg) scale(1)';
+                setPupils(-2, 0.5);
+            } else if (isFocused) {
+                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
-            });
-            pwInput.addEventListener('blur', () => {
+                setPupils(0, 0);
+            } else {
+                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
+                setPupils(0, 0);
+            }
+        }
+        if (pwInput && guyEl2) {
+            pwInput.addEventListener('focus', updatePrivacyPeek);
+            pwInput.addEventListener('blur', () => setTimeout(updatePrivacyPeek, 120));
+        }
+        if (eyeBtn) {
+            eyeBtn.addEventListener('click', () => setTimeout(updatePrivacyPeek, 20));
+        }
+        if (userInput && guyEl2) {
+            userInput.addEventListener('input', () => {
+                const len = Math.min(20, userInput.value.length);
+                guyEl2.style.transform = `translateZ(26px) rotateY(${-8 + len * 0.4}deg)`;
+                setPupils(-1.5 + (len * 0.1), 0.5);
+            });
+            userInput.addEventListener('blur', () => {
+                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg)';
+                setPupils(0, 0);
             });
         }
+        document.addEventListener('mousemove', (e) => {
+            if (!guyEl2 || document.activeElement === pwInput) return;
+            const r = guyEl2.getBoundingClientRect();
+            const dx = Math.max(-2.2, Math.min(2.2, (e.clientX - (r.left + r.width / 2)) / 80));
+            const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top + 45)) / 80));
+            setPupils(dx, dy);
+        });
 
         showcase.addEventListener('click', () => {
             if (!cardPopped) {
@@ -894,6 +938,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         [data-theme="light"] .auth-grid-bg {
             background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
         }
+        .auth-3d-badge {
+            position: absolute; top: 18px; right: 20px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+            backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px;
+            font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.85); pointer-events: none;
+        }
+        [data-theme="light"] .auth-3d-badge {
+            background: rgba(15,23,42,0.06); border-color: rgba(15,23,42,0.14); color: #0F172A;
+        }
         @keyframes cardEntrance {
             0% { opacity: 0; transform: translateY(18px) scale(0.98); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -1013,6 +1066,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         [data-theme="light"] .auth-grid-bg {
             background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+        }
+        .auth-3d-badge {
+            position: absolute; top: 18px; right: 20px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+            backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px;
+            font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.85); pointer-events: none;
+        }
+        [data-theme="light"] .auth-3d-badge {
+            background: rgba(15,23,42,0.06); border-color: rgba(15,23,42,0.14); color: #0F172A;
         }
         @keyframes cardEntrance {
             0% { opacity: 0; transform: translateY(18px) scale(0.98); }
@@ -1397,7 +1459,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             <div class="auth-right" id="authShowcase">
                 <div class="auth-grid-bg"></div>
-                <div style="position: absolute; top: 18px; right: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); border-radius: 999px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.85); pointer-events: none;">
+                <div class="auth-3d-badge">
                     <i class="bi bi-stars me-1" style="color: #FACC15;"></i>Interactive 3D
                 </div>
                 <div>
@@ -1428,8 +1490,21 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
                                 <div style="width: 10px; height: 16px; border-radius: 6px 0 0 6px; background: #D99B72; margin-right: -4px;"></div>
                                 <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 12px 24px rgba(0,0,0,0.38), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                    <!-- 3D Wayfarer Sunglasses -->
-                                    <div style="display: flex; align-items: center; gap: 3px; margin-top: 8px; position: relative;">
+                                    <!-- Real Eyes Underneath (visible when sunglasses lift to peek) -->
+                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 10px; margin-top: 10px; margin-bottom: -14px; z-index: 1;">
+                                        <div style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
+                                            <div id="pupilLeft" style="width: 5.5px; height: 5.5px; border-radius: 50%; background: #0F172A; position: relative; transition: transform 0.1s ease-out;">
+                                                <div style="width: 2px; height: 2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1px;"></div>
+                                            </div>
+                                        </div>
+                                        <div style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
+                                            <div id="pupilRight" style="width: 5.5px; height: 5.5px; border-radius: 50%; background: #0F172A; position: relative; transition: transform 0.1s ease-out;">
+                                                <div style="width: 2px; height: 2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 3D Wayfarer Sunglasses (lifts up when peeking) -->
+                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 3px; margin-top: 2px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
                                         <div style="width: 23px; height: 14px; border-radius: 5px 4px 8px 7px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
                                             <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
                                         </div>
@@ -1678,16 +1753,60 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         });
 
         const pwInput = document.getElementById('inputPassword');
+        const userInput = document.querySelector('input[name="username"]');
         const guyEl2 = document.getElementById('guy3d');
-        if (pwInput && guyEl2) {
-            pwInput.addEventListener('focus', () => {
-                guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        const glassesEl = document.getElementById('guySunglasses');
+        const eyeBtn = document.querySelector('.auth-eye-btn');
+        const pL = document.getElementById('pupilLeft');
+        const pR = document.getElementById('pupilRight');
+        function setPupils(px, py) {
+            if (pL) pL.style.transform = `translate(${px}px, ${py}px)`;
+            if (pR) pR.style.transform = `translate(${px}px, ${py}px)`;
+        }
+        function updatePrivacyPeek() {
+            if (!pwInput || !guyEl2) return;
+            const isShown = pwInput.type === 'text';
+            const isFocused = document.activeElement === pwInput;
+            guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            if (isShown) {
+                if (glassesEl) glassesEl.style.transform = 'translateY(-13px) rotate(-6deg)';
+                guyEl2.style.transform = 'translateZ(26px) rotateY(-12deg) scale(1)';
+                setPupils(-2, 0.5);
+            } else if (isFocused) {
+                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(-28deg) scale(0.97)';
-            });
-            pwInput.addEventListener('blur', () => {
+                setPupils(0, 0);
+            } else {
+                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
+                setPupils(0, 0);
+            }
+        }
+        if (pwInput && guyEl2) {
+            pwInput.addEventListener('focus', updatePrivacyPeek);
+            pwInput.addEventListener('blur', () => setTimeout(updatePrivacyPeek, 120));
+        }
+        if (eyeBtn) {
+            eyeBtn.addEventListener('click', () => setTimeout(updatePrivacyPeek, 20));
+        }
+        if (userInput && guyEl2) {
+            userInput.addEventListener('input', () => {
+                const len = Math.min(20, userInput.value.length);
+                guyEl2.style.transform = `translateZ(26px) rotateY(${-8 + len * 0.4}deg)`;
+                setPupils(-1.5 + (len * 0.1), 0.5);
+            });
+            userInput.addEventListener('blur', () => {
+                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg)';
+                setPupils(0, 0);
             });
         }
+        document.addEventListener('mousemove', (e) => {
+            if (!guyEl2 || document.activeElement === pwInput) return;
+            const r = guyEl2.getBoundingClientRect();
+            const dx = Math.max(-2.2, Math.min(2.2, (e.clientX - (r.left + r.width / 2)) / 80));
+            const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top + 45)) / 80));
+            setPupils(dx, dy);
+        });
 
         showcase.addEventListener('click', () => {
             if (!cardPopped) {
