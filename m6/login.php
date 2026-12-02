@@ -588,8 +588,13 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
+            const arm = document.getElementById('guyArm3d');
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
+                if (arm) {
+                    const deg = Math.max(-42, Math.min(28, (cy - 65) * 0.45));
+                    arm.style.transform = `rotate(${deg}deg)`;
+                }
             }
 
             const wRect = wallet.getBoundingClientRect();
@@ -598,10 +603,19 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 cardPopped = true;
                 coin.style.opacity = '0';
                 coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
-                wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
-                setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
+                wallet.style.width = '196px';
+                wallet.style.height = '96px';
+                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
+                const wBack = document.getElementById('walletBackLayer');
+                if (wBack) {
+                    wBack.style.width = '196px';
+                    wBack.style.height = '96px';
+                    wBack.style.opacity = '1';
+                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
+                }
                 atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-44px) scale(1) translateZ(14px)';
+                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
@@ -625,7 +639,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.opacity = '1';
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
-            atm.style.transform = 'translateY(32px) scale(0.86) translateZ(12px)';
+            atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
+            wallet.style.width = '146px';
+            wallet.style.height = '74px';
+            const wBack = document.getElementById('walletBackLayer');
+            if (wBack) {
+                wBack.style.width = '146px';
+                wBack.style.height = '74px';
+                wBack.style.opacity = '0';
+                wBack.style.transform = 'translateY(0px) translateZ(8px)';
+            }
+            const arm = document.getElementById('guyArm3d');
+            if (arm) arm.style.transform = 'rotate(-28deg)';
             document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
@@ -1141,17 +1166,24 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                 <!-- Mouth (turns into happy white-teeth grin) -->
                                 <div id="guyMouth3d" style="width: 16px; height: 6px; border-bottom: 2.5px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 9px; transition: all 0.2s ease;"></div>
                             </div>
-                            <!-- Neck + Hoodie Torso -->
+                            <!-- Neck + Hoodie Torso + 3D Arm -->
                             <div style="width: 18px; height: 12px; background: #C6845C; margin-top: -4px; z-index: 1;"></div>
-                            <div style="width: 96px; height: 56px; border-radius: 34px 34px 14px 14px; background: linear-gradient(155deg, #475569 0%, #1E293B 55%, #0F172A 100%); box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22); margin-top: -3px; display: flex; justify-content: center;">
+                            <div style="position: relative; width: 96px; height: 56px; border-radius: 34px 34px 14px 14px; background: linear-gradient(155deg, #475569 0%, #1E293B 55%, #0F172A 100%); box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22); margin-top: -3px; display: flex; justify-content: center;">
                                 <div style="width: 24px; height: 16px; border-bottom: 2px solid rgba(255,255,255,0.22); border-radius: 0 0 16px 16px;"></div>
+                                <!-- 3D Arm + Hand anchored at right shoulder -->
+                                <div id="guyArm3d" style="position: absolute; right: -2px; top: 14px; width: 52px; height: 14px; border-radius: 99px; background: linear-gradient(135deg, #475569 0%, #1E293B 100%); box-shadow: 0 6px 12px rgba(0,0,0,0.35); transform-origin: 4px 7px; transform: rotate(-28deg); transition: transform 0.12s ease-out; display: flex; align-items: center; justify-content: flex-end; z-index: 4;">
+                                    <div style="width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 60%, #C6845C 100%); box-shadow: 0 3px 6px rgba(0,0,0,0.35); margin-right: -4px;"></div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Right Side: Wallet + Pop-up 3D ATM Card -->
-                        <div style="position: relative; width: 196px; height: 180px; display: flex; align-items: flex-end; justify-content: center;">
-                            <!-- 3D Glass ATM Card (pops up from wallet when 100k enters) -->
-                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 184px; height: 112px; border-radius: 15px; background: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 18px 36px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.86) translateZ(12px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
+                        <!-- Right Side: Small Wallet -> Expands to 2-Layer Wallet + Pop-up 3D ATM Card -->
+                        <div style="position: relative; width: 204px; height: 185px; display: flex; align-items: flex-end; justify-content: center;">
+                            <!-- Layer 1 (Back Pocket Layer - appears when expanded) -->
+                            <div id="walletBackLayer" style="position: absolute; bottom: 12px; width: 146px; height: 74px; border-radius: 18px; background: linear-gradient(160deg, #3F3F46 0%, #18181B 100%); border: 1px solid rgba(255,255,255,0.2); z-index: 1; transform: translateY(0px) translateZ(8px); opacity: 0; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);"></div>
+
+                            <!-- 3D Glass ATM Card (pops up from between the 2 wallet layers) -->
+                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 184px; height: 112px; border-radius: 15px; background: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 18px 36px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.82) translateZ(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
                                 <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, transparent 62%); opacity: 0.7;"></div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div style="width: 24px; height: 17px; border-radius: 4px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);"></div>
@@ -1163,12 +1195,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                 </div>
                             </div>
 
-                            <!-- 3D Wallet -->
-                            <div id="wallet3d" style="position: relative; width: 192px; height: 92px; border-radius: 18px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; transform: translateZ(26px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
-                                <div style="position: absolute; top: 10px; left: 16px; right: 16px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
-                                <div style="font-size: 11px; font-weight: 600; color: rgba(248,250,252,0.72); margin-top: 6px;">DompetKu</div>
-                                <div style="width: 34px; height: 18px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 6px;">
-                                    <div style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></div>
+                            <!-- Layer 2 (Front Wallet - starts small, expands to big) -->
+                            <div id="wallet3d" style="position: relative; width: 146px; height: 74px; border-radius: 16px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; transform: translateZ(26px); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <div style="position: absolute; top: 9px; left: 14px; right: 14px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
+                                <div style="font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.72); margin-top: 5px;">DompetKu</div>
+                                <div style="width: 30px; height: 16px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 5px;">
+                                    <div style="width: 4.5px; height: 4.5px; border-radius: 50%; background: #0F172A;"></div>
                                 </div>
                             </div>
                         </div>
@@ -1289,8 +1321,13 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
+            const arm = document.getElementById('guyArm3d');
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
+                if (arm) {
+                    const deg = Math.max(-42, Math.min(28, (cy - 65) * 0.45));
+                    arm.style.transform = `rotate(${deg}deg)`;
+                }
             }
 
             const wRect = wallet.getBoundingClientRect();
@@ -1299,10 +1336,19 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 cardPopped = true;
                 coin.style.opacity = '0';
                 coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
-                wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
-                setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
+                wallet.style.width = '196px';
+                wallet.style.height = '96px';
+                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
+                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
+                const wBack = document.getElementById('walletBackLayer');
+                if (wBack) {
+                    wBack.style.width = '196px';
+                    wBack.style.height = '96px';
+                    wBack.style.opacity = '1';
+                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
+                }
                 atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-44px) scale(1) translateZ(14px)';
+                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
                 document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
@@ -1326,7 +1372,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.opacity = '1';
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
-            atm.style.transform = 'translateY(32px) scale(0.86) translateZ(12px)';
+            atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
+            wallet.style.width = '146px';
+            wallet.style.height = '74px';
+            const wBack = document.getElementById('walletBackLayer');
+            if (wBack) {
+                wBack.style.width = '146px';
+                wBack.style.height = '74px';
+                wBack.style.opacity = '0';
+                wBack.style.transform = 'translateY(0px) translateZ(8px)';
+            }
+            const arm = document.getElementById('guyArm3d');
+            if (arm) arm.style.transform = 'rotate(-28deg)';
             document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
