@@ -1599,112 +1599,73 @@ foreach ($kat_expenses as $ke) {
     <div class="apple-wallet-showcase">
         <div class="haptic-ring haptic-ring-1"></div>
         <div class="haptic-ring haptic-ring-2"></div>
-        <svg class="apple-wallet-svg" viewBox="0 0 160 120" width="144" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="guyHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1E293B"/>
-                    <stop offset="100%" stop-color="#0F172A"/>
-                </linearGradient>
-                <linearGradient id="guySkin" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#FDE6D2"/>
-                    <stop offset="100%" stop-color="#F1C2A0"/>
-                </linearGradient>
-                <linearGradient id="guyWallet" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#27272A"/>
-                    <stop offset="100%" stop-color="#09090B"/>
-                </linearGradient>
-                <linearGradient id="guyBill" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FEF08A"/>
-                    <stop offset="100%" stop-color="#EAB308"/>
-                </linearGradient>
-            </defs>
-            <style>
-                @keyframes guyBounce {
-                    0%, 100% { transform: translateY(0px); }
-                    50% { transform: translateY(-2.5px); }
-                }
-                @keyframes armToss {
-                    0%, 100% { transform: rotate(0deg); }
-                    35% { transform: rotate(-18deg); }
-                    65% { transform: rotate(8deg); }
-                }
-                @keyframes billDrop {
-                    0% { transform: translate(0px, 0px) rotate(-12deg) scale(1); opacity: 0; }
-                    20% { transform: translate(6px, -10px) rotate(-6deg) scale(1); opacity: 1; }
-                    70% { transform: translate(32px, 14px) rotate(6deg) scale(0.92); opacity: 1; }
-                    100% { transform: translate(36px, 24px) rotate(0deg) scale(0.85); opacity: 0; }
-                }
-                @keyframes walletCatch {
-                    0%, 60%, 100% { transform: scale(1); }
-                    75% { transform: scale(1.06, 0.94); }
-                }
-                @keyframes glassesGlint {
-                    0%, 68% { transform: translateX(-14px) skewX(-20deg); opacity: 0; }
-                    76% { opacity: 0.95; }
-                    90% { transform: translateX(34px) skewX(-20deg); opacity: 0; }
-                    100% { opacity: 0; }
-                }
-                @keyframes sparklePop {
-                    0%, 70%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
-                    82% { transform: scale(1.25) rotate(25deg); opacity: 1; }
-                    94% { transform: scale(0.8) rotate(45deg); opacity: 0; }
-                }
-                .anim-guy { animation: guyBounce 1.4s ease-in-out infinite; transform-origin: 48px 90px; }
-                .anim-arm { animation: armToss 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 64px 76px; }
-                .anim-bill { animation: billDrop 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: 76px 52px; }
-                .anim-wallet { animation: walletCatch 1.4s ease-in-out infinite; transform-origin: 118px 86px; }
-                .anim-glint { animation: glassesGlint 1.4s ease-out infinite; }
-                .anim-sparkle { animation: sparklePop 1.4s ease-out infinite; transform-origin: 67px 37px; }
-            </style>
-            <!-- Ground Shadow -->
-            <ellipse cx="80" cy="110" rx="58" ry="6" fill="rgba(0,0,0,0.12)"/>
+        <style>
+            @keyframes spBillDrop {
+                0% { transform: translate(-18px, -16px) rotate(-10deg) scale(1); opacity: 0; }
+                20% { opacity: 1; }
+                55% { transform: translate(40px, 38px) rotate(4deg) scale(0.85); opacity: 1; }
+                70%, 100% { transform: translate(44px, 52px) scale(0.6); opacity: 0; }
+            }
+            @keyframes spAtmPop {
+                0%, 50% { transform: translateY(24px) scale(0.82); opacity: 0; }
+                72%, 95% { transform: translateY(-28px) scale(1); opacity: 1; }
+                100% { transform: translateY(-28px) scale(1); opacity: 0; }
+            }
+            @keyframes spGlint {
+                0%, 58% { transform: translateX(-18px) skewX(-22deg); }
+                78%, 100% { transform: translateX(34px) skewX(-22deg); }
+            }
+            .sp-bill { animation: spBillDrop 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+            .sp-atm { animation: spAtmPop 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+            .sp-glint { animation: spGlint 1.6s ease-out infinite; }
+        </style>
+        <div class="apple-wallet-svg" style="width: 260px; height: 170px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px;">
+            <!-- 3D Guy (matching login.php) -->
+            <div style="position: relative; width: 92px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                <svg viewBox="0 0 80 42" width="64" height="34" style="margin-bottom: -16px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));">
+                    <path d="M10 38 C8 22 14 10 32 6 C46 3 62 7 68 18 C72 24 72 32 69 38 C66 28 58 23 44 24 C32 25 22 28 14 38 Z" fill="#1E293B"/>
+                    <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.22)"/>
+                </svg>
+                <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 14px; border-radius: 5px 0 0 5px; background: #D99B72; margin-right: -3px;"></div>
+                    <div style="width: 50px; height: 54px; border-radius: 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 8px 16px rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div style="display: flex; align-items: center; gap: 2px; margin-top: 6px;">
+                            <div style="width: 20px; height: 12px; border-radius: 4px; background: #020617; position: relative; overflow: hidden;">
+                                <div class="sp-glint" style="position: absolute; top: -3px; left: 0; width: 8px; height: 18px; background: rgba(255,255,255,0.8);"></div>
+                            </div>
+                            <div style="width: 4px; height: 2.5px; background: #020617;"></div>
+                            <div style="width: 20px; height: 12px; border-radius: 4px; background: #020617; position: relative; overflow: hidden;">
+                                <div class="sp-glint" style="position: absolute; top: -3px; left: 0; width: 8px; height: 18px; background: rgba(255,255,255,0.8);"></div>
+                            </div>
+                        </div>
+                        <div style="width: 14px; height: 5px; border-bottom: 2px solid #8C4A2F; border-radius: 0 0 10px 10px; margin-top: 6px;"></div>
+                    </div>
+                    <div style="width: 8px; height: 14px; border-radius: 0 5px 5px 0; background: #C6845C; margin-left: -3px;"></div>
+                </div>
+                <div style="width: 15px; height: 10px; background: #C6845C; margin-top: -3px;"></div>
+                <div style="width: 80px; height: 46px; border-radius: 28px 28px 12px 12px; background: linear-gradient(155deg, #475569 0%, #0F172A 100%); margin-top: -2px; box-shadow: 0 10px 20px rgba(0,0,0,0.35);"></div>
+            </div>
 
-            <!-- Stylish Guy -->
-            <g class="anim-guy">
-                <!-- Hoodie Torso -->
-                <path d="M20 106 C20 82 32 70 48 70 C64 70 76 82 76 106 Z" fill="url(#guyHoodie)"/>
-                <path d="M39 72 L48 84 L57 72" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Neck & Head -->
-                <rect x="42" y="60" width="12" height="12" rx="4" fill="#E8B490"/>
-                <rect x="30" y="26" width="36" height="38" rx="17" fill="url(#guySkin)"/>
-                <!-- Hair -->
-                <path d="M29 42 C29 26 37 18 50 18 C63 18 68 27 67 39 C63 31 55 29 45 30 C37 31 32 35 29 42 Z" fill="#111827"/>
-                <!-- Sunglasses -->
-                <clipPath id="glassesClip">
-                    <rect x="34" y="39" width="13" height="8" rx="2.5"/>
-                    <rect x="51" y="39" width="13" height="8" rx="2.5"/>
-                </clipPath>
-                <rect x="34" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
-                <rect x="51" y="39" width="13" height="8" rx="2.5" fill="#0F172A"/>
-                <line x1="47" y1="42" x2="51" y2="42" stroke="#0F172A" stroke-width="1.8"/>
-                <g clip-path="url(#glassesClip)">
-                    <rect class="anim-glint" x="34" y="38" width="6" height="10" fill="rgba(255,255,255,0.85)"/>
-                </g>
-                <!-- Sparkle -->
-                <path class="anim-sparkle" d="M67 32 L68.5 35.5 L72 37 L68.5 38.5 L67 42 L65.5 38.5 L62 37 L65.5 35.5 Z" fill="#FACC15"/>
-                <!-- Smirk -->
-                <path d="M44 54 Q49 58 55 53" stroke="#9A5B3C" stroke-width="1.8" stroke-linecap="round"/>
-                <!-- Arm tossing -->
-                <g class="anim-arm">
-                    <path d="M62 76 L80 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
-                    <circle cx="81" cy="61" r="4.5" fill="#F1C2A0"/>
-                </g>
-            </g>
+            <!-- iOS Rp 100.000 Pass -->
+            <div class="sp-bill" style="position: absolute; top: 22px; left: 86px; width: 82px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, rgba(225,29,72,0.94), rgba(159,18,57,0.96)); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 10px 20px rgba(0,0,0,0.35); padding: 4px 8px; color: #fff; z-index: 4; display: flex; flex-direction: column; justify-content: space-between;">
+                <span style="font-size: 7px; font-weight: 700; opacity: 0.85;">IDR</span>
+                <span style="font-size: 10px; font-weight: 800; line-height: 1;">Rp 100.000</span>
+            </div>
 
-            <!-- Floating Rp Bill/Card going into Wallet -->
-            <g class="anim-bill">
-                <rect x="70" y="42" width="24" height="15" rx="3" fill="url(#guyBill)" stroke="#FFFFFF" stroke-width="1.2"/>
-                <text x="82" y="53" font-family="-apple-system, sans-serif" font-size="8" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
-            </g>
-
-            <!-- Sleek Wallet -->
-            <g class="anim-wallet">
-                <rect x="96" y="68" width="44" height="34" rx="8" fill="url(#guyWallet)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
-                <path d="M96 77 L140 77" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-                <rect x="126" y="81" width="16" height="8" rx="4" fill="#E2E8F0"/>
-                <circle cx="131" cy="85" r="1.5" fill="#0F172A"/>
-            </g>
-        </svg>
+            <!-- Wallet + Pop-up ATM Card -->
+            <div style="position: relative; width: 144px; height: 130px; display: flex; align-items: flex-end; justify-content: center;">
+                <div class="sp-atm" style="position: absolute; bottom: 26px; width: 132px; height: 80px; border-radius: 12px; background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.98)); border: 1px solid rgba(250,204,21,0.5); box-shadow: 0 14px 28px rgba(0,0,0,0.45); padding: 10px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; z-index: 2;">
+                    <div style="width: 18px; height: 13px; border-radius: 3px; background: linear-gradient(135deg, #FDE68A, #D97706);"></div>
+                    <div style="font-size: 11px; font-weight: 800;">+ Rp 100.000</div>
+                </div>
+                <div style="position: relative; width: 138px; height: 68px; border-radius: 14px; background: linear-gradient(160deg, #27272A, #09090B); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 16px 32px rgba(0,0,0,0.5); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;">
+                    <span style="font-size: 9.5px; font-weight: 600; color: rgba(248,250,252,0.75);">DompetKu</span>
+                    <div style="width: 24px; height: 13px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC, #94A3B8); display: flex; align-items: center; padding-left: 4px;">
+                        <div style="width: 4px; height: 4px; border-radius: 50%; background: #0F172A;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
