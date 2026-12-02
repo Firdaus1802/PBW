@@ -616,7 +616,27 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 }
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
+                atm.classList.add('popped');
+                const wr = document.getElementById('walletRipple');
+                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
+                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
                 document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const guyEl = document.getElementById('guy3d');
+                if (guyEl) {
+                    guyEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    guyEl.style.transform = 'translateZ(26px) translateY(-6px)';
+                    setTimeout(() => { guyEl.style.transform = 'translateZ(26px) translateY(0px)'; }, 260);
+                }
+                const amtEl = document.getElementById('atmAmountText');
+                if (amtEl) {
+                    let cur = 0;
+                    const step = () => {
+                        cur = Math.min(100000, cur + 8000);
+                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
+                        if (cur < 100000) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                }
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
                     gm.style.height = '10px';
@@ -640,6 +660,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
+            atm.classList.remove('popped');
+            document.querySelectorAll('.spark-dot').forEach(s => s.classList.remove('active'));
+            const amtEl = document.getElementById('atmAmountText');
+            if (amtEl) amtEl.textContent = '+ Rp 0';
             wallet.style.width = '146px';
             wallet.style.height = '74px';
             const wBack = document.getElementById('walletBackLayer');
@@ -780,6 +804,71 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         .auth-left {
             padding: 32px 26px;
         }
+        @keyframes cardSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        @keyframes sparkFloat {
+            0% { transform: translateY(8px) scale(0.4); opacity: 0; }
+            40% { opacity: 1; }
+            100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+        }
+        @keyframes auroraPulse {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+            50% { transform: translate(12px, -10px) scale(1.12); opacity: 0.95; }
+        }
+        @keyframes walletRipple {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        @keyframes atmHover {
+            0%, 100% { transform: translateY(-54px) scale(1) translateZ(16px); }
+            50% { transform: translateY(-60px) scale(1.015) translateZ(20px); }
+        }
+        #atmCard3d.popped {
+            animation: atmHover 3s ease-in-out 0.45s infinite;
+            border-color: rgba(250, 204, 21, 0.5) !important;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.55), 0 0 22px rgba(250, 204, 21, 0.18) !important;
+        }
+        .auth-grid-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 80%);
+        }
+        [data-theme="light"] .auth-grid-bg {
+            background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+        }
+        .wallet-ripple {
+            position: absolute; inset: -6px; border-radius: 22px;
+            border: 2px solid rgba(250, 204, 21, 0.7);
+            opacity: 0; pointer-events: none;
+        }
+        .wallet-ripple.active {
+            animation: walletRipple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .auth-aurora {
+            position: absolute; width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(250, 204, 21, 0.12) 45%, transparent 70%);
+            filter: blur(28px); pointer-events: none;
+            animation: auroraPulse 6s ease-in-out infinite;
+        }
+        .atm-sweep {
+            position: absolute; top: 0; bottom: 0; width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: translateX(-140%) skewX(-22deg);
+            pointer-events: none;
+        }
+        #atmCard3d.popped .atm-sweep {
+            animation: cardSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1;
+        }
+        .spark-dot {
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
+            opacity: 0; pointer-events: none; z-index: 6;
+        }
+        .spark-dot.active {
+            animation: sparkFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
         .auth-right {
             display: none;
             background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
@@ -811,7 +900,72 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             .auth-left {
                 padding: 38px 36px;
             }
-            .auth-right {
+            @keyframes cardSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        @keyframes sparkFloat {
+            0% { transform: translateY(8px) scale(0.4); opacity: 0; }
+            40% { opacity: 1; }
+            100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+        }
+        @keyframes auroraPulse {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+            50% { transform: translate(12px, -10px) scale(1.12); opacity: 0.95; }
+        }
+        @keyframes walletRipple {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        @keyframes atmHover {
+            0%, 100% { transform: translateY(-54px) scale(1) translateZ(16px); }
+            50% { transform: translateY(-60px) scale(1.015) translateZ(20px); }
+        }
+        #atmCard3d.popped {
+            animation: atmHover 3s ease-in-out 0.45s infinite;
+            border-color: rgba(250, 204, 21, 0.5) !important;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.55), 0 0 22px rgba(250, 204, 21, 0.18) !important;
+        }
+        .auth-grid-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 80%);
+        }
+        [data-theme="light"] .auth-grid-bg {
+            background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+        }
+        .wallet-ripple {
+            position: absolute; inset: -6px; border-radius: 22px;
+            border: 2px solid rgba(250, 204, 21, 0.7);
+            opacity: 0; pointer-events: none;
+        }
+        .wallet-ripple.active {
+            animation: walletRipple 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .auth-aurora {
+            position: absolute; width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(250, 204, 21, 0.12) 45%, transparent 70%);
+            filter: blur(28px); pointer-events: none;
+            animation: auroraPulse 6s ease-in-out infinite;
+        }
+        .atm-sweep {
+            position: absolute; top: 0; bottom: 0; width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: translateX(-140%) skewX(-22deg);
+            pointer-events: none;
+        }
+        #atmCard3d.popped .atm-sweep {
+            animation: cardSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1;
+        }
+        .spark-dot {
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
+            opacity: 0; pointer-events: none; z-index: 6;
+        }
+        .spark-dot.active {
+            animation: sparkFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .auth-right {
                 display: flex;
             }
         }
@@ -1139,18 +1293,21 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             </div>
 
             <div class="auth-right" id="authShowcase">
+                <div class="auth-grid-bg"></div>
                 <div>
                     <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 245px; perspective: 1000px;">
-                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 320px; height: 225px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px;">
+                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 250px; perspective: 1000px;">
+                    <!-- Studio Ambient Spotlight -->
+                    <div class="auth-aurora"></div>
+                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 330px; height: 230px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px;">
 
                         <!-- 3D Guy with Sunglasses (always visible on the left) -->
-                        <div id="guy3d" style="position: relative; width: 108px; height: 152px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
-                            <!-- Stylish Side-Swept Quiff Hair (not bowl cut) -->
-                            <svg viewBox="0 0 80 42" width="76" height="40" style="margin-bottom: -18px; z-index: 3; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); overflow: visible;">
+                        <div id="guy3d" style="position: relative; width: 110px; height: 156px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                            <!-- Stylish Side-Swept Quiff Hair -->
+                            <svg viewBox="0 0 80 42" width="76" height="40" style="margin-bottom: -19px; z-index: 3; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); overflow: visible;">
                                 <defs>
                                     <linearGradient id="quiffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#475569"/>
@@ -1159,22 +1316,28 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                     </linearGradient>
                                 </defs>
                                 <path d="M10 38 C8 22 14 10 32 6 C46 3 62 7 68 18 C72 24 72 32 69 38 C66 28 58 23 44 24 C32 25 22 28 14 38 Z" fill="url(#quiffGrad)"/>
-                                <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.22)"/>
+                                <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.25)"/>
                             </svg>
-                            <!-- Head (3D shaded with sharper jawline) -->
-                            <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 10px 20px rgba(0,0,0,0.35), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                <!-- 3D Aviator / Wayfarer Sunglasses -->
-                                <div style="display: flex; align-items: center; gap: 3px; margin-top: 8px; position: relative;">
-                                    <div style="width: 23px; height: 14px; border-radius: 5px 4px 8px 7px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.8); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                            <!-- Head + Ears -->
+                            <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 10px; height: 16px; border-radius: 6px 0 0 6px; background: #D99B72; margin-right: -4px;"></div>
+                                <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 12px 24px rgba(0,0,0,0.38), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                    <!-- 3D Wayfarer Sunglasses -->
+                                    <div style="display: flex; align-items: center; gap: 3px; margin-top: 8px; position: relative;">
+                                        <div style="width: 23px; height: 14px; border-radius: 5px 4px 8px 7px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                                        </div>
+                                        <div style="width: 4px; height: 2.5px; background: #0F172A;"></div>
+                                        <div style="width: 23px; height: 14px; border-radius: 4px 5px 7px 8px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                                        </div>
                                     </div>
-                                    <div style="width: 4px; height: 2.5px; background: #0F172A;"></div>
-                                    <div style="width: 23px; height: 14px; border-radius: 4px 5px 7px 8px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 4px 8px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.8); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
-                                    </div>
+                                    <!-- Subtle Nose -->
+                                    <div style="width: 4px; height: 6px; border-right: 1.5px solid rgba(140,74,47,0.35); border-bottom: 1.5px solid rgba(140,74,47,0.35); border-radius: 0 0 3px 0; margin-top: 2px;"></div>
+                                    <!-- Mouth (turns into happy white-teeth grin) -->
+                                    <div id="guyMouth3d" style="width: 16px; height: 6px; border-bottom: 2.5px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 4px; transition: all 0.2s ease;"></div>
                                 </div>
-                                <!-- Mouth (turns into happy white-teeth grin) -->
-                                <div id="guyMouth3d" style="width: 16px; height: 6px; border-bottom: 2.5px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 9px; transition: all 0.2s ease;"></div>
+                                <div style="width: 10px; height: 16px; border-radius: 0 6px 6px 0; background: #C6845C; margin-left: -4px;"></div>
                             </div>
                             <!-- Neck + Hoodie Torso + 3D Arm -->
                             <div style="width: 18px; height: 12px; background: #C6845C; margin-top: -4px; z-index: 1;"></div>
@@ -1192,21 +1355,33 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <!-- Layer 1 (Back Pocket Layer - appears when expanded) -->
                             <div id="walletBackLayer" style="position: absolute; bottom: 12px; width: 146px; height: 74px; border-radius: 18px; background: linear-gradient(160deg, #3F3F46 0%, #18181B 100%); border: 1px solid rgba(255,255,255,0.2); z-index: 1; transform: translateY(0px) translateZ(8px); opacity: 0; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);"></div>
 
-                            <!-- 3D Glass ATM Card (pops up from between the 2 wallet layers) -->
-                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 184px; height: 112px; border-radius: 15px; background: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 18px 36px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.82) translateZ(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
-                                <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, transparent 62%); opacity: 0.7;"></div>
+                            <!-- 3D Platinum Glass ATM Card (pops up from between the 2 wallet layers) -->
+                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 188px; height: 114px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter: blur(20px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.82) translateZ(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
+                                <div class="atm-sweep"></div>
+                                <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 62%); opacity: 0.75;"></div>
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div style="width: 24px; height: 17px; border-radius: 4px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);"></div>
-                                    <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(248,250,252,0.85);">DompetKu</span>
+                                    <div style="width: 26px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.6);"></div>
+                                    <div class="d-flex align-items-center gap-1" style="color: rgba(248,250,252,0.85);">
+                                        <i class="bi bi-wifi" style="font-size: 12px; transform: rotate(90deg);"></i>
+                                        <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">DompetKu</span>
+                                    </div>
                                 </div>
                                 <div>
-                                    <div style="font-size: 9.5px; color: rgba(248,250,252,0.65);">Saldo Kas</div>
-                                    <div class="fw-bold" style="font-size: 16px; letter-spacing: -0.3px; color: #FFFFFF;">+ Rp 100.000</div>
+                                    <div style="font-size: 9.5px; color: rgba(248,250,252,0.7);">Saldo Masuk</div>
+                                    <div id="atmAmountText" class="fw-bold" style="font-size: 17px; letter-spacing: -0.4px; color: #FFFFFF;">+ Rp 0</div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between" style="font-size: 8.5px; color: rgba(248,250,252,0.65); letter-spacing: 0.4px;">
+                                    <span>•••• 1802</span>
+                                    <span style="color: #FDE047; font-weight: 700;">VERIFIED</span>
                                 </div>
                             </div>
 
                             <!-- Layer 2 (Front Wallet - starts small, expands to big) -->
                             <div id="wallet3d" style="position: relative; width: 146px; height: 74px; border-radius: 16px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; transform: translateZ(26px); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <div id="walletRipple" class="wallet-ripple"></div>
+                                <span class="spark-dot" style="background:#FACC15; top:-8px; left:24%;"></span>
+                                <span class="spark-dot" style="background:#38BDF8; top:-12px; left:52%; animation-delay:0.06s;"></span>
+                                <span class="spark-dot" style="background:#FB7185; top:-6px; left:78%; animation-delay:0.12s;"></span>
                                 <div style="position: absolute; top: 9px; left: 14px; right: 14px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
                                 <div style="font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.72); margin-top: 5px;">DompetKu</div>
                                 <div style="width: 30px; height: 16px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 5px;">
@@ -1359,7 +1534,27 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 }
                 atm.style.opacity = '1';
                 atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
+                atm.classList.add('popped');
+                const wr = document.getElementById('walletRipple');
+                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
+                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
                 document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const guyEl = document.getElementById('guy3d');
+                if (guyEl) {
+                    guyEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    guyEl.style.transform = 'translateZ(26px) translateY(-6px)';
+                    setTimeout(() => { guyEl.style.transform = 'translateZ(26px) translateY(0px)'; }, 260);
+                }
+                const amtEl = document.getElementById('atmAmountText');
+                if (amtEl) {
+                    let cur = 0;
+                    const step = () => {
+                        cur = Math.min(100000, cur + 8000);
+                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
+                        if (cur < 100000) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                }
                 const gm = document.getElementById('guyMouth3d');
                 if (gm) {
                     gm.style.height = '10px';
@@ -1383,6 +1578,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
+            atm.classList.remove('popped');
+            document.querySelectorAll('.spark-dot').forEach(s => s.classList.remove('active'));
+            const amtEl = document.getElementById('atmAmountText');
+            if (amtEl) amtEl.textContent = '+ Rp 0';
             wallet.style.width = '146px';
             wallet.style.height = '74px';
             const wBack = document.getElementById('walletBackLayer');
