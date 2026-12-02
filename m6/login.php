@@ -591,9 +591,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             eyeR.setAttribute('cy', 64 + dy);
 
             if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
-                const tx = Math.max(-60, Math.min(60, svgX - 132));
-                const ty = Math.max(-45, Math.min(65, svgY - 70));
+                const tx = Math.max(-45, Math.min(60, svgX - 132));
+                const ty = Math.max(-35, Math.min(60, svgY - 70));
                 coin.style.transform = `translate(${tx}px, ${ty}px)`;
+
+                const armPath = document.getElementById('lgArmPath');
+                if (armPath) {
+                    const hx = 130 + tx;
+                    const hy = 82 + ty;
+                    const cx = (100 + hx) / 2 + 4;
+                    const cy = Math.max(hy, 122) + 14;
+                    armPath.setAttribute('d', `M100 122 Q${cx} ${cy} ${hx} ${hy}`);
+                }
 
                 const distToWallet = Math.hypot(svgX - 184, svgY - 124);
                 const flap = document.getElementById('walletFlap');
@@ -1082,33 +1091,45 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 220px;">
                     <svg id="loginInteractiveSvg" viewBox="0 0 240 175" width="240" height="175" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
                         <defs>
-                            <linearGradient id="lgHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#334155"/>
-                                <stop offset="100%" stop-color="#1E293B"/>
+                            <linearGradient id="lgHoodie" x1="15%" y1="0%" x2="85%" y2="100%">
+                                <stop offset="0%" stop-color="#475569"/>
+                                <stop offset="50%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
                             </linearGradient>
-                            <linearGradient id="lgSkin" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#FDE6D2"/>
-                                <stop offset="100%" stop-color="#F1C2A0"/>
+                            <radialGradient id="lgSkin" cx="40%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#FFE8D6"/>
+                                <stop offset="65%" stop-color="#F1C2A0"/>
+                                <stop offset="100%" stop-color="#D99B72"/>
+                            </radialGradient>
+                            <radialGradient id="lgCoin" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#FEF9C3"/>
+                                <stop offset="45%" stop-color="#FACC15"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </radialGradient>
+                            <linearGradient id="lgWalletBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#27272A"/>
+                                <stop offset="55%" stop-color="#18181B"/>
+                                <stop offset="100%" stop-color="#09090B"/>
                             </linearGradient>
-                            <linearGradient id="lgCoin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FEF08A"/>
-                                <stop offset="100%" stop-color="#EAB308"/>
-                            </linearGradient>
+                            <filter id="lgShadow3d" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+                            </filter>
                         </defs>
                         <!-- Shadow -->
-                        <ellipse cx="120" cy="162" rx="88" ry="7" fill="rgba(0,0,0,0.28)"/>
+                        <ellipse cx="120" cy="162" rx="88" ry="7" fill="rgba(0,0,0,0.32)"/>
 
-                        <!-- Handsome Character -->
-                        <g id="lgCharacter">
+                        <!-- Handsome 3D Character -->
+                        <g id="lgCharacter" filter="url(#lgShadow3d)">
                             <!-- Jacket / Hoodie -->
                             <path d="M34 158 C34 120 52 104 76 104 C100 104 118 120 118 158 Z" fill="url(#lgHoodie)"/>
-                            <path d="M64 106 L76 124 L88 106" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M64 106 L76 124 L88 106" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             <!-- Neck -->
-                            <rect x="67" y="90" width="18" height="16" rx="6" fill="#E8B490"/>
-                            <!-- Face (sharper jawline) -->
+                            <rect x="67" y="90" width="18" height="16" rx="6" fill="#D99B72"/>
+                            <!-- Face (3D shaded) -->
                             <path d="M50 58 C50 40 61 32 76 32 C91 32 102 40 102 58 L100 76 C99 88 88 95 76 95 C64 95 53 88 52 76 Z" fill="url(#lgSkin)"/>
-                            <!-- Stylish Hair -->
+                            <!-- Stylish Hair with highlight -->
                             <path d="M47 58 C46 34 58 22 77 22 C96 22 106 34 104 54 C99 42 88 38 72 40 C59 42 52 48 47 58 Z" fill="#0F172A"/>
+                            <path d="M58 29 Q74 24 90 31" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
                             <!-- Eyebrows -->
                             <path d="M59 55 Q65 52 71 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
                             <path d="M81 55 Q87 52 93 55" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
@@ -1121,14 +1142,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <path id="lgMouth" d="M69 81 Q76 85 83 81" stroke="#9A5B3C" stroke-width="2.3" stroke-linecap="round" fill="none"/>
                         </g>
 
-                        <!-- Wallet with Opening Flap -->
-                        <g id="loginWallet" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 132px;">
-                            <!-- Wallet Back -->
-                            <rect x="150" y="106" width="68" height="48" rx="10" fill="#18181B" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-                            <!-- Wallet Opening Flap -->
-                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#27272A" stroke="rgba(255,255,255,0.25)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
-                            <!-- Wallet Front -->
-                            <rect x="150" y="118" width="68" height="36" rx="10" fill="#09090B" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                        <!-- 3D Wallet with Opening Flap -->
+                        <g id="loginWallet" filter="url(#lgShadow3d)" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 132px;">
+                            <rect x="150" y="106" width="68" height="48" rx="10" fill="#18181B" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                            <path id="walletFlap" d="M150 116 C150 108 156 106 164 106 L204 106 C212 106 218 108 218 116 L218 122 L150 122 Z" fill="#3F3F46" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 184px 106px;"/>
+                            <rect x="150" y="118" width="68" height="36" rx="10" fill="url(#lgWalletBody)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
                             <rect x="196" y="128" width="24" height="12" rx="6" fill="#E2E8F0"/>
                             <circle cx="203" cy="134" r="2" fill="#0F172A"/>
                         </g>
@@ -1139,12 +1157,17 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <path d="M140 90 L141.5 94 L145.5 95.5 L141.5 97 L140 101 L138.5 97 L134.5 95.5 L138.5 94 Z" fill="#FDE047"/>
                         </g>
 
-                        <!-- Arm + Hand holding Rp Coin -->
-                        <g id="cursorBill" style="transition: transform 0.12s ease-out;">
-                            <path d="M98 118 L128 84" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
-                            <circle cx="130" cy="82" r="6" fill="#F1C2A0"/>
-                            <circle cx="136" cy="72" r="14" fill="url(#lgCoin)" stroke="#FFFFFF" stroke-width="2"/>
+                        <!-- Connected 3D Arm (shoulder stays anchored at 100,122) -->
+                        <path id="lgArmPath" d="M100 122 Q115 110 130 82" stroke="url(#lgHoodie)" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#lgShadow3d)"/>
+
+                        <!-- 3D Hand + Rp Coin -->
+                        <g id="cursorBill" filter="url(#lgShadow3d)" style="transition: transform 0.08s ease-out;">
+                            <circle cx="136" cy="72" r="14" fill="url(#lgCoin)" stroke="#FEF08A" stroke-width="1.8"/>
+                            <circle cx="136" cy="72" r="10.5" stroke="rgba(180,83,9,0.35)" stroke-width="1" fill="none"/>
                             <text x="136" y="76" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
+                            <!-- 3D Hand & Thumb gripping coin -->
+                            <circle cx="130" cy="82" r="6.5" fill="url(#lgSkin)"/>
+                            <ellipse cx="133" cy="79" rx="3.5" ry="2.2" transform="rotate(-25 133 79)" fill="#F1C2A0" stroke="#D99B72" stroke-width="0.6"/>
                         </g>
                     </svg>
                 </div>
@@ -1259,9 +1282,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             eyeR.setAttribute('cy', 64 + dy);
 
             if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
-                const tx = Math.max(-60, Math.min(60, svgX - 132));
-                const ty = Math.max(-45, Math.min(65, svgY - 70));
+                const tx = Math.max(-45, Math.min(60, svgX - 132));
+                const ty = Math.max(-35, Math.min(60, svgY - 70));
                 coin.style.transform = `translate(${tx}px, ${ty}px)`;
+
+                const armPath = document.getElementById('lgArmPath');
+                if (armPath) {
+                    const hx = 130 + tx;
+                    const hy = 82 + ty;
+                    const cx = (100 + hx) / 2 + 4;
+                    const cy = Math.max(hy, 122) + 14;
+                    armPath.setAttribute('d', `M100 122 Q${cx} ${cy} ${hx} ${hy}`);
+                }
 
                 const distToWallet = Math.hypot(svgX - 184, svgY - 124);
                 const flap = document.getElementById('walletFlap');
