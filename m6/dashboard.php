@@ -1795,23 +1795,15 @@ foreach ($kat_expenses as $ke) {
             $bar_width = min(100, $persen_budget);
             if ($persen_budget >= 100) {
                 $b_color = 'var(--ios-red)';
-                $b_label = 'Melewati Batas!';
-                $b_bg    = 'rgba(244, 63, 94, 0.12)';
             } elseif ($persen_budget >= 75) {
                 $b_color = 'var(--ios-orange)';
-                $b_label = 'Mendekati Batas';
-                $b_bg    = 'rgba(245, 158, 11, 0.14)';
             } else {
                 $b_color = 'var(--ios-green)';
-                $b_label = 'Aman Terkendali';
-                $b_bg    = 'rgba(16, 185, 129, 0.14)';
             }
 
             $persen_goal = $target_nominal > 0 ? max(0, round(($saldo_akhir / $target_nominal) * 100, 1)) : 0;
             $goal_width  = min(100, $persen_goal);
             $g_color     = $persen_goal >= 100 ? 'var(--ios-green)' : 'var(--app-text-primary)';
-            $g_label     = $persen_goal >= 100 ? 'Target Tercapai!' : 'Dalam Progres';
-            $g_bg        = $persen_goal >= 100 ? 'rgba(16, 185, 129, 0.14)' : 'var(--app-card-inner)';
             ?>
             <div class="row g-4 mb-4">
                 <div class="col-12 col-lg-6">
@@ -1819,9 +1811,6 @@ foreach ($kat_expenses as $ke) {
                         <div>
                             <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                                 <h6 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-1"></i> Target Limit Pengeluaran</h6>
-                                <span class="badge rounded-pill px-2 py-1" style="background: <?= $b_bg ?>; color: <?= $b_color ?>; font-size: 11px;">
-                                    <?= $b_label ?> (<?= $persen_budget ?>%)
-                                </span>
                             </div>
                             <div class="progress mb-2" style="height: 8px; border-radius: 10px; background: var(--app-border);">
                                 <div class="progress-bar" role="progressbar" style="width: <?= $bar_width ?>%; background-color: <?= $b_color ?>; border-radius: 10px;" aria-valuenow="<?= $bar_width ?>" aria-valuemin="0" aria-valuemax="100"></div>
@@ -1849,9 +1838,6 @@ foreach ($kat_expenses as $ke) {
                         <div>
                             <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                                 <h6 class="fw-bold mb-0"><i class="bi bi-piggy-bank me-1"></i> Target Tabungan: <?= htmlspecialchars($nama_target) ?></h6>
-                                <span class="badge rounded-pill px-2 py-1" style="background: <?= $g_bg ?>; color: <?= $g_color ?>; border: 1px solid var(--app-border); font-size: 11px;">
-                                    <?= $g_label ?> (<?= $persen_goal ?>%)
-                                </span>
                             </div>
                             <div class="progress mb-2" style="height: 8px; border-radius: 10px; background: var(--app-border);">
                                 <div class="progress-bar" role="progressbar" style="width: <?= $goal_width ?>%; background-color: <?= $g_color ?>; border-radius: 10px;" aria-valuenow="<?= $goal_width ?>" aria-valuemin="0" aria-valuemax="100"></div>
