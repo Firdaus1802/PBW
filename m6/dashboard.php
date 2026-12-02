@@ -715,6 +715,28 @@ foreach ($kat_expenses as $ke) {
             position: relative;
             z-index: 1020;
             user-select: none;
+            transition: width 0.2s ease;
+        }
+
+        .macos-sidebar.collapsed {
+            width: 76px;
+        }
+
+        .macos-sidebar.collapsed .brand-header {
+            justify-content: center;
+            padding: 20px 10px;
+        }
+
+        .macos-sidebar.collapsed .brand-text,
+        .macos-sidebar.collapsed .sidebar-heading,
+        .macos-sidebar.collapsed .nav-link span {
+            display: none;
+        }
+
+        .macos-sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 10px;
+            margin: 2px 10px;
         }
 
         .macos-sidebar::-webkit-scrollbar {
@@ -743,6 +765,8 @@ foreach ($kat_expenses as $ke) {
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
             font-size: 19px;
             border: 1px solid var(--app-border);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -1540,14 +1564,14 @@ foreach ($kat_expenses as $ke) {
 <div class="macos-app-layout">
 
     
-    <div class="macos-sidebar d-none d-lg-flex">
+    <div class="macos-sidebar d-none d-lg-flex" id="desktopSidebar">
         
         
         <div class="brand-header">
-            <div class="brand-icon">
+            <div class="brand-icon" onclick="toggleDesktopSidebar()" title="Perkecil / Perbesar Sidebar">
                 <i class="bi bi-wallet2"></i>
             </div>
-            <div>
+            <div class="brand-text">
                 <h6 class="fw-bold mb-0" style="letter-spacing: -0.3px; color: var(--app-text-primary);">DompetKu Pro</h6>
                 <small style="color: var(--app-text-muted); font-size: 11px;">PBW Universitas Gunadarma</small>
             </div>
@@ -2767,6 +2791,20 @@ foreach ($kat_expenses as $ke) {
     }
     setInterval(updateWibClock, 1000);
 
+    function toggleDesktopSidebar() {
+        const sb = document.getElementById('desktopSidebar');
+        if (!sb) return;
+        const isCollapsed = sb.classList.toggle('collapsed');
+        localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
+    }
+
+    (function() {
+        const sb = document.getElementById('desktopSidebar');
+        if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
+            sb.classList.add('collapsed');
+        }
+    })();
+
     document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
@@ -2795,7 +2833,21 @@ foreach ($kat_expenses as $ke) {
     
     if (rightContentArea) {
         let isNavClicking = false;
-        document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
+        function toggleDesktopSidebar() {
+        const sb = document.getElementById('desktopSidebar');
+        if (!sb) return;
+        const isCollapsed = sb.classList.toggle('collapsed');
+        localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
+    }
+
+    (function() {
+        const sb = document.getElementById('desktopSidebar');
+        if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
+            sb.classList.add('collapsed');
+        }
+    })();
+
+    document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
             link.addEventListener('click', function() {
                 isNavClicking = true;
                 setTimeout(() => { isNavClicking = false; }, 600);
@@ -2815,7 +2867,21 @@ foreach ($kat_expenses as $ke) {
                 }
             });
 
-            document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
+            function toggleDesktopSidebar() {
+        const sb = document.getElementById('desktopSidebar');
+        if (!sb) return;
+        const isCollapsed = sb.classList.toggle('collapsed');
+        localStorage.setItem('dompetku_sidebar_collapsed', isCollapsed ? '1' : '0');
+    }
+
+    (function() {
+        const sb = document.getElementById('desktopSidebar');
+        if (sb && localStorage.getItem('dompetku_sidebar_collapsed') === '1') {
+            sb.classList.add('collapsed');
+        }
+    })();
+
+    document.querySelectorAll('.macos-sidebar .nav-link').forEach(link => {
                 const href = link.getAttribute('href');
                 if (href === '#' + current) {
                     link.classList.add('active');
