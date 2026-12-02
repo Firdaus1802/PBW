@@ -881,7 +881,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             <div class="auth-header">
                 <div class="auth-brand">
                     <div class="auth-brand-icon">
-                        <i class="bi bi-wallet2"></i>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                            <path d="M21 12a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2Z"/>
+                            <circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"/>
+                        </svg>
                     </div>
                     <div>
                         <h1 class="auth-brand-title">DompetKu</h1>
