@@ -589,7 +589,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
             if (!cardPopped) {
-                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px)`;
+                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
             }
 
             const wRect = wallet.getBoundingClientRect();
@@ -615,7 +615,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
             coin.style.opacity = '1';
-            coin.style.transform = 'translate3d(0px, 0px, 42px)';
+            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
         });
@@ -747,6 +747,20 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             overflow: hidden;
             flex-direction: column;
             justify-content: space-between;
+            border-left: 1px solid var(--auth-border);
+        }
+        [data-theme="light"] .auth-right {
+            background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%);
+            color: #0F172A;
+        }
+        [data-theme="light"] .auth-right p,
+        [data-theme="light"] .auth-right .auth-right-footer {
+            color: #475569 !important;
+        }
+        [data-theme="light"] #atmCard3d {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
+            border-color: rgba(15, 23, 42, 0.2) !important;
+            color: #FFFFFF !important;
         }
         @media (min-width: 768px) {
             .auth-card {
@@ -1115,15 +1129,16 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             </div>
                         </div>
 
-                        <!-- Floating 3D Rp Coin (follows cursor) -->
-                        <div id="coin3d" style="position: absolute; top: 10px; left: 50%; margin-left: -22px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FEF9C3 0%, #FACC15 50%, #B45309 100%); border: 2px solid #FEF08A; box-shadow: 0 12px 24px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #713F12; z-index: 4; transform: translateZ(42px); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
-                            Rp
+                        <!-- Floating 3D Rp 100.000 Banknote (follows cursor) -->
+                        <div id="coin3d" style="position: absolute; top: 8px; left: 50%; margin-left: -48px; width: 96px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%); border: 1.5px solid rgba(255,255,255,0.45); box-shadow: 0 12px 24px rgba(0,0,0,0.4), inset 0 0 0 3px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #FFF1F2; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                            <span style="font-size: 9px; font-weight: 700; opacity: 0.85;">RP</span>
+                            <span style="font-size: 13px; font-weight: 800; letter-spacing: -0.3px;">100.000</span>
                         </div>
 
                     </div>
                 </div>
 
-                <div class="d-flex align-items-center justify-content-between" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
+                <div class="d-flex align-items-center justify-content-between auth-right-footer" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
                     <span>DompetKu</span>
                     <span>Catatan Keuangan</span>
                 </div>
@@ -1231,7 +1246,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
             if (!cardPopped) {
-                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px)`;
+                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
             }
 
             const wRect = wallet.getBoundingClientRect();
@@ -1257,7 +1272,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
             cardPopped = false;
             coin.style.opacity = '1';
-            coin.style.transform = 'translate3d(0px, 0px, 42px)';
+            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
             atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
         });
