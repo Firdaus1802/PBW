@@ -677,66 +677,68 @@ try {
     <div class="apple-wallet-showcase">
         <div class="haptic-ring haptic-ring-1"></div>
         <div class="haptic-ring haptic-ring-2"></div>
-        <svg class="apple-wallet-svg" viewBox="0 0 120 110" width="104" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="splashWalletBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2D303D"/>
-                    <stop offset="50%" stop-color="#1B1C24"/>
-                    <stop offset="100%" stop-color="#101117"/>
-                </linearGradient>
-                <linearGradient id="splashWalletFront" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#242633"/>
-                    <stop offset="50%" stop-color="#161820"/>
-                    <stop offset="100%" stop-color="#0B0C10"/>
-                </linearGradient>
-                <linearGradient id="splashCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="40%" stop-color="#F1F5F9"/>
-                    <stop offset="70%" stop-color="#CBD5E1"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                </linearGradient>
-                <linearGradient id="splashGoldChip" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FDE68A"/>
-                    <stop offset="50%" stop-color="#D97706"/>
-                    <stop offset="100%" stop-color="#78350F"/>
-                </linearGradient>
-                <linearGradient id="splashPlatinumClasp" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="50%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#64748B"/>
-                </linearGradient>
-                <linearGradient id="splashShimmerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                    <stop offset="50%" stop-color="rgba(255,255,255,0.7)"/>
-                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-                </linearGradient>
-                <filter id="splashBillShadow" x="-10%" y="-10%" width="120%" height="140%">
-                    <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.45"/>
-                </filter>
-            </defs>
-            <ellipse cx="60" cy="72" rx="46" ry="16" fill="rgba(255,255,255,0.05)"/>
-            <g class="aw-wallet-back-group">
-                <rect x="18" y="38" width="84" height="60" rx="16" fill="url(#splashWalletBody)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-                <rect x="22" y="42" width="76" height="52" rx="12" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
-            </g>
-            <g class="aw-money-item" filter="url(#splashBillShadow)">
-                <rect x="30" y="10" width="60" height="38" rx="7" fill="url(#splashCardGrad)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                <rect x="37" y="18" width="10" height="8" rx="2" fill="url(#splashGoldChip)" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
-                <text x="76" y="25" font-family="-apple-system, SF Pro Text, sans-serif" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.5">RP</text>
-                <circle cx="76" cy="22" r="7" stroke="#64748B" stroke-width="0.8" fill="none" opacity="0.6"/>
-                <line x1="37" y1="31" x2="52" y2="31" stroke="#64748B" stroke-width="1" stroke-linecap="round"/>
-                <line x1="37" y1="34" x2="47" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
-                <line x1="70" y1="34" x2="82" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
-                <rect class="aw-card-shimmer" x="30" y="10" width="60" height="38" rx="7" fill="url(#splashShimmerBeam)" opacity="0.45"/>
-            </g>
-            <g class="aw-wallet-front-group">
-                <path d="M18 56 C18 50 24 50 32 50 L46 50 C50 50 54 55 60 55 C66 55 70 50 74 50 L88 50 C96 50 102 50 102 56 L102 82 C102 91 93 98 84 98 L36 98 C27 98 18 91 18 82 Z" fill="url(#splashWalletFront)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
-                <path d="M22 60 L44 60 C49 60 53 64 60 64 C67 64 71 60 76 60 L98 60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
-                <rect class="aw-clasp" x="51" y="47" width="18" height="10" rx="5" fill="url(#splashPlatinumClasp)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-                <circle cx="60" cy="52" r="2" fill="#0F172A"/>
-                <circle class="aw-clasp-gleam" cx="54" cy="50" r="1.5" fill="#FFFFFF" opacity="0.9"/>
-            </g>
-        </svg>
+        <style>
+            @keyframes spBillDropMob {
+                0% { transform: translate(-18px, -16px) rotate(-10deg) scale(1); opacity: 0; }
+                20% { opacity: 1; }
+                55% { transform: translate(40px, 38px) rotate(4deg) scale(0.85); opacity: 1; }
+                70%, 100% { transform: translate(44px, 52px) scale(0.6); opacity: 0; }
+            }
+            @keyframes spAtmPopMob {
+                0%, 50% { transform: translateY(24px) scale(0.82); opacity: 0; }
+                72%, 95% { transform: translateY(-28px) scale(1); opacity: 1; }
+                100% { transform: translateY(-28px) scale(1); opacity: 0; }
+            }
+            @keyframes spGlintMob {
+                0%, 58% { transform: translateX(-18px) skewX(-22deg); }
+                78%, 100% { transform: translateX(34px) skewX(-22deg); }
+            }
+            .sp-bill-mob { animation: spBillDropMob 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+            .sp-atm-mob { animation: spAtmPopMob 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+            .sp-glint-mob { animation: spGlintMob 1.6s ease-out infinite; }
+        </style>
+        <div class="apple-wallet-svg" style="width: 260px; height: 170px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px;">
+            <div style="position: relative; width: 92px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                <svg viewBox="0 0 80 42" width="64" height="34" style="margin-bottom: -16px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));">
+                    <path d="M10 38 C8 22 14 10 32 6 C46 3 62 7 68 18 C72 24 72 32 69 38 C66 28 58 23 44 24 C32 25 22 28 14 38 Z" fill="#1E293B"/>
+                    <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.22)"/>
+                </svg>
+                <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 14px; border-radius: 5px 0 0 5px; background: #D99B72; margin-right: -3px;"></div>
+                    <div style="width: 50px; height: 54px; border-radius: 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 8px 16px rgba(0,0,0,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div style="display: flex; align-items: center; gap: 2px; margin-top: 6px;">
+                            <div style="width: 20px; height: 12px; border-radius: 4px; background: #020617; position: relative; overflow: hidden;">
+                                <div class="sp-glint-mob" style="position: absolute; top: -3px; left: 0; width: 8px; height: 18px; background: rgba(255,255,255,0.8);"></div>
+                            </div>
+                            <div style="width: 4px; height: 2.5px; background: #020617;"></div>
+                            <div style="width: 20px; height: 12px; border-radius: 4px; background: #020617; position: relative; overflow: hidden;">
+                                <div class="sp-glint-mob" style="position: absolute; top: -3px; left: 0; width: 8px; height: 18px; background: rgba(255,255,255,0.8);"></div>
+                            </div>
+                        </div>
+                        <div style="width: 14px; height: 5px; border-bottom: 2px solid #8C4A2F; border-radius: 0 0 10px 10px; margin-top: 6px;"></div>
+                    </div>
+                    <div style="width: 8px; height: 14px; border-radius: 0 5px 5px 0; background: #C6845C; margin-left: -3px;"></div>
+                </div>
+                <div style="width: 15px; height: 10px; background: #C6845C; margin-top: -3px;"></div>
+                <div style="width: 80px; height: 46px; border-radius: 28px 28px 12px 12px; background: linear-gradient(155deg, #475569 0%, #0F172A 100%); margin-top: -2px; box-shadow: 0 10px 20px rgba(0,0,0,0.35);"></div>
+            </div>
+            <div class="sp-bill-mob" style="position: absolute; top: 22px; left: 86px; width: 82px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, rgba(225,29,72,0.94), rgba(159,18,57,0.96)); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 10px 20px rgba(0,0,0,0.35); padding: 4px 8px; color: #fff; z-index: 4; display: flex; flex-direction: column; justify-content: space-between;">
+                <span style="font-size: 7px; font-weight: 700; opacity: 0.85;">IDR</span>
+                <span style="font-size: 10px; font-weight: 800; line-height: 1;">Rp 100.000</span>
+            </div>
+            <div style="position: relative; width: 144px; height: 130px; display: flex; align-items: flex-end; justify-content: center;">
+                <div class="sp-atm-mob" style="position: absolute; bottom: 26px; width: 132px; height: 80px; border-radius: 12px; background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.98)); border: 1px solid rgba(250,204,21,0.5); box-shadow: 0 14px 28px rgba(0,0,0,0.45); padding: 10px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; z-index: 2;">
+                    <div style="width: 18px; height: 13px; border-radius: 3px; background: linear-gradient(135deg, #FDE68A, #D97706);"></div>
+                    <div style="font-size: 11px; font-weight: 800;">+ Rp 100.000</div>
+                </div>
+                <div style="position: relative; width: 138px; height: 68px; border-radius: 14px; background: linear-gradient(160deg, #27272A, #09090B); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 16px 32px rgba(0,0,0,0.5); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;">
+                    <span style="font-size: 9.5px; font-weight: 600; color: rgba(248,250,252,0.75);">DompetKu</span>
+                    <div style="width: 24px; height: 13px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC, #94A3B8); display: flex; align-items: center; padding-left: 4px;">
+                        <div style="width: 4px; height: 4px; border-radius: 50%; background: #0F172A;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -2536,15 +2538,29 @@ try {
             window.DompetKuSmart.registerDompetkuSW('<?= base_url('sw.js') ?>');
         }
     </script>
+    <div id="mobOfflineBanner" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#0F172A;color:#F8FAFC;font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;z-index:2000;box-shadow:0 8px 20px rgba(0,0,0,0.25);">
+        <i class="bi bi-wifi-off me-1"></i>Sedang Offline
+    </div>
     <button id="mobBackToTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:16px;bottom:92px;width:40px;height:40px;border-radius:50%;border:1px solid var(--boss-border);background:var(--boss-card-bg);color:var(--boss-text-primary);box-shadow:0 8px 20px rgba(0,0,0,0.16);display:none;align-items:center;justify-content:center;z-index:1030;transition:opacity 0.2s ease;" aria-label="Kembali ke atas">
         <i class="bi bi-arrow-up"></i>
     </button>
     <script>
     (function(){
         const btn = document.getElementById('mobBackToTop');
-        if (!btn) return;
-        window.addEventListener('scroll', () => {
-            btn.style.display = window.scrollY > 360 ? 'flex' : 'none';
+        if (btn) {
+            window.addEventListener('scroll', () => {
+                btn.style.display = window.scrollY > 360 ? 'flex' : 'none';
+            }, { passive: true });
+        }
+        const off = document.getElementById('mobOfflineBanner');
+        function syncNet() { if (off) off.style.display = navigator.onLine ? 'none' : 'block'; }
+        window.addEventListener('online', syncNet);
+        window.addEventListener('offline', syncNet);
+        syncNet();
+        document.addEventListener('click', (e) => {
+            if (navigator.vibrate && e.target.closest('button, .ios-fab-btn')) {
+                navigator.vibrate(8);
+            }
         }, { passive: true });
     })();
     </script>
