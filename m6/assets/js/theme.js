@@ -1,11 +1,11 @@
 (function() {
-    const savedTheme = localStorage.getItem('dompetku_theme') || 'dark';
+    const savedTheme = localStorage.getItem('dompetku_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.setAttribute('data-bs-theme', savedTheme);
 })();
 
 function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
     
     document.documentElement.setAttribute('data-theme', newTheme);
@@ -38,7 +38,7 @@ function updateThemeIcons(theme) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     document.documentElement.setAttribute('data-bs-theme', currentTheme);
     updateThemeIcons(currentTheme);
 });

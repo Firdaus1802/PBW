@@ -1722,9 +1722,6 @@ foreach ($kat_expenses as $ke) {
                             <h4 class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
                                 <?= format_rupiah($saldo_akhir) ?>
                             </h4>
-                            <small class="text-success fw-semibold" style="font-size: 11px;">
-                                <i class="bi bi-arrow-up-right me-0.5"></i> <?= $rasio_simpan ?>% Surplus Kas
-                            </small>
                         </div>
                     </div>
 
