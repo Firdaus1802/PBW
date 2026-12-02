@@ -601,11 +601,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
                 setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
                 atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
-                const guyReact = document.getElementById('guyReact3d');
-                if (guyReact) {
-                    guyReact.style.opacity = '1';
-                    guyReact.style.transform = 'translateY(0px) scale(1) translateZ(50px)';
+                atm.style.transform = 'translateY(-44px) scale(1) translateZ(14px)';
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const gm = document.getElementById('guyMouth3d');
+                if (gm) {
+                    gm.style.height = '10px';
+                    gm.style.background = '#FFFFFF';
+                    gm.style.border = '1.5px solid #7F1D1D';
+                    gm.style.borderRadius = '2px 2px 12px 12px';
                 }
             }
 
@@ -622,11 +625,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.opacity = '1';
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
-            atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
-            const guyReact = document.getElementById('guyReact3d');
-            if (guyReact) {
-                guyReact.style.opacity = '0';
-                guyReact.style.transform = 'translateY(12px) scale(0.75) translateZ(50px)';
+            atm.style.transform = 'translateY(32px) scale(0.86) translateZ(12px)';
+            document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
+            const gm = document.getElementById('guyMouth3d');
+            if (gm) {
+                gm.style.height = '6px';
+                gm.style.background = 'transparent';
+                gm.style.border = 'none';
+                gm.style.borderBottom = '2.5px solid #8C4A2F';
+                gm.style.borderRadius = '0 0 12px 12px';
             }
         });
     })();
@@ -1112,43 +1119,64 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Pantau pemasukan, pengeluaran harian, dan target tabungan.</p>
                 </div>
 
-                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 235px; perspective: 1000px;">
-                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 290px; height: 220px; position: relative; display: flex; align-items: flex-end; justify-content: center;">
+                <div class="my-4 d-flex justify-content-center align-items-center position-relative" style="min-height: 245px; perspective: 1000px;">
+                    <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 320px; height: 225px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px;">
 
-                        <!-- 3D Glass ATM Card (pops up from wallet when coin enters) -->
-                        <div id="atmCard3d" style="position: absolute; bottom: 42px; width: 248px; height: 146px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.28); box-shadow: 0 20px 40px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(38px) scale(0.88) translateZ(10px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
-                            <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, transparent 62%); opacity: 0.7;"></div>
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div style="width: 30px; height: 21px; border-radius: 5px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);"></div>
-                                <span style="font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(248,250,252,0.8);">DompetKu</span>
+                        <!-- 3D Guy with Sunglasses (always visible on the left) -->
+                        <div id="guy3d" style="position: relative; width: 108px; height: 148px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                            <!-- Hair -->
+                            <div style="width: 64px; height: 26px; background: linear-gradient(145deg, #334155 0%, #020617 100%); border-radius: 32px 32px 8px 8px; margin-bottom: -14px; z-index: 3; box-shadow: inset 0 3px 6px rgba(255,255,255,0.2);"></div>
+                            <!-- Head (3D shaded sphere-like) -->
+                            <div style="width: 60px; height: 64px; border-radius: 28px 28px 24px 24px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 10px 20px rgba(0,0,0,0.35), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <!-- 3D Sunglasses -->
+                                <div style="display: flex; align-items: center; gap: 4px; margin-top: 6px; position: relative;">
+                                    <div style="width: 22px; height: 13px; border-radius: 4px 4px 6px 6px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 3px 6px rgba(0,0,0,0.4); position: relative; overflow: hidden;">
+                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.75); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                                    </div>
+                                    <div style="width: 4px; height: 2px; background: #0F172A;"></div>
+                                    <div style="width: 22px; height: 13px; border-radius: 4px 4px 6px 6px; background: linear-gradient(135deg, #334155 0%, #020617 100%); border: 1.5px solid #0F172A; box-shadow: 0 3px 6px rgba(0,0,0,0.4); position: relative; overflow: hidden;">
+                                        <div class="guy-glint" style="position: absolute; top: -4px; left: -16px; width: 10px; height: 22px; background: rgba(255,255,255,0.75); transform: skewX(-22deg); transition: left 0.45s ease;"></div>
+                                    </div>
+                                </div>
+                                <!-- Mouth (turns into happy white-teeth grin) -->
+                                <div id="guyMouth3d" style="width: 16px; height: 6px; border-bottom: 2.5px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 9px; transition: all 0.2s ease;"></div>
                             </div>
-                            <div>
-                                <div style="font-size: 10px; color: rgba(248,250,252,0.65);">Saldo Kas Mahasiswa</div>
-                                <div class="fw-bold" style="font-size: 19px; letter-spacing: -0.4px; color: #FFFFFF;">Rp •••••••</div>
+                            <!-- Neck + Hoodie Torso -->
+                            <div style="width: 18px; height: 12px; background: #C6845C; margin-top: -4px; z-index: 1;"></div>
+                            <div style="width: 96px; height: 56px; border-radius: 34px 34px 14px 14px; background: linear-gradient(155deg, #475569 0%, #1E293B 55%, #0F172A 100%); box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22); margin-top: -3px; display: flex; justify-content: center;">
+                                <div style="width: 24px; height: 16px; border-bottom: 2px solid rgba(255,255,255,0.22); border-radius: 0 0 16px 16px;"></div>
                             </div>
                         </div>
 
-                        <!-- 3D Wallet -->
-                        <div id="wallet3d" style="position: relative; width: 268px; height: 112px; border-radius: 20px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 22px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; transform: translateZ(24px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
-                            <!-- Top Slot Line -->
-                            <div style="position: absolute; top: 12px; left: 20px; right: 20px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
-                            <div style="font-size: 12px; font-weight: 600; color: rgba(248,250,252,0.7); margin-top: 8px;">DompetKu Wallet</div>
-                            <!-- Clasp -->
-                            <div style="width: 42px; height: 22px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 7px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 8px;">
-                                <div style="width: 6px; height: 6px; border-radius: 50%; background: #0F172A;"></div>
+                        <!-- Right Side: Wallet + Pop-up 3D ATM Card -->
+                        <div style="position: relative; width: 196px; height: 180px; display: flex; align-items: flex-end; justify-content: center;">
+                            <!-- 3D Glass ATM Card (pops up from wallet when 100k enters) -->
+                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 184px; height: 112px; border-radius: 15px; background: linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 18px 36px rgba(0,0,0,0.45); backdrop-filter: blur(18px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.86) translateZ(12px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
+                                <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, transparent 62%); opacity: 0.7;"></div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div style="width: 24px; height: 17px; border-radius: 4px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);"></div>
+                                    <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(248,250,252,0.85);">DompetKu</span>
+                                </div>
+                                <div>
+                                    <div style="font-size: 9.5px; color: rgba(248,250,252,0.65);">Saldo Kas</div>
+                                    <div class="fw-bold" style="font-size: 16px; letter-spacing: -0.3px; color: #FFFFFF;">+ Rp 100.000</div>
+                                </div>
+                            </div>
+
+                            <!-- 3D Wallet -->
+                            <div id="wallet3d" style="position: relative; width: 192px; height: 92px; border-radius: 18px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; transform: translateZ(26px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <div style="position: absolute; top: 10px; left: 16px; right: 16px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
+                                <div style="font-size: 11px; font-weight: 600; color: rgba(248,250,252,0.72); margin-top: 6px;">DompetKu</div>
+                                <div style="width: 34px; height: 18px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 6px;">
+                                    <div style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Floating 3D Rp 100.000 Banknote (follows cursor) -->
-                        <div id="coin3d" style="position: absolute; top: 8px; left: 50%; margin-left: -48px; width: 96px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%); border: 1.5px solid rgba(255,255,255,0.45); box-shadow: 0 12px 24px rgba(0,0,0,0.4), inset 0 0 0 3px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #FFF1F2; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                        <div id="coin3d" style="position: absolute; top: 10px; left: 45%; width: 92px; height: 46px; border-radius: 8px; background: linear-gradient(135deg, #FB7185 0%, #E11D48 55%, #9F1239 100%); border: 1.5px solid rgba(255,255,255,0.45); box-shadow: 0 12px 24px rgba(0,0,0,0.4), inset 0 0 0 3px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; color: #FFF1F2; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
                             <span style="font-size: 9px; font-weight: 700; opacity: 0.85;">RP</span>
-                            <span style="font-size: 13px; font-weight: 800; letter-spacing: -0.3px;">100.000</span>
-                        </div>
-
-                        <!-- Guy Reaction Pill (pops up when 100k enters wallet & ATM appears) -->
-                        <div id="guyReact3d" style="position: absolute; top: -6px; right: -6px; background: rgba(15, 23, 42, 0.92); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 6px 12px 6px 8px; display: flex; align-items: center; gap: 8px; box-shadow: 0 12px 24px rgba(0,0,0,0.35); z-index: 5; transform: translateY(12px) scale(0.75) translateZ(50px); opacity: 0; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; pointer-events: none;">
-                            <span style="width: 24px; height: 24px; border-radius: 50%; background: #FACC15; color: #0F172A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">😎</span>
-                            <span style="font-size: 11.5px; font-weight: 600;">+Rp 100.000</span>
+                            <span style="font-size: 12.5px; font-weight: 800; letter-spacing: -0.3px;">100.000</span>
                         </div>
 
                     </div>
@@ -1274,11 +1302,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 wallet.style.transform = 'translateZ(24px) scale(1.04, 0.94)';
                 setTimeout(() => { wallet.style.transform = 'translateZ(24px) scale(1)'; }, 180);
                 atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-48px) scale(1) translateZ(14px)';
-                const guyReact = document.getElementById('guyReact3d');
-                if (guyReact) {
-                    guyReact.style.opacity = '1';
-                    guyReact.style.transform = 'translateY(0px) scale(1) translateZ(50px)';
+                atm.style.transform = 'translateY(-44px) scale(1) translateZ(14px)';
+                document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '34px'; });
+                const gm = document.getElementById('guyMouth3d');
+                if (gm) {
+                    gm.style.height = '10px';
+                    gm.style.background = '#FFFFFF';
+                    gm.style.border = '1.5px solid #7F1D1D';
+                    gm.style.borderRadius = '2px 2px 12px 12px';
                 }
             }
 
@@ -1295,11 +1326,15 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             coin.style.opacity = '1';
             coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
             atm.style.opacity = '0';
-            atm.style.transform = 'translateY(38px) scale(0.88) translateZ(10px)';
-            const guyReact = document.getElementById('guyReact3d');
-            if (guyReact) {
-                guyReact.style.opacity = '0';
-                guyReact.style.transform = 'translateY(12px) scale(0.75) translateZ(50px)';
+            atm.style.transform = 'translateY(32px) scale(0.86) translateZ(12px)';
+            document.querySelectorAll('.guy-glint').forEach(g => { g.style.left = '-16px'; });
+            const gm = document.getElementById('guyMouth3d');
+            if (gm) {
+                gm.style.height = '6px';
+                gm.style.background = 'transparent';
+                gm.style.border = 'none';
+                gm.style.borderBottom = '2.5px solid #8C4A2F';
+                gm.style.borderRadius = '0 0 12px 12px';
             }
         });
     })();
