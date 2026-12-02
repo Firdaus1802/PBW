@@ -715,7 +715,18 @@ foreach ($kat_expenses as $ke) {
             position: relative;
             z-index: 1020;
             user-select: none;
-            transition: width 0.2s ease;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width;
+        }
+
+        .macos-sidebar .brand-text,
+        .macos-sidebar .sidebar-heading,
+        .macos-sidebar .nav-link span {
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 200px;
+            opacity: 1;
         }
 
         .macos-sidebar.collapsed {
@@ -730,13 +741,16 @@ foreach ($kat_expenses as $ke) {
         .macos-sidebar.collapsed .brand-text,
         .macos-sidebar.collapsed .sidebar-heading,
         .macos-sidebar.collapsed .nav-link span {
-            display: none;
+            opacity: 0;
+            max-width: 0;
+            pointer-events: none;
         }
 
         .macos-sidebar.collapsed .nav-link {
             justify-content: center;
             padding: 10px;
             margin: 2px 10px;
+            gap: 0;
         }
 
         .macos-sidebar::-webkit-scrollbar {
