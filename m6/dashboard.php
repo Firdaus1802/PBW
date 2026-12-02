@@ -712,11 +712,20 @@ foreach ($kat_expenses as $ke) {
             flex-direction: column;
             flex-shrink: 0;
             overflow-y: auto;
+            overflow-x: hidden;
             position: relative;
             z-index: 1020;
             user-select: none;
-            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: width;
+        }
+
+        .macos-sidebar .brand-header {
+            transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1), gap 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .macos-sidebar .nav-link {
+            transition: background-color 0.2s ease, color 0.2s ease, padding 0.38s cubic-bezier(0.22, 1, 0.36, 1), margin 0.38s cubic-bezier(0.22, 1, 0.36, 1), gap 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .macos-sidebar .brand-text,
@@ -724,9 +733,10 @@ foreach ($kat_expenses as $ke) {
         .macos-sidebar .nav-link span {
             white-space: nowrap;
             overflow: hidden;
-            transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             max-width: 200px;
             opacity: 1;
+            transform: translateX(0);
         }
 
         .macos-sidebar.collapsed {
@@ -736,6 +746,7 @@ foreach ($kat_expenses as $ke) {
         .macos-sidebar.collapsed .brand-header {
             justify-content: center;
             padding: 20px 10px;
+            gap: 0;
         }
 
         .macos-sidebar.collapsed .brand-text,
@@ -743,6 +754,7 @@ foreach ($kat_expenses as $ke) {
         .macos-sidebar.collapsed .nav-link span {
             opacity: 0;
             max-width: 0;
+            transform: translateX(-6px);
             pointer-events: none;
         }
 
