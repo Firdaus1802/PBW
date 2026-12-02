@@ -1220,13 +1220,13 @@ try {
                         <div class="col-4">
                             <div class="p-2 rounded-3" style="background: var(--boss-card-inner); border: 1px solid var(--boss-border);">
                                 <small class="text-secondary d-block" style="font-size: 9.5px;">Masuk Bln Ini</small>
-                                <strong class="amount-income" style="font-size: 11.5px;"><?= format_rupiah($recap_masuk) ?></strong>
+                                <strong style="font-size: 11.5px; color: var(--boss-text-primary);"><?= format_rupiah($recap_masuk) ?></strong>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="p-2 rounded-3" style="background: var(--boss-card-inner); border: 1px solid var(--boss-border);">
                                 <small class="text-secondary d-block" style="font-size: 9.5px;">Keluar Bln Ini</small>
-                                <strong class="amount-expense" style="font-size: 11.5px;"><?= format_rupiah($recap_keluar) ?></strong>
+                                <strong style="font-size: 11.5px; color: var(--boss-text-primary);"><?= format_rupiah($recap_keluar) ?></strong>
                             </div>
                         </div>
                         <div class="col-4">
@@ -1254,7 +1254,7 @@ try {
                         <div class="col-6">
                             <div class="p-2.5 rounded-3" style="background: var(--boss-card-inner); border: 1px solid var(--boss-neu-border);">
                                 <small class="text-secondary fw-semibold text-uppercase d-block" style="font-size: 9px; letter-spacing: 0.3px;">Pemasukan</small>
-                                <div class="fw-bold amount-income text-truncate mt-0.5" style="font-size: 14.5px;">
+                                <div class="fw-bold text-truncate mt-0.5" style="font-size: 14.5px; color: var(--boss-text-primary);">
                                     + <?= format_rupiah($total_masuk) ?>
                                 </div>
                             </div>
@@ -1262,7 +1262,7 @@ try {
                         <div class="col-6">
                             <div class="p-2.5 rounded-3" style="background: var(--boss-card-inner); border: 1px solid var(--boss-neu-border);">
                                 <small class="text-secondary fw-semibold text-uppercase d-block" style="font-size: 9px; letter-spacing: 0.3px;">Pengeluaran</small>
-                                <div class="fw-bold amount-expense text-truncate mt-0.5" style="font-size: 14.5px;">
+                                <div class="fw-bold text-truncate mt-0.5" style="font-size: 14.5px; color: var(--boss-text-primary);">
                                     - <?= format_rupiah($total_keluar) ?>
                                 </div>
                             </div>
