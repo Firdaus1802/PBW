@@ -1512,64 +1512,44 @@ foreach ($kat_expenses as $ke) {
     <div class="apple-wallet-showcase">
         <div class="haptic-ring haptic-ring-1"></div>
         <div class="haptic-ring haptic-ring-2"></div>
-        <svg class="apple-wallet-svg" viewBox="0 0 120 110" width="104" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="apple-wallet-svg" viewBox="0 0 120 120" width="108" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="splashWalletBodyMac" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2D303D"/>
-                    <stop offset="50%" stop-color="#1B1C24"/>
-                    <stop offset="100%" stop-color="#101117"/>
+                <linearGradient id="guyHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1E293B"/>
+                    <stop offset="100%" stop-color="#0F172A"/>
                 </linearGradient>
-                <linearGradient id="splashWalletFrontMac" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#242633"/>
-                    <stop offset="50%" stop-color="#161820"/>
-                    <stop offset="100%" stop-color="#0B0C10"/>
+                <linearGradient id="guySkin" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE6D2"/>
+                    <stop offset="100%" stop-color="#F1C2A0"/>
                 </linearGradient>
-                <linearGradient id="splashCardGradMac" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="40%" stop-color="#F1F5F9"/>
-                    <stop offset="70%" stop-color="#CBD5E1"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                </linearGradient>
-                <linearGradient id="splashGoldChipMac" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="guyCoin" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#FDE68A"/>
-                    <stop offset="50%" stop-color="#D97706"/>
-                    <stop offset="100%" stop-color="#78350F"/>
+                    <stop offset="100%" stop-color="#D97706"/>
                 </linearGradient>
-                <linearGradient id="splashPlatinumClaspMac" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="50%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#64748B"/>
-                </linearGradient>
-                <linearGradient id="splashShimmerBeamMac" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                    <stop offset="50%" stop-color="rgba(255,255,255,0.7)"/>
-                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-                </linearGradient>
-                <filter id="splashBillShadowMac" x="-10%" y="-10%" width="120%" height="140%">
-                    <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.45"/>
-                </filter>
             </defs>
-            <ellipse cx="60" cy="72" rx="46" ry="16" fill="rgba(255,255,255,0.05)"/>
-            <g class="aw-wallet-back-group">
-                <rect x="18" y="38" width="84" height="60" rx="16" fill="url(#splashWalletBodyMac)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-                <rect x="22" y="42" width="76" height="52" rx="12" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
-            </g>
-            <g class="aw-money-item" filter="url(#splashBillShadowMac)">
-                <rect x="30" y="10" width="60" height="38" rx="7" fill="url(#splashCardGradMac)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                <rect x="37" y="18" width="10" height="8" rx="2" fill="url(#splashGoldChipMac)" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
-                <text x="76" y="25" font-family="-apple-system, SF Pro Text, sans-serif" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.5">RP</text>
-                <circle cx="76" cy="22" r="7" stroke="#64748B" stroke-width="0.8" fill="none" opacity="0.6"/>
-                <line x1="37" y1="31" x2="52" y2="31" stroke="#64748B" stroke-width="1" stroke-linecap="round"/>
-                <line x1="37" y1="34" x2="47" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
-                <line x1="70" y1="34" x2="82" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
-                <rect class="aw-card-shimmer" x="30" y="10" width="60" height="38" rx="7" fill="url(#splashShimmerBeamMac)" opacity="0.45"/>
-            </g>
-            <g class="aw-wallet-front-group">
-                <path d="M18 56 C18 50 24 50 32 50 L46 50 C50 50 54 55 60 55 C66 55 70 50 74 50 L88 50 C96 50 102 50 102 56 L102 82 C102 91 93 98 84 98 L36 98 C27 98 18 91 18 82 Z" fill="url(#splashWalletFrontMac)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
-                <path d="M22 60 L44 60 C49 60 53 64 60 64 C67 64 71 60 76 60 L98 60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
-                <rect class="aw-clasp" x="51" y="47" width="18" height="10" rx="5" fill="url(#splashPlatinumClaspMac)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-                <circle cx="60" cy="52" r="2" fill="#0F172A"/>
-                <circle class="aw-clasp-gleam" cx="54" cy="50" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+            <!-- Shadow -->
+            <ellipse cx="60" cy="108" rx="34" ry="6" fill="rgba(0,0,0,0.12)"/>
+            <!-- Torso / Hoodie -->
+            <path d="M26 104 C26 82 40 72 60 72 C80 72 94 82 94 104 Z" fill="url(#guyHoodie)"/>
+            <path d="M48 74 L60 88 L72 74" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Neck -->
+            <rect x="53" y="62" width="14" height="14" rx="5" fill="#E8B490"/>
+            <!-- Head -->
+            <rect x="38" y="24" width="44" height="44" rx="20" fill="url(#guySkin)"/>
+            <!-- Hair -->
+            <path d="M36 42 C36 24 46 16 62 16 C78 16 85 26 84 40 C80 31 70 28 58 29 C47 30 40 34 36 42 Z" fill="#111827"/>
+            <!-- Cool Sunglasses -->
+            <rect x="42" y="39" width="15" height="9" rx="3" fill="#0F172A"/>
+            <rect x="63" y="39" width="15" height="9" rx="3" fill="#0F172A"/>
+            <line x1="57" y1="42" x2="63" y2="42" stroke="#0F172A" stroke-width="2"/>
+            <line x1="45" y1="42" x2="50" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="66" y1="42" x2="71" y2="42" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Smile -->
+            <path d="M54 55 Q60 60 66 55" stroke="#9A5B3C" stroke-width="2" stroke-linecap="round"/>
+            <!-- Floating Coin / Card -->
+            <g class="aw-money-item">
+                <circle cx="92" cy="30" r="12" fill="url(#guyCoin)" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="92" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#78350F" text-anchor="middle">Rp</text>
             </g>
         </svg>
     </div>
