@@ -567,6 +567,48 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             window.location.replace("<?= $target_url ?>");
         }, 2100);
     </script>
+    <script>
+    (function() {
+        const svg = document.getElementById('loginInteractiveSvg');
+        const eyeL = document.getElementById('eyeLeft');
+        const eyeR = document.getElementById('eyeRight');
+        const coin = document.getElementById('cursorBill');
+        const wallet = document.getElementById('loginWallet');
+        const mouth = document.getElementById('lgMouth');
+        const sparkles = document.getElementById('lgSparkles');
+        if (!svg || !eyeL || !eyeR || !coin) return;
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = svg.getBoundingClientRect();
+            const svgX = ((e.clientX - rect.left) / rect.width) * 240;
+            const svgY = ((e.clientY - rect.top) / rect.height) * 170;
+
+            const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
+            const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
+            eyeL.setAttribute('cx', 67 + dx);
+            eyeL.setAttribute('cy', 64 + dy);
+            eyeR.setAttribute('cx', 91 + dx);
+            eyeR.setAttribute('cy', 64 + dy);
+
+            if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
+                const tx = Math.max(-60, Math.min(60, svgX - 132));
+                const ty = Math.max(-45, Math.min(65, svgY - 70));
+                coin.style.transform = `translate(${tx}px, ${ty}px)`;
+
+                const distToWallet = Math.hypot(svgX - 182, svgY - 122);
+                if (distToWallet < 42) {
+                    wallet.style.transform = 'scale(1.1)';
+                    mouth.setAttribute('d', 'M69 78 Q79 90 89 78');
+                    sparkles.style.opacity = '1';
+                } else {
+                    wallet.style.transform = 'scale(1)';
+                    mouth.setAttribute('d', 'M71 80 Q79 84 87 80');
+                    sparkles.style.opacity = '0';
+                }
+            }
+        });
+    })();
+    </script>
 </body>
 </html>
 <?php
@@ -1028,31 +1070,75 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             </div>
             </div>
 
-            <div class="auth-right">
+            <div class="auth-right" id="authShowcase">
                 <div>
-                    <div class="auth-float-pill mb-4">
-                        <i class="bi bi-shield-check"></i>
-                        <span>Catatan Kas Aman & Terstruktur</span>
+                    <div class="auth-float-pill mb-3">
+                        <i class="bi bi-cursor-fill"></i>
+                        <span>Arahkan kursor ke dompet!</span>
                     </div>
-                    <h3 class="fw-bold mb-2" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku dan tagihan lebih rapi.</h3>
-                    <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13.5px;">Pantau pemasukan, pengeluaran harian, dan target tabungan dalam satu tempat.</p>
+                    <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px; line-height: 1.25;">Kelola uang saku lebih rapi.</h4>
+                    <p class="mb-0" style="color: rgba(248, 250, 252, 0.72); font-size: 13px;">Gerakkan kursor untuk memasukkan koin ke dompet.</p>
                 </div>
 
-                <div class="auth-float-card my-4">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: rgba(248,250,252,0.65);">Ringkasan Bulan Ini</span>
-                        <i class="bi bi-wallet2" style="opacity: 0.8;"></i>
-                    </div>
-                    <div class="fw-bold" style="font-size: 22px; letter-spacing: -0.5px;">DompetKu</div>
-                    <div class="mt-2 pt-2 d-flex justify-content-between" style="border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: rgba(248,250,252,0.8);">
-                        <span>Limit Harian</span>
-                        <span class="fw-semibold">Terkontrol</span>
-                    </div>
+                <div class="my-3 d-flex justify-content-center align-items-center position-relative" style="min-height: 210px;">
+                    <svg id="loginInteractiveSvg" viewBox="0 0 240 170" width="240" height="170" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+                        <defs>
+                            <linearGradient id="lgHoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#1E293B"/>
+                            </linearGradient>
+                            <linearGradient id="lgSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FDE6D2"/>
+                                <stop offset="100%" stop-color="#F1C2A0"/>
+                            </linearGradient>
+                            <linearGradient id="lgCoin" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FEF08A"/>
+                                <stop offset="100%" stop-color="#EAB308"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Shadow -->
+                        <ellipse cx="120" cy="158" rx="85" ry="7" fill="rgba(0,0,0,0.28)"/>
+
+                        <!-- Character -->
+                        <g id="lgCharacter">
+                            <path d="M36 154 C36 118 54 102 78 102 C102 102 120 118 120 154 Z" fill="url(#lgHoodie)"/>
+                            <rect x="69" y="88" width="18" height="16" rx="6" fill="#E8B490"/>
+                            <rect x="50" y="38" width="56" height="56" rx="26" fill="url(#lgSkin)"/>
+                            <path d="M48 62 C48 36 60 26 79 26 C98 26 107 40 106 58 C100 46 88 43 73 45 C60 46 53 52 48 62 Z" fill="#0F172A"/>
+                            <!-- Eyes -->
+                            <circle cx="67" cy="64" r="6" fill="#FFFFFF"/>
+                            <circle cx="91" cy="64" r="6" fill="#FFFFFF"/>
+                            <circle id="eyeLeft" cx="67" cy="64" r="3.2" fill="#0F172A"/>
+                            <circle id="eyeRight" cx="91" cy="64" r="3.2" fill="#0F172A"/>
+                            <!-- Mouth (changes when happy) -->
+                            <path id="lgMouth" d="M71 80 Q79 84 87 80" stroke="#9A5B3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- Wallet -->
+                        <g id="loginWallet" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 182px 128px;">
+                            <rect x="148" y="102" width="68" height="50" rx="12" fill="#09090B" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                            <path d="M148 116 L216 116" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+                            <rect x="194" y="122" width="24" height="12" rx="6" fill="#E2E8F0"/>
+                            <circle cx="201" cy="128" r="2" fill="#0F172A"/>
+                        </g>
+
+                        <!-- Sparkles when coin near wallet -->
+                        <g id="lgSparkles" style="opacity: 0; transition: opacity 0.2s ease;">
+                            <path d="M182 78 L184 84 L190 86 L184 88 L182 94 L180 88 L174 86 L180 84 Z" fill="#FACC15"/>
+                            <path d="M138 92 L139.5 96 L143.5 97.5 L139.5 99 L138 103 L136.5 99 L132.5 97.5 L136.5 96 Z" fill="#FDE047"/>
+                        </g>
+
+                        <!-- Interactive Rp Coin -->
+                        <g id="cursorBill" style="transition: transform 0.12s ease-out;">
+                            <circle cx="132" cy="70" r="15" fill="url(#lgCoin)" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="132" y="75" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#713F12" text-anchor="middle">Rp</text>
+                        </g>
+                    </svg>
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between" style="font-size: 12px; color: rgba(248, 250, 252, 0.55);">
-                    <span>Dark & Light Mode</span>
-                    <span>Desktop & Mobile</span>
+                    <span>DompetKu</span>
+                    <span>Catatan Keuangan</span>
                 </div>
             </div>
 
@@ -1135,6 +1221,48 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
             triggerLoginTransition();
         });
+    </script>
+    <script>
+    (function() {
+        const svg = document.getElementById('loginInteractiveSvg');
+        const eyeL = document.getElementById('eyeLeft');
+        const eyeR = document.getElementById('eyeRight');
+        const coin = document.getElementById('cursorBill');
+        const wallet = document.getElementById('loginWallet');
+        const mouth = document.getElementById('lgMouth');
+        const sparkles = document.getElementById('lgSparkles');
+        if (!svg || !eyeL || !eyeR || !coin) return;
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = svg.getBoundingClientRect();
+            const svgX = ((e.clientX - rect.left) / rect.width) * 240;
+            const svgY = ((e.clientY - rect.top) / rect.height) * 170;
+
+            const dx = Math.max(-2.5, Math.min(2.5, (svgX - 79) / 28));
+            const dy = Math.max(-2.5, Math.min(2.5, (svgY - 64) / 28));
+            eyeL.setAttribute('cx', 67 + dx);
+            eyeL.setAttribute('cy', 64 + dy);
+            eyeR.setAttribute('cx', 91 + dx);
+            eyeR.setAttribute('cy', 64 + dy);
+
+            if (e.clientX >= rect.left - 40 && e.clientX <= rect.right + 40 && e.clientY >= rect.top - 40 && e.clientY <= rect.bottom + 40) {
+                const tx = Math.max(-60, Math.min(60, svgX - 132));
+                const ty = Math.max(-45, Math.min(65, svgY - 70));
+                coin.style.transform = `translate(${tx}px, ${ty}px)`;
+
+                const distToWallet = Math.hypot(svgX - 182, svgY - 122);
+                if (distToWallet < 42) {
+                    wallet.style.transform = 'scale(1.1)';
+                    mouth.setAttribute('d', 'M69 78 Q79 90 89 78');
+                    sparkles.style.opacity = '1';
+                } else {
+                    wallet.style.transform = 'scale(1)';
+                    mouth.setAttribute('d', 'M71 80 Q79 84 87 80');
+                    sparkles.style.opacity = '0';
+                }
+            }
+        });
+    })();
     </script>
 </body>
 </html>
