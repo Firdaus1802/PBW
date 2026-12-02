@@ -2536,5 +2536,17 @@ try {
             window.DompetKuSmart.registerDompetkuSW('<?= base_url('sw.js') ?>');
         }
     </script>
+    <button id="mobBackToTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;right:16px;bottom:92px;width:40px;height:40px;border-radius:50%;border:1px solid var(--boss-border);background:var(--boss-card-bg);color:var(--boss-text-primary);box-shadow:0 8px 20px rgba(0,0,0,0.16);display:none;align-items:center;justify-content:center;z-index:1030;transition:opacity 0.2s ease;" aria-label="Kembali ke atas">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    <script>
+    (function(){
+        const btn = document.getElementById('mobBackToTop');
+        if (!btn) return;
+        window.addEventListener('scroll', () => {
+            btn.style.display = window.scrollY > 360 ? 'flex' : 'none';
+        }, { passive: true });
+    })();
+    </script>
 </body>
 </html>
