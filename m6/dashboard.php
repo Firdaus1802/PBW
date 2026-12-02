@@ -794,6 +794,17 @@ foreach ($kat_expenses as $ke) {
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .macos-sidebar .brand-icon:active {
+            transform: scale(0.88);
+        }
+        .macos-sidebar .brand-icon svg {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .macos-sidebar.collapsed .brand-icon svg {
+            transform: rotate(-12deg) scale(0.92);
+        }
             font-size: 19px;
             border: 1px solid var(--app-border);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
