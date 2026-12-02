@@ -1583,11 +1583,15 @@ foreach ($kat_expenses as $ke) {
         
         <div class="brand-header">
             <div class="brand-icon" onclick="toggleDesktopSidebar()" title="Perkecil / Perbesar Sidebar">
-                <i class="bi bi-wallet2"></i>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                    <path d="M21 12a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2Z"/>
+                    <circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"/>
+                </svg>
             </div>
             <div class="brand-text">
-                <h6 class="fw-bold mb-0" style="letter-spacing: -0.3px; color: var(--app-text-primary);">DompetKu Pro</h6>
-                <small style="color: var(--app-text-muted); font-size: 11px;">PBW Universitas Gunadarma</small>
+                <h6 class="fw-bold mb-0" style="letter-spacing: -0.3px; color: var(--app-text-primary);">DompetKu</h6>
+                <small style="color: var(--app-text-muted); font-size: 11px;">Catatan Keuangan</small>
             </div>
         </div>
 
