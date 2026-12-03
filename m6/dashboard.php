@@ -2224,11 +2224,14 @@ foreach ($kat_expenses as $ke) {
 
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <input type="text" id="searchAdminTrx" class="form-control form-control-sm" style="width: 185px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" placeholder="Cari judul / kategori..." oninput="filterAdminTrx()" aria-label="Cari transaksi">
-                        <select id="filterJenisTrx" class="form-select form-select-sm" style="width: 135px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterAdminTrx()" aria-label="Filter jenis transaksi">
+                        <select id="filterJenisTrx" class="form-select form-select-sm" style="width: 135px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterAdminTrx(); filterByDateRange();" aria-label="Filter jenis transaksi">
                             <option value="Semua">Semua Jenis</option>
                             <option value="Pemasukan">Pemasukan</option>
                             <option value="Pengeluaran">Pengeluaran</option>
                         </select>
+                        <input type="date" id="filterTglDari" class="form-control form-control-sm" style="width: 130px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterByDateRange()" title="Dari Tanggal" aria-label="Dari Tanggal">
+                        <input type="date" id="filterTglSampai" class="form-control form-control-sm" style="width: 130px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterByDateRange()" title="Sampai Tanggal" aria-label="Sampai Tanggal">
+                        <button type="button" id="btnResetDateFilter" class="btn btn-ios-secondary btn-sm py-1 px-2 d-none" onclick="document.getElementById('filterTglDari').value=''; document.getElementById('filterTglSampai').value=''; filterByDateRange();" title="Reset Tanggal">&times;</button>
                         <a href="<?= base_url('export_json.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1" title="Unduh cadangan data JSON">
                             <i class="bi bi-filetype-json"></i> <span class="d-none d-sm-inline">Backup JSON</span>
                         </a>
@@ -2290,6 +2293,9 @@ foreach ($kat_expenses as $ke) {
                                 </td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center gap-1">
+                                        <button type="button" class="btn btn-ios-secondary btn-sm p-1 px-2" onclick='duplicateTrx(<?= json_encode($row, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)' title="Duplikat Transaksi">
+                                            <i class="bi bi-copy"></i>
+                                        </button>
                                         <button type="button" class="btn btn-ios-secondary btn-sm p-1 px-2" onclick='openEditModal(<?= json_encode($row, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)' title="Sunting Data">
                                             <i class="bi bi-pencil"></i>
                                         </button>
@@ -3456,6 +3462,45 @@ foreach ($kat_expenses as $ke) {
     </div>
 </div>
 <script>
+function filterByDateRange() {
+    const dari = document.getElementById('filterTglDari')?.value || '';
+    const sampai = document.getElementById('filterTglSampai')?.value || '';
+    const rst = document.getElementById('btnResetDateFilter');
+    if (rst) rst.classList.toggle('d-none', !dari && !sampai);
+    document.querySelectorAll('#tableAdminTrx tbody tr').forEach(tr => {
+        if (tr.cells.length < 5) return;
+        const dt = tr.getAttribute('data-tanggal') || '';
+        if (!dt) return;
+        const okDari = !dari || dt >= dari;
+        const okSampai = !sampai || dt <= sampai;
+        if (!okDari || !okSampai) tr.style.display = 'none';
+        else if (typeof filterAdminTrx === 'function') filterAdminTrx();
+    });
+}
+function duplicateTrx(trx) {
+    if (!trx) return;
+    const jEl = document.getElementById('inputJudul');
+    const nEl = document.getElementById('inputJumlah');
+    const sEl = document.getElementById('selectKategori');
+    const cEl = document.getElementById('inputCatatan');
+    if (jEl) jEl.value = trx.judul || '';
+    if (nEl) { nEl.value = trx.jumlah || ''; nEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (sEl && trx.id_kategori) { sEl.value = trx.id_kategori; sEl.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (cEl) cEl.value = trx.catatan || '';
+    const mEl = document.getElementById('modalTambah');
+    if (mEl && window.bootstrap) bootstrap.Modal.getOrCreateInstance(mEl).show();
+}
+(function() {
+    let lockTimer = null;
+    function resetAutoLock() {
+        clearTimeout(lockTimer);
+        if (localStorage.getItem('dompetku_pin_code') && window.DompetKuSmart && typeof DompetKuSmart.lockScreen === 'function') {
+            lockTimer = setTimeout(() => DompetKuSmart.lockScreen(), 180000);
+        }
+    }
+    ['mousemove', 'keydown', 'click', 'scroll'].forEach(ev => document.addEventListener(ev, resetAutoLock, { passive: true }));
+    resetAutoLock();
+})();
 function applyDeskPreset(judul, nominal) {
     const jEl = document.getElementById('inputJudul');
     const nEl = document.getElementById('inputJumlah');

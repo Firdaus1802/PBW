@@ -1125,6 +1125,12 @@ try {
                                             </button>
                                             <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" style="min-width: 165px; z-index: 1060;">
                                                 <li>
+                                                    <a class="dropdown-item rounded-3 py-2 small d-flex align-items-center gap-2" href="javascript:void(0)" onclick='duplicateMobTrx(<?= json_encode($trx, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
+                                                        <i class="bi bi-copy" style="font-size: 15px;"></i>
+                                                        <span class="fw-medium">Duplikat</span>
+                                                    </a>
+                                                </li>
+                                                <li>
                                                     <a class="dropdown-item rounded-3 py-2 small d-flex align-items-center gap-2" href="javascript:void(0)" onclick='openEditModal(<?= json_encode($trx, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
                                                         <i class="bi bi-pencil-square text-primary" style="font-size: 15px;"></i>
                                                         <span class="fw-medium">Edit Data</span>
@@ -2623,6 +2629,29 @@ try {
             });
             if (mode !== 'default') items.forEach(el => list.appendChild(el));
         };
+
+        window.duplicateMobTrx = function(trx) {
+            if (!trx) return;
+            const jEl = document.getElementById('inputJudul');
+            const nEl = document.getElementById('inputJumlah');
+            const sEl = document.getElementById('selectKategori');
+            const cEl = document.getElementById('inputCatatan');
+            if (jEl) jEl.value = trx.judul || '';
+            if (nEl) { nEl.value = trx.jumlah || ''; nEl.dispatchEvent(new Event('input', { bubbles: true })); }
+            if (sEl && trx.id_kategori) { sEl.value = trx.id_kategori; sEl.dispatchEvent(new Event('change', { bubbles: true })); }
+            if (cEl) cEl.value = trx.catatan || '';
+            const mEl = document.getElementById('modalTambah');
+            if (mEl && window.bootstrap) bootstrap.Modal.getOrCreateInstance(mEl).show();
+        };
+        let mobLockTimer = null;
+        function resetMobAutoLock() {
+            clearTimeout(mobLockTimer);
+            if (localStorage.getItem('dompetku_pin_code') && window.DompetKuSmart && typeof DompetKuSmart.lockScreen === 'function') {
+                mobLockTimer = setTimeout(() => DompetKuSmart.lockScreen(), 180000);
+            }
+        }
+        ['touchstart', 'click', 'keydown', 'scroll'].forEach(ev => document.addEventListener(ev, resetMobAutoLock, { passive: true }));
+        resetMobAutoLock();
 
         window.filterMobKat = function(q) {
             const term = (q || '').toLowerCase();
