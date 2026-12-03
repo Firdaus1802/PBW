@@ -570,9 +570,42 @@
         downloadRecapPng
     };
 
+    function initAutoCategory() {
+        const judulEl = document.getElementById('inputJudul');
+        const selectEl = document.getElementById('selectKategori');
+        if (!judulEl || !selectEl) return;
+
+        const rules = [
+            { kw: ['gojek', 'grab', 'bensin', 'pertamax', 'parkir', 'ojek', 'bus', 'kereta'], kat: 'transport' },
+            { kw: ['makan', 'kopi', 'nasi', 'mie', 'ayam', 'bakso', 'minum', 'kafe', 'sarapan'], kat: 'makan' },
+            { kw: ['kos', 'listrik', 'token', 'wifi', 'internet', 'kontrakan', 'air'], kat: 'kos' },
+            { kw: ['buku', 'print', 'fotokopi', 'kuliah', 'alat tulis', 'pulpen'], kat: 'buku' },
+            { kw: ['belanja', 'sabun', 'shampoo', 'indomaret', 'alfamart'], kat: 'belanja' },
+            { kw: ['gaji', 'freelance', 'proyek', 'honor', 'upah'], kat: 'freelance' },
+            { kw: ['ortu', 'kiriman', 'mama', 'papa', 'ayah', 'ibu'], kat: 'kiriman' },
+            { kw: ['beasiswa', 'kip'], kat: 'beasiswa' }
+        ];
+
+        judulEl.addEventListener('input', () => {
+            const val = judulEl.value.toLowerCase();
+            if (!val || selectEl.getAttribute('data-manual-pick') === '1') return;
+            for (const r of rules) {
+                if (r.kw.some(k => val.includes(k))) {
+                    const opt = Array.from(selectEl.options).find(o => o.text.toLowerCase().includes(r.kat));
+                    if (opt && selectEl.value !== opt.value) {
+                        selectEl.value = opt.value;
+                        syncCategoryChips('selectKategori', 'kategoriChipPicker');
+                    }
+                    break;
+                }
+            }
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initAllRupiahPreviews();
         initCategoryChips();
+        initAutoCategory();
         initPinLock();
     });
 })(window, document);

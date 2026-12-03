@@ -1446,6 +1446,45 @@ try {
                     <?php endif; ?>
                 </div>
 
+                <?php
+                $mcal_ym = date('Y-m');
+                $mcal_days = (int)date('t');
+                $mcal_first = (int)date('N', strtotime($mcal_ym . '-01'));
+                $mcal_map = [];
+                foreach ($daftar_transaksi as $tr) {
+                    if (strpos($tr['tanggal'], $mcal_ym) === 0) {
+                        $d = (int)substr($tr['tanggal'], 8, 2);
+                        if (!isset($mcal_map[$d])) $mcal_map[$d] = ['in' => 0, 'out' => 0];
+                        if ($tr['jenis'] === 'Pemasukan') $mcal_map[$d]['in'] += (float)$tr['jumlah'];
+                        else $mcal_map[$d]['out'] += (float)$tr['jumlah'];
+                    }
+                }
+                $mcal_today = (int)date('j');
+                ?>
+                <div class="ios-card p-3 mb-4 d-print-none">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0" style="font-size: 13px;"><i class="bi bi-calendar3 me-1"></i> Kalender Arus Kas (<?= date('M Y') ?>)</h6>
+                        <small class="text-secondary" style="font-size: 10.5px;">Harian</small>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 10px;">
+                        <?php foreach (['S', 'S', 'R', 'K', 'J', 'S', 'M'] as $dn): ?>
+                            <div class="fw-bold text-secondary py-1"><?= $dn ?></div>
+                        <?php endforeach; ?>
+                        <?php for ($e = 1; $e < $mcal_first; $e++): ?><div></div><?php endfor; ?>
+                        <?php for ($d = 1; $d <= $mcal_days; $d++):
+                            $hi = ($mcal_map[$d]['in'] ?? 0) > 0;
+                            $ho = ($mcal_map[$d]['out'] ?? 0) > 0;
+                            $it = ($d === $mcal_today);
+                        ?>
+                            <div class="p-1 rounded-2" style="background: var(--boss-card-inner); border: 1px solid <?= $it ? 'var(--boss-text-primary)' : 'var(--boss-border)' ?>; min-height: 36px;">
+                                <div class="fw-bold" style="color: var(--boss-text-primary);"><?= $d ?></div>
+                                <?php if ($hi): ?><div style="font-size: 8px; color: var(--boss-text-secondary);">+<?= number_format($mcal_map[$d]['in']/1000, 0) ?>k</div><?php endif; ?>
+                                <?php if ($ho): ?><div style="font-size: 8px; color: var(--boss-text-muted);">-<?= number_format($mcal_map[$d]['out']/1000, 0) ?>k</div><?php endif; ?>
+                            </div>
+                        <?php endfor; ?>
+                    </div>
+                </div>
+
                 <div class="table-responsive rounded-4 overflow-hidden border mb-4 d-none d-print-block" style="border-color: var(--boss-table-border) !important;">
                     <table class="table rekap-table align-middle mb-0">
                         <thead>
