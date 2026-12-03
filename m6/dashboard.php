@@ -2605,6 +2605,11 @@ foreach ($kat_expenses as $ke) {
                                 <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2 text-danger flex-shrink-0" style="font-size: 11px; border-radius: 8px;" onclick="DompetKuSmart.clearSmartAmount('inputJumlah')">Reset</button>
                             </div>
                         </div>
+                        <div class="d-flex flex-wrap gap-1 mt-2">
+                            <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyDeskPreset('Kopi', 18000)">Kopi 18rb</button>
+                            <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyDeskPreset('Makan Siang', 20000)">Makan 20rb</button>
+                            <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyDeskPreset('Parkir', 2000)">Parkir 2rb</button>
+                        </div>
                         <div class="collapse mt-2 p-2 rounded-3" id="deskSplitBox" style="background: var(--app-card-inner); border: 1px solid var(--app-border);">
                             <div class="d-flex gap-1 align-items-center">
                                 <input type="number" id="deskSplitTotal" class="form-control form-control-sm" style="background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary); font-size: 11.5px;" placeholder="Total Struk" min="1">
@@ -3451,6 +3456,15 @@ foreach ($kat_expenses as $ke) {
     </div>
 </div>
 <script>
+function applyDeskPreset(judul, nominal) {
+    const jEl = document.getElementById('inputJudul');
+    const nEl = document.getElementById('inputJumlah');
+    if (jEl) jEl.value = judul;
+    if (nEl) {
+        nEl.value = nominal;
+        nEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+}
 function sortTrxTable(colIdx, isNum) {
     const tb = document.querySelector('#transaksiSection table tbody');
     if (!tb) return;

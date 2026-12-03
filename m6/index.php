@@ -1161,6 +1161,11 @@ try {
                     </button>
                 </div>
 
+                <div class="ios-search-wrapper mb-3">
+                    <i class="bi bi-search ios-search-icon"></i>
+                    <input type="text" id="mobKatSearch" class="ios-input ios-search-input" placeholder="Cari kategori..." oninput="filterMobKat(this.value)">
+                </div>
+
                 <div class="ios-card-group mb-4">
                     <?php foreach ($kategori_list as $kat): 
                         $is_in = ($kat['jenis'] === 'Pemasukan');
@@ -1783,6 +1788,11 @@ try {
                                     <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" data-bs-toggle="collapse" data-bs-target="#mobSplitBox">Patungan</button>
                                     <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2 text-danger flex-shrink-0" style="font-size: 11px; border-radius: 8px;" onclick="clearQuickAmount()">Reset</button>
                                 </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Kopi', 18000)">Kopi 18rb</button>
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Makan Siang', 20000)">Makan 20rb</button>
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Parkir', 2000)">Parkir 2rb</button>
                             </div>
                             <div class="collapse mt-2 p-2 rounded-3" id="mobSplitBox" style="background: var(--boss-card-inner); border: 1px solid var(--boss-border);">
                                 <div class="d-flex gap-1 align-items-center">
@@ -2614,6 +2624,21 @@ try {
             if (mode !== 'default') items.forEach(el => list.appendChild(el));
         };
 
+        window.filterMobKat = function(q) {
+            const term = (q || '').toLowerCase();
+            document.querySelectorAll('#tabViewKategori .ios-list-row').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+            });
+        };
+        window.applyMobPreset = function(judul, nominal) {
+            const jEl = document.getElementById('inputJudul');
+            const nEl = document.getElementById('inputJumlah');
+            if (jEl) jEl.value = judul;
+            if (nEl) {
+                nEl.value = nominal;
+                nEl.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        };
         window.copyMobWaSummary = function(btn) {
             const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
             if (navigator.clipboard) {
