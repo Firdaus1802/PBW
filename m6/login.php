@@ -1683,54 +1683,46 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <div class="auth-aurora"></div>
                     <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 330px; height: 230px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px;">
 
-                        <!-- 3D Apple-Memoji Style Character (always visible on the left) -->
-                        <div id="guy3d" style="position: relative; width: 118px; height: 162px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                        <!-- 4D Multi-Plane Sculpted Character (Apple Memoji / 4D Parallax) -->
+                        <div id="guy3d" style="position: relative; width: 124px; height: 168px; transform: translateZ(26px); transform-style: preserve-3d; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
                             <!-- Ground Contact Shadow -->
-                            <div style="position: absolute; bottom: -6px; width: 88px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, transparent 72%); filter: blur(4px); pointer-events: none; z-index: 0;"></div>
+                            <div style="position: absolute; bottom: -8px; width: 96px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.45) 0%, transparent 72%); filter: blur(5px); pointer-events: none; transform: translateZ(-4px);"></div>
 
-                            <!-- 3D Sculpted Quiff Hair -->
-                            <svg viewBox="0 0 96 52" width="84" height="46" style="margin-bottom: -24px; z-index: 4; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.42)); overflow: visible;">
+                            <!-- Back Hair / Taper Fade Base (Z: 12px) -->
+                            <svg viewBox="0 0 100 72" width="84" height="60" style="position: absolute; top: 8px; left: 20px; z-index: 2; transform: translateZ(12px); pointer-events: none; overflow: visible;">
                                 <defs>
-                                    <radialGradient id="quiff3dGrad" cx="35%" cy="25%" r="75%">
-                                        <stop offset="0%" stop-color="#64748B"/>
-                                        <stop offset="35%" stop-color="#334155"/>
-                                        <stop offset="75%" stop-color="#0F172A"/>
+                                    <linearGradient id="hairFadeBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="55%" stop-color="#0F172A"/>
                                         <stop offset="100%" stop-color="#020617"/>
-                                    </radialGradient>
-                                    <linearGradient id="quiffRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
-                                        <stop offset="50%" stop-color="rgba(255,255,255,0.12)"/>
-                                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
                                     </linearGradient>
                                 </defs>
-                                <path d="M14 44 C10 24 18 8 42 5 C62 2 79 10 83 26 C85 33 83 41 79 45 C75 33 65 26 48 27 C34 28 22 33 14 44 Z" fill="url(#quiff3dGrad)"/>
-                                <path d="M22 20 C34 9 58 8 73 20 C60 14 38 14 22 20 Z" fill="url(#quiffRimGrad)"/>
-                                <path d="M18 35 C28 24 52 21 74 28" stroke="rgba(255,255,255,0.14)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                                <path d="M16 32 C12 20 22 6 50 6 C78 6 88 20 84 32 L82 48 C79 44 76 34 74 28 C64 22 36 22 26 28 C24 34 21 44 18 48 Z" fill="url(#hairFadeBase)"/>
                             </svg>
 
-                            <!-- 3D Sculpted Head + Ears -->
-                            <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center;">
+                            <!-- 4D Sculpted Head + Ears (Z: 18px) -->
+                            <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transform: translateZ(18px); margin-top: 22px;">
                                 <!-- Left 3D Ear -->
-                                <div style="width: 12px; height: 20px; border-radius: 9px 2px 2px 9px; background: radial-gradient(circle at 35% 35%, #F8D1B5 0%, #DF9E74 65%, #B8734B 100%); box-shadow: inset 2px 2px 4px rgba(255,255,255,0.35), inset -2px -2px 4px rgba(120,53,15,0.35), -2px 4px 8px rgba(0,0,0,0.22); margin-right: -5px; display: flex; align-items: center; justify-content: center;">
-                                    <div style="width: 5px; height: 10px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
+                                <div style="width: 11px; height: 19px; border-radius: 9px 2px 2px 9px; background: radial-gradient(circle at 35% 35%, #F8D1B5 0%, #DF9E74 65%, #B8734B 100%); box-shadow: inset 2px 2px 4px rgba(255,255,255,0.35), inset -2px -2px 4px rgba(120,53,15,0.35), -2px 4px 8px rgba(0,0,0,0.22); margin-right: -4px; transform: translateZ(-4px); display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 4.5px; height: 9px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
                                 </div>
 
-                                <!-- 3D Face Sphere/Squircle with Subsurface Warmth & Specular Highlights -->
-                                <div style="width: 64px; height: 68px; border-radius: 30px 30px 26px 26px; background: radial-gradient(circle at 32% 24%, #FFF5EC 0%, #FAD4B8 38%, #E5A57B 76%, #BD754E 100%); box-shadow: 0 14px 26px rgba(0,0,0,0.36), inset 2px 3px 6px rgba(255,255,255,0.65), inset -5px -8px 14px rgba(138, 66, 36, 0.38); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <!-- 3D Masculine Sculpted Face -->
+                                <div style="width: 64px; height: 70px; border-radius: 28px 28px 24px 24px / 26px 26px 32px 32px; background: radial-gradient(circle at 34% 26%, #FFF5EC 0%, #FAD4B8 38%, #E5A57B 74%, #BD754E 100%); box-shadow: 0 16px 28px rgba(0,0,0,0.38), inset 2px 3px 6px rgba(255,255,255,0.65), inset -5px -9px 15px rgba(138, 66, 36, 0.4); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; transform-style: preserve-3d;">
                                     <!-- Forehead Hair Ambient Occlusion Shadow -->
-                                    <div style="position: absolute; top: 0; left: 8px; right: 8px; height: 12px; border-radius: 20px 20px 0 0; background: linear-gradient(180deg, rgba(15,23,42,0.22) 0%, transparent 100%); pointer-events: none;"></div>
+                                    <div style="position: absolute; top: 0; left: 6px; right: 6px; height: 16px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, rgba(15,23,42,0.24) 0%, transparent 100%); pointer-events: none;"></div>
                                     <!-- Soft Subsurface Cheek Blush -->
-                                    <div style="position: absolute; top: 34px; left: 6px; width: 13px; height: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.28) 0%, transparent 72%); pointer-events: none;"></div>
-                                    <div style="position: absolute; top: 34px; right: 6px; width: 13px; height: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.28) 0%, transparent 72%); pointer-events: none;"></div>
+                                    <div style="position: absolute; top: 38px; left: 6px; width: 12px; height: 7px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.25) 0%, transparent 72%); pointer-events: none;"></div>
+                                    <div style="position: absolute; top: 38px; right: 6px; width: 12px; height: 7px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.25) 0%, transparent 72%); pointer-events: none;"></div>
 
-                                    <!-- 3D Eyebrows -->
-                                    <div style="display: flex; align-items: center; gap: 15px; margin-top: 6px; margin-bottom: 1px; z-index: 1;">
-                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
-                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                                    <!-- 3D Eyebrows (Z: 4px) -->
+                                    <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px; margin-bottom: 1px; z-index: 1; transform: translateZ(4px);">
+                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.22);"></div>
+                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.22);"></div>
                                     </div>
 
-                                    <!-- Real 3D Eyes Underneath (hidden until sunglasses lift to peek) -->
-                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 12px; margin-top: 1px; margin-bottom: -15px; z-index: 1; opacity: 0; transition: opacity 0.2s ease;">
+                                    <!-- Real 3D Eyes Underneath (Z: 5px) -->
+                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 12px; margin-top: 1px; margin-bottom: -15px; z-index: 1; opacity: 0; transition: opacity 0.2s ease; transform: translateZ(5px);">
                                         <div style="width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF 60%, #E2E8F0 100%); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(255,255,255,0.5);">
                                             <div id="pupilLeft" style="width: 6.5px; height: 6.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #334155 0%, #020617 100%); position: relative; transition: transform 0.1s ease-out;">
                                                 <div style="width: 2.2px; height: 2.2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1.2px;"></div>
@@ -1743,46 +1735,67 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                         </div>
                                     </div>
 
-                                    <!-- 3D Sculpted Acetate Sunglasses -->
-                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 0px; margin-top: 0px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 5px 8px rgba(0,0,0,0.38));">
+                                    <!-- 4D Floating Acetate Sunglasses (Z: 12px) -->
+                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 0px; margin-top: 0px; position: relative; z-index: 3; transform: translateZ(12px); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 6px 9px rgba(0,0,0,0.42));">
                                         <div style="width: 26px; height: 17px; border-radius: 6px 6px 8px 8px; background: linear-gradient(155deg, #334155 0%, #0F172A 45%, #020617 100%); border: 1.6px solid #1E293B; box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.28), inset 0 -2px 3px rgba(0,0,0,0.7); position: relative; overflow: hidden;">
-                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
-                                            <div style="position: absolute; top: 3px; left: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.7;"></div>
+                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.2), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
+                                            <div style="position: absolute; top: 3px; left: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.75;"></div>
                                             <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 26px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
                                         </div>
                                         <div style="width: 6px; height: 3.5px; background: linear-gradient(180deg, #334155 0%, #020617 100%); border-radius: 2px; margin-top: -5px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);"></div>
                                         <div style="width: 26px; height: 17px; border-radius: 6px 6px 8px 8px; background: linear-gradient(155deg, #334155 0%, #0F172A 45%, #020617 100%); border: 1.6px solid #1E293B; box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.28), inset 0 -2px 3px rgba(0,0,0,0.7); position: relative; overflow: hidden;">
-                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
-                                            <div style="position: absolute; top: 3px; right: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.7;"></div>
+                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.2), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
+                                            <div style="position: absolute; top: 3px; right: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.75;"></div>
                                             <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 26px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
                                         </div>
                                     </div>
 
-                                    <!-- 3D Sculpted Nose -->
-                                    <div style="width: 8px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #FFF0E5 0%, #E5A57B 65%, #B8734B 100%); box-shadow: 0 2px 3px rgba(120, 53, 15, 0.25); margin-top: 2px;"></div>
+                                    <!-- 3D Sculpted Nose (Z: 9px) -->
+                                    <div style="width: 9px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #FFF0E5 0%, #E5A57B 65%, #B8734B 100%); box-shadow: 0 3px 4px rgba(120, 53, 15, 0.28); margin-top: 2px; transform: translateZ(9px);"></div>
 
-                                    <!-- 3D Mouth (turns into happy white-teeth grin) -->
-                                    <div id="guyMouth3d" style="width: 18px; height: 7px; border-bottom: 2.8px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 4px; box-shadow: 0 1px 0 rgba(255,255,255,0.28); transition: all 0.2s ease;"></div>
+                                    <!-- 3D Mouth (Z: 6px) -->
+                                    <div id="guyMouth3d" style="width: 18px; height: 7px; border-bottom: 2.8px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 4px; box-shadow: 0 1px 0 rgba(255,255,255,0.28); transition: all 0.2s ease; transform: translateZ(6px);"></div>
                                 </div>
 
                                 <!-- Right 3D Ear -->
-                                <div style="width: 12px; height: 20px; border-radius: 2px 9px 9px 2px; background: radial-gradient(circle at 65% 35%, #FAD4B8 0%, #D9956A 65%, #AC643D 100%); box-shadow: inset -2px 2px 4px rgba(255,255,255,0.3), inset 2px -2px 4px rgba(120,53,15,0.35), 2px 4px 8px rgba(0,0,0,0.22); margin-left: -5px; display: flex; align-items: center; justify-content: center;">
-                                    <div style="width: 5px; height: 10px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
+                                <div style="width: 11px; height: 19px; border-radius: 2px 9px 9px 2px; background: radial-gradient(circle at 65% 35%, #FAD4B8 0%, #D9956A 65%, #AC643D 100%); box-shadow: inset -2px 2px 4px rgba(255,255,255,0.3), inset 2px -2px 4px rgba(120,53,15,0.35), 2px 4px 8px rgba(0,0,0,0.22); margin-left: -4px; transform: translateZ(-4px); display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 4.5px; height: 9px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
                                 </div>
                             </div>
 
-                            <!-- 3D Neck with Chin Ambient Occlusion -->
-                            <div style="width: 20px; height: 14px; background: linear-gradient(180deg, #9A5833 0%, #D9956A 65%, #E5A57B 100%); box-shadow: inset 0 4px 5px rgba(80, 30, 10, 0.35); margin-top: -5px; z-index: 2; border-radius: 0 0 8px 8px;"></div>
+                            <!-- 4D Textured Comma / Layered Hair Crown (Z: 28px - overlaps forehead with real volume) -->
+                            <svg viewBox="0 0 100 56" width="90" height="50" style="position: absolute; top: 4px; left: 17px; z-index: 5; transform: translateZ(28px); filter: drop-shadow(0 8px 12px rgba(0,0,0,0.42)); pointer-events: none; overflow: visible;">
+                                <defs>
+                                    <radialGradient id="hairLockMain" cx="35%" cy="22%" r="78%">
+                                        <stop offset="0%" stop-color="#64748B"/>
+                                        <stop offset="32%" stop-color="#334155"/>
+                                        <stop offset="72%" stop-color="#0F172A"/>
+                                        <stop offset="100%" stop-color="#020617"/>
+                                    </radialGradient>
+                                    <linearGradient id="hairLockShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#1E293B"/>
+                                        <stop offset="100%" stop-color="#020617"/>
+                                    </linearGradient>
+                                    <linearGradient id="hairSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                                        <stop offset="45%" stop-color="rgba(255,255,255,0.38)"/>
+                                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M16 32 C12 16 24 4 46 3 C66 2 84 12 85 28 C86 35 83 41 79 44 C76 34 72 26 62 22 C48 16 30 22 18 35 Z" fill="url(#hairLockShadow)"/>
+                                <path d="M18 36 C16 18 28 6 48 6 C65 6 78 14 82 26 C73 20 62 19 52 24 C42 29 36 37 26 39 C21 40 19 38 18 36 Z" fill="url(#hairLockMain)"/>
+                                <path d="M52 10 C68 10 81 18 82 32 C82 37 78 40 73 37 C70 34 68 27 58 24 C50 22 46 14 52 10 Z" fill="url(#hairLockMain)"/>
+                                <path d="M22 25 C28 16 40 13 48 16 C40 20 34 28 25 32 C21 34 20 29 22 25 Z" fill="url(#hairLockMain)"/>
+                                <path d="M27 14 C38 8 56 8 68 15 C56 12 40 13 27 14 Z" fill="url(#hairSheen)"/>
+                            </svg>
 
-                            <!-- 3D Sculpted Hoodie Torso -->
-                            <div style="position: relative; width: 102px; height: 60px; border-radius: 38px 38px 18px 18px; background: radial-gradient(circle at 28% 18%, #64748B 0%, #334155 38%, #1E293B 72%, #090D16 100%); box-shadow: 0 16px 30px rgba(0,0,0,0.48), inset 2px 3px 6px rgba(255,255,255,0.32), inset -6px -8px 14px rgba(2,6,23,0.65); margin-top: -5px; z-index: 2; display: flex; flex-direction: column; align-items: center;">
-                                <!-- Hoodie Collar Rim -->
-                                <div style="width: 34px; height: 14px; border-bottom: 3px solid rgba(255,255,255,0.22); border-left: 2px solid rgba(255,255,255,0.12); border-right: 2px solid rgba(255,255,255,0.12); border-radius: 0 0 18px 18px; background: linear-gradient(180deg, rgba(2,6,23,0.55) 0%, rgba(15,23,42,0.2) 100%); margin-top: 2px;"></div>
-                                <!-- 3D Hoodie Drawstrings -->
-                                <div style="display: flex; gap: 14px; margin-top: -2px;">
-                                    <div style="width: 2.5px; height: 16px; border-radius: 99px; background: linear-gradient(180deg, #CBD5E1 0%, #64748B 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.4);"></div>
-                                    <div style="width: 2.5px; height: 16px; border-radius: 99px; background: linear-gradient(180deg, #CBD5E1 0%, #64748B 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.4);"></div>
-                                </div>
+                            <!-- 3D Neck with Chin Ambient Occlusion (Z: 14px) -->
+                            <div style="width: 20px; height: 14px; background: linear-gradient(180deg, #9A5833 0%, #D9956A 65%, #E5A57B 100%); box-shadow: inset 0 4px 5px rgba(80, 30, 10, 0.35); margin-top: -5px; z-index: 2; border-radius: 0 0 8px 8px; transform: translateZ(14px);"></div>
+
+                            <!-- 4D Sculpted Tech-Fleece Jacket Torso (Z: 20px) -->
+                            <div style="position: relative; width: 108px; height: 62px; border-radius: 34px 34px 18px 18px; background: radial-gradient(circle at 26% 16%, #64748B 0%, #334155 38%, #1E293B 72%, #090D16 100%); box-shadow: 0 18px 32px rgba(0,0,0,0.48), inset 2px 3px 6px rgba(255,255,255,0.34), inset -6px -8px 14px rgba(2,6,23,0.68); margin-top: -5px; z-index: 3; transform: translateZ(20px); display: flex; flex-direction: column; align-items: center; overflow: hidden;">
+                                <div style="width: 38px; height: 14px; border-bottom: 2.5px solid rgba(255,255,255,0.22); border-left: 2px solid rgba(255,255,255,0.14); border-right: 2px solid rgba(255,255,255,0.14); border-radius: 0 0 16px 16px; background: linear-gradient(180deg, rgba(2,6,23,0.6) 0%, rgba(15,23,42,0.25) 100%); margin-top: 1px;"></div>
+                                <div style="width: 2.5px; height: 44px; background: linear-gradient(180deg, rgba(203,213,225,0.45) 0%, rgba(15,23,42,0.8) 100%); margin-top: 1px; border-radius: 99px;"></div>
                             </div>
                         </div>
 
@@ -1790,8 +1803,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                         <svg id="lgDynamicArmSvg" viewBox="0 0 330 230" width="330" height="230" style="position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible;">
                             <defs>
                                 <linearGradient id="armSleeve3dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#475569"/>
-                                    <stop offset="50%" stop-color="#1E293B"/>
+                                    <stop offset="0%" stop-color="#64748B"/>
+                                    <stop offset="45%" stop-color="#334155"/>
                                     <stop offset="100%" stop-color="#090D16"/>
                                 </linearGradient>
                             </defs>
