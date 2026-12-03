@@ -2328,11 +2328,11 @@ foreach ($kat_expenses as $ke) {
                                     <?php endif; ?>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge <?= $is_masuk ? 'bg-success' : 'bg-danger' ?> bg-opacity-20 <?= $is_masuk ? 'text-success' : 'text-danger' ?> px-2 py-1" style="font-size: 11px; border-radius: 8px;">
+                                    <span class="badge px-2 py-1" style="font-size: 11px; border-radius: 8px; background: var(--app-card-inner); color: var(--app-text-secondary); border: 1px solid var(--app-border);">
                                         <?= $row['jenis'] ?>
                                     </span>
                                 </td>
-                                <td class="text-end fw-bold <?= $is_masuk ? 'text-success' : 'text-danger' ?>">
+                                <td class="text-end fw-bold" style="color: var(--app-text-primary);">
                                     <?= ($is_masuk ? '+' : '-') ?> <?= format_rupiah($row['jumlah']) ?>
                                 </td>
                                 <td class="text-center">

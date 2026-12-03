@@ -36,7 +36,7 @@ try {
 
     $payload = [
         'exported_at' => date('c'),
-        'app'         => 'KasMahasiswa',
+        'app'         => 'DompetKu',
         'user'        => [
             'id_user'      => $user_id,
             'username'     => $_SESSION['username'] ?? '',
@@ -48,7 +48,7 @@ try {
         'transaksi'    => $transaksi,
     ];
 
-    $filename = 'Backup_KasMahasiswa_' . date('Y-m-d') . '.json';
+    $filename = 'Backup_DompetKu_' . date('Y-m-d') . '.json';
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
     header('Pragma: no-cache');

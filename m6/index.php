@@ -1844,22 +1844,22 @@ try {
                                 <input type="number" name="jumlah" id="inputJumlah" class="artosku-amount-input" placeholder="0" min="1" step="any" data-rupiah-preview="mobInputJumlahPreview" required>
                             </div>
                             <small id="mobInputJumlahPreview" class="text-secondary d-block mt-1" style="font-size: 11px;"></small>
-                            <div class="d-flex align-items-center justify-content-between gap-1 mt-2">
-                                <div class="d-flex flex-wrap gap-1">
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" onclick="addQuickAmount(10000)">+10k</button>
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" onclick="addQuickAmount(20000)">+20k</button>
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" onclick="addQuickAmount(50000)">+50k</button>
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" onclick="addQuickAmount(100000)">+100k</button>
+                            <div class="mt-2" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-1" style="font-size: 11px; border-radius: 9px;" onclick="addQuickAmount(10000)">+10k</button>
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-1" style="font-size: 11px; border-radius: 9px;" onclick="addQuickAmount(20000)">+20k</button>
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-1" style="font-size: 11px; border-radius: 9px;" onclick="addQuickAmount(50000)">+50k</button>
+                                <button type="button" class="btn btn-sm btn-ios-secondary py-1" style="font-size: 11px; border-radius: 9px;" onclick="addQuickAmount(100000)">+100k</button>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-1 mt-2 flex-wrap">
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Kopi', 18000)">Kopi 18rb</button>
+                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Makan Siang', 20000)">Makan 20rb</button>
+                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Parkir', 2000)">Parkir 2rb</button>
                                 </div>
                                 <div class="d-flex gap-1">
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 8px;" data-bs-toggle="collapse" data-bs-target="#mobSplitBox">Patungan</button>
-                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2 text-danger flex-shrink-0" style="font-size: 11px; border-radius: 8px;" onclick="clearQuickAmount()">Reset</button>
+                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 9px;" data-bs-toggle="collapse" data-bs-target="#mobSplitBox">Patungan</button>
+                                    <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-2" style="font-size: 11px; border-radius: 9px;" onclick="clearQuickAmount()">Reset</button>
                                 </div>
-                            </div>
-                            <div class="d-flex flex-wrap gap-1 mt-2">
-                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Kopi', 18000)">Kopi 18rb</button>
-                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Makan Siang', 20000)">Makan 20rb</button>
-                                <button type="button" class="btn btn-sm btn-ios-secondary py-0 px-2" style="font-size: 10.5px; border-radius: 999px;" onclick="applyMobPreset('Parkir', 2000)">Parkir 2rb</button>
                             </div>
                             <div class="collapse mt-2 p-2 rounded-3" id="mobSplitBox" style="background: var(--boss-card-inner); border: 1px solid var(--boss-border);">
                                 <div class="d-flex gap-1 align-items-center">
