@@ -692,10 +692,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
             const eyesUnder = document.getElementById('guyEyesUnder');
             if (isShown || isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(-6deg)';
+                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(6deg)';
                 if (eyesUnder) eyesUnder.style.opacity = '1';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
-                setPupils(-2, 0.5);
+                guyEl2.style.transform = 'translateZ(26px) rotateY(14deg) scale(1)';
+                setPupils(2, 0.5);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 if (eyesUnder) eyesUnder.style.opacity = '0';
@@ -1982,10 +1982,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
             const eyesUnder = document.getElementById('guyEyesUnder');
             if (isShown || isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(-6deg)';
+                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(6deg)';
                 if (eyesUnder) eyesUnder.style.opacity = '1';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(-14deg) scale(1)';
-                setPupils(-2, 0.5);
+                guyEl2.style.transform = 'translateZ(26px) rotateY(14deg) scale(1)';
+                setPupils(2, 0.5);
             } else {
                 if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
                 if (eyesUnder) eyesUnder.style.opacity = '0';
