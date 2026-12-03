@@ -1000,15 +1000,22 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             max-width: 900px;
         }
         .auth-card {
-            background-color: var(--auth-card-bg);
-            border: 1px solid var(--auth-border);
+            background-color: rgba(255, 255, 255, 0.68) !important;
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
             border-radius: 22px;
             padding: 0;
-            box-shadow: var(--auth-shadow);
+            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
             overflow: hidden;
             display: grid;
             grid-template-columns: 1fr;
             transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        [data-theme="dark"] .auth-card {
+            background-color: rgba(22, 24, 32, 0.72) !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
         .auth-left {
             padding: 32px 26px;
@@ -1140,18 +1147,19 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         .auth-right {
             display: none;
-            background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+            background: rgba(15, 23, 42, 0.48);
             color: #F8FAFC;
             padding: 34px;
             position: relative;
             overflow: hidden;
             flex-direction: column;
             justify-content: space-between;
-            border-left: 1px solid var(--auth-border);
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
         }
         [data-theme="light"] .auth-right {
-            background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%);
+            background: rgba(241, 245, 249, 0.45);
             color: #0F172A;
+            border-left: 1px solid rgba(15, 23, 42, 0.08);
         }
         [data-theme="light"] .auth-right p,
         [data-theme="light"] .auth-right .auth-right-footer {
