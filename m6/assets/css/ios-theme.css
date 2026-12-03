@@ -414,12 +414,10 @@ body {
   color: var(--boss-text-primary);
 }
 
-.ios-segmented-tab-btn.active.type-expense {
-  color: #FF453A !important;
-}
-
+.ios-segmented-tab-btn.active.type-expense,
 .ios-segmented-tab-btn.active.type-income {
-  color: #30D158 !important;
+  color: var(--boss-text-primary, var(--app-text-primary)) !important;
+  font-weight: 700 !important;
 }
 
 .ios-smart-entry-card {
