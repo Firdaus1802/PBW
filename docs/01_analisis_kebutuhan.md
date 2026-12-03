@@ -1,6 +1,6 @@
 # Tahap 1: Planning & Requirement Analysis
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -17,13 +17,13 @@ Metode konvensional yang sering digunakan meliputi:
 2. **Spreadsheet Manual Tanpa Validasi**: File spreadsheet yang diedit secara bergantian atau dibagikan lewat grup obrolan (WhatsApp/Telegram) sering mengalami konflik versi (*file conflict*), kesalahan rumus hitung saldo (*human error*), serta tidak memiliki kontrol hak akses otentikasi yang jelas.
 3. **Ketidaktransparanan Aliran Dana**: Kurangnya keterbukaan informasi riwayat mutasi kas sering menimbulkan kecurigaan dan kesalahpahaman antara bendahara kelas dengan para mahasiswa pembayar kas.
 
-Berdasarkan permasalahan nyata tersebut, dikembangkanlah sistem informasi **KasMahasiswa**, sebuah aplikasi web dinamis yang dirancang untuk menyediakan media pencatatan kas yang terstruktur, aman, transparan, dan dapat diakses dengan mudah dari berbagai perangkat melalui peramban web.
+Berdasarkan permasalahan nyata tersebut, dikembangkanlah sistem informasi **DompetKu**, sebuah aplikasi web dinamis yang dirancang untuk menyediakan media pencatatan kas yang terstruktur, aman, transparan, dan dapat diakses dengan mudah dari berbagai perangkat melalui peramban web.
 
 ---
 
 ## 2. Tujuan Pengembangan Sistem
 
-Tujuan utama dari pengembangan sistem KasMahasiswa adalah:
+Tujuan utama dari pengembangan sistem DompetKu adalah:
 
 1. Menyediakan platform pembukuan kas digital yang praktis, cepat, dan akuntabel bagi mahasiswa dan bendahara kelas.
 2. Mengotomatiskan perhitungan saldo berjalan (*running balance*), total akumulasi kas masuk (pemasukan), dan total kas keluar (pengeluaran).
@@ -35,7 +35,7 @@ Tujuan utama dari pengembangan sistem KasMahasiswa adalah:
 
 ## 3. Target Pengguna (Aktor Sistem)
 
-Aplikasi KasMahasiswa dirancang untuk melayani dua profil pengguna utama:
+Aplikasi DompetKu dirancang untuk melayani dua profil pengguna utama:
 
 1. **Bendahara Kelas / Organisasi**: Bertindak sebagai pengelola utama kas kolektif yang mencatat iuran anggota, mengelola kategori kas, menginput pengeluaran kegiatan kelas/praktikum, dan menyusun laporan pertanggungjawaban keuangan berkala.
 2. **Mahasiswa Mandiri (Personal Finance)**: Menggunakan sistem sebagai buku saku keuangan pribadi untuk mengelola uang saku, pendapatan freelance, biaya kuliah, serta membatasi pengeluaran konsumtif bulanan.

@@ -1,6 +1,6 @@
 # Tahap 2a: System & Database Design (Basis Data)
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -9,7 +9,7 @@ Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
 
 ## 1. Arsitektur Basis Data
 
-Aplikasi KasMahasiswa menggunakan sistem manajemen basis data relasional (*Relational Database Management System* - RDBMS) **MariaDB 10.4 / MySQL 8.0** dengan engine penyimpanan **InnoDB**. Pemilihan engine InnoDB didasarkan pada kebutuhan integritas data transaksional yang mendukung fitur *Foreign Key Constraints*, transaksi *ACID (Atomicity, Consistency, Isolation, Durability)*, serta performa konkurensi berbasis *row-level locking*.
+Aplikasi DompetKu menggunakan sistem manajemen basis data relasional (*Relational Database Management System* - RDBMS) **MariaDB 10.4 / MySQL 8.0** dengan engine penyimpanan **InnoDB**. Pemilihan engine InnoDB didasarkan pada kebutuhan integritas data transaksional yang mendukung fitur *Foreign Key Constraints*, transaksi *ACID (Atomicity, Consistency, Isolation, Durability)*, serta performa konkurensi berbasis *row-level locking*.
 
 Database diberi nama: `db_kas_mahasiswa` dengan encoding karakter standar `utf8mb4` dan collation `utf8mb4_unicode_ci` untuk mendukung kelengkapan karakter internasional.
 

@@ -1,6 +1,6 @@
 # Tahap 2b: System & Interface Design (Mockup Antarmuka)
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -9,7 +9,7 @@ Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
 
 ## 1. Panduan Desain Visual (Design System)
 
-Desain antarmuka KasMahasiswa mengusung prinsip estetika **Clean Modern & Responsive Human Interface**, terinspirasi dari antarmuka modern Apple iOS dan macOS yang mengedepankan keterbacaan tinggi (*high legibility*), tata letak lapang (*generous whitespace*), sudut melengkung halus (*rounded corners*), serta hierarki visual yang jelas.
+Desain antarmuka DompetKu mengusung prinsip estetika **Clean Modern & Responsive Human Interface**, terinspirasi dari antarmuka modern Apple iOS dan macOS yang mengedepankan keterbacaan tinggi (*high legibility*), tata letak lapang (*generous whitespace*), sudut melengkung halus (*rounded corners*), serta hierarki visual yang jelas.
 
 ### A. Palet Warna Baku
 
@@ -84,7 +84,7 @@ Desain antarmuka KasMahasiswa mengusung prinsip estetika **Clean Modern & Respon
 |                                                             |
 |                   +-----------------------+                 |
 |                   |   [Icon Dompet Kas]   |                 |
-|                   |     KasMahasiswa      |                 |
+|                   |     DompetKu      |                 |
 |                   | Kelola Keuangan Mudah |                 |
 |                   |-----------------------|                 |
 |                   | Username              |                 |
@@ -106,7 +106,7 @@ Desain antarmuka KasMahasiswa mengusung prinsip estetika **Clean Modern & Respon
 
 ```text
 +-------------------------------------------------------------------------+
-| [Logo] KasMahasiswa        Dashboard   Kategori   Laporan   [Hai, Firdaus] [Logout] |
+| [Logo] DompetKu        Dashboard   Kategori   Laporan   [Hai, Firdaus] [Logout] |
 +-------------------------------------------------------------------------+
 | Selamat Datang, Firdaus Dhuha Prabowo!                                  |
 | Berikut ringkasan kas keuangan Anda per hari ini.                       |
@@ -135,7 +135,7 @@ Desain antarmuka KasMahasiswa mengusung prinsip estetika **Clean Modern & Respon
 
 ```text
 +-------------------------------------------------------------------------+
-| [Logo] KasMahasiswa        Dashboard   Kategori   Laporan   [Hai, Firdaus] [Logout] |
+| [Logo] DompetKu        Dashboard   Kategori   Laporan   [Hai, Firdaus] [Logout] |
 +-------------------------------------------------------------------------+
 | Laporan & Rekapitulasi Kas                                              |
 |                                                                         |

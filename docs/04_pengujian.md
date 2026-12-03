@@ -1,6 +1,6 @@
 # Tahap 4: Testing & Quality Assurance
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -9,7 +9,7 @@ Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
 
 ## 1. Metodologi Pengujian
 
-Pengujian perangkat lunak KasMahasiswa dilakukan dengan menggunakan metode **Black-Box Testing** (Pengujian Kotak Hitam). Fokus pengujian dititikberatkan pada pengujian fungsionalitas eksternal sistem, ketepatan penanganan masukan pengguna (*input validation*), konsistensi alur proses bisnis (*business logic*), serta integritas hasil keluaran (*output verification*) tanpa menguji kode internal secara langsung.
+Pengujian perangkat lunak DompetKu dilakukan dengan menggunakan metode **Black-Box Testing** (Pengujian Kotak Hitam). Fokus pengujian dititikberatkan pada pengujian fungsionalitas eksternal sistem, ketepatan penanganan masukan pengguna (*input validation*), konsistensi alur proses bisnis (*business logic*), serta integritas hasil keluaran (*output verification*) tanpa menguji kode internal secara langsung.
 
 Teknik perancangan kasus uji yang diterapkan:
 
@@ -114,4 +114,4 @@ Teknik perancangan kasus uji yang diterapkan:
 - **Jumlah Kasus Lulus**: 40 Kasus (100%)
 - **Jumlah Kasus Gagal**: 0 Kasus (0%)
 - **Tingkat Kelulusan (*Pass Rate*)**: **100%**
-- **Kesimpulan**: Aplikasi KasMahasiswa telah memenuhi seluruh kriteria fungsionalitas dan keamanan yang ditetapkan, bebas dari cacat kritis (*zero critical bug*), serta siap digunakan secara stabil.
+- **Kesimpulan**: Aplikasi DompetKu telah memenuhi seluruh kriteria fungsionalitas dan keamanan yang ditetapkan, bebas dari cacat kritis (*zero critical bug*), serta siap digunakan secara stabil.

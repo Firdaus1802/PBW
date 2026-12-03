@@ -1,10 +1,10 @@
-# PROJECT_GUIDE: KasMahasiswa
+# PROJECT_GUIDE: DompetKu
 
 > Dokumen panduan internal, keputusan arsitektur, dan pelacakan progres pengembangan proyek akhir Pemrograman Berbasis Web (PBW).
 
 ## Identitas Proyek
 
-- **Judul Proyek:** KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web
+- **Judul Proyek:** DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web
 - **Mata Kuliah:** Pemrograman Berbasis Web (PBW)
 - **Institusi:** Program Studi Sistem Informasi, Fakultas Ilmu Komputer dan Teknologi Informasi, Universitas Gunadarma
 - **Tahun Akademik:** 2026/2027

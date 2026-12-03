@@ -1,6 +1,6 @@
 <?php
 /**
- * Skrip Uji Black-Box Otomatis berbasis HTTP / CLI untuk KasMahasiswa.
+ * Skrip Uji Black-Box Otomatis berbasis HTTP / CLI untuk DompetKu.
  * Mengacu pada dokumen spesifikasi pengujian docs/04_pengujian.md.
  *
  * Cara menjalankan:
@@ -13,7 +13,7 @@ $base_url = $argv[1] ?? 'http://127.0.0.1/pbw/m6/';
 $base_url = rtrim($base_url, '/') . '/';
 
 echo "=================================================================\n";
-echo " PENGUJIAN OTOMATIS BLACK-BOX: KASMAHASISWA\n";
+echo " PENGUJIAN OTOMATIS BLACK-BOX: DOMPETKU\n";
 echo " Target URL: {$base_url}\n";
 echo " Waktu Uji : " . date('Y-m-d H:i:s') . "\n";
 echo "=================================================================\n\n";

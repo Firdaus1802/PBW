@@ -1,6 +1,6 @@
 # Tahap 3: Implementation & Development
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -9,7 +9,7 @@ Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
 
 ## 1. Arsitektur Kode dan Struktur Direktori
 
-Pengembangan aplikasi KasMahasiswa menerapkan pola modular berbasis PHP native yang memisahkan tanggung jawab konfigurasi, pengelolaan sesi, penanganan basis data, dan tampilan antarmuka. Struktur direktori ditata secara teratur sebagai berikut:
+Pengembangan aplikasi DompetKu menerapkan pola modular berbasis PHP native yang memisahkan tanggung jawab konfigurasi, pengelolaan sesi, penanganan basis data, dan tampilan antarmuka. Struktur direktori ditata secara teratur sebagai berikut:
 
 ```text
 c:\Users\HP\Downloads\PBW\

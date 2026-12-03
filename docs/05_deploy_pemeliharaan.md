@@ -1,6 +1,6 @@
 # Tahap 5: Deployment & Maintenance Plan
 
-Proyek: **KasMahasiswa: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
+Proyek: **DompetKu: Sistem Informasi Pengelolaan Kas Mahasiswa Berbasis Web**  
 Mata Kuliah: **Pemrograman Berbasis Web (PBW)**  
 Pengembang: **Firdaus Dhuha Prabowo**  
 Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
@@ -9,7 +9,7 @@ Institusi: **Program Studi Sistem Informasi, Universitas Gunadarma**
 
 ## 1. Skema Deployment Lingkungan Lokal (Localhost XAMPP)
 
-Untuk keperluan demonstrasi evaluasi tugas mata kuliah Pemrograman Berbasis Web, aplikasi KasMahasiswa di-deploy pada lingkungan server lokal menggunakan **XAMPP**:
+Untuk keperluan demonstrasi evaluasi tugas mata kuliah Pemrograman Berbasis Web, aplikasi DompetKu di-deploy pada lingkungan server lokal menggunakan **XAMPP**:
 
 ### Langkah-langkah Instalasi:
 
@@ -27,7 +27,7 @@ Untuk keperluan demonstrasi evaluasi tugas mata kuliah Pemrograman Berbasis Web,
      `$host = "localhost"; $username = "root"; $password = ""; $database = "db_kas_mahasiswa";`
 
 4. **Pengujian Akses**:
-   - Buka peramban di alamat `http://localhost/pbw/` (akan otomatis mengarahkan ke dashboard KasMahasiswa).
+   - Buka peramban di alamat `http://localhost/pbw/` (akan otomatis mengarahkan ke dashboard DompetKu).
 
 ---
 

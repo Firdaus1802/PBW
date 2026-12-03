@@ -1767,7 +1767,8 @@ foreach ($kat_expenses as $ke) {
             
             <div class="position-relative">
                 <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary" style="font-size: 13px;"></i>
-                <input type="text" id="topSearchInput" class="topbar-search-input" placeholder="Cari transaksi kas... (/)" onkeyup="filterAdminTransaksi()">
+                <input type="text" id="topSearchInput" class="topbar-search-input" placeholder="Cari transaksi kas... (/)" onkeyup="filterAdminTransaksi(); document.getElementById('topSearchClear').style.display = this.value ? 'block' : 'none';">
+                <button type="button" id="topSearchClear" onclick="const i=document.getElementById('topSearchInput'); i.value=''; this.style.display='none'; filterAdminTransaksi(); i.focus();" style="display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--app-text-muted); font-size:14px; line-height:1; padding:2px 4px;" aria-label="Bersihkan pencarian">&times;</button>
             </div>
 
             
@@ -3464,12 +3465,27 @@ function copyDeskWaSummary(btn) {
     const cp = document.getElementById('modalCommandPalette');
     const cpIn = document.getElementById('cmdPaletteSearch');
     if (cp && cpIn) {
-        cp.addEventListener('shown.bs.modal', () => { cpIn.value = ''; cpIn.focus(); cpIn.dispatchEvent(new Event('input')); });
+        let activeIdx = -1;
+        const getVisible = () => Array.from(document.querySelectorAll('#cmdPaletteList > *')).filter(el => el.style.display !== 'none');
+        const highlight = (items) => items.forEach((el, i) => {
+            el.style.background = (i === activeIdx) ? 'var(--app-card-inner)' : 'transparent';
+        });
+        cp.addEventListener('shown.bs.modal', () => { cpIn.value = ''; activeIdx = 0; cpIn.focus(); cpIn.dispatchEvent(new Event('input')); });
         cpIn.addEventListener('input', () => {
             const q = cpIn.value.toLowerCase();
             document.querySelectorAll('#cmdPaletteList > *').forEach(el => {
                 el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
             });
+            const vis = getVisible();
+            activeIdx = vis.length ? 0 : -1;
+            highlight(vis);
+        });
+        cpIn.addEventListener('keydown', (e) => {
+            const vis = getVisible();
+            if (!vis.length) return;
+            if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % vis.length; highlight(vis); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + vis.length) % vis.length; highlight(vis); }
+            else if (e.key === 'Enter' && activeIdx >= 0 && vis[activeIdx]) { e.preventDefault(); vis[activeIdx].click(); }
         });
     }
 })();

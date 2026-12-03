@@ -4,19 +4,35 @@
   "description": "Aplikasi Pencatatan Kas & Pengeluaran Mahasiswa Bergaya Apple iOS",
   "start_url": "index.php",
   "display": "standalone",
-  "background_color": "#0B0C10",
-  "theme_color": "#0B0C10",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
   "orientation": "portrait",
   "icons": [
     {
       "src": "assets/icons/app-icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "assets/icons/app-icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat Transaksi",
+      "short_name": "Catat",
+      "url": "index.php?view=mobile#dompet",
+      "icons": [{ "src": "assets/icons/app-icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Rekap Laporan",
+      "short_name": "Laporan",
+      "url": "index.php?view=mobile#laporan",
+      "icons": [{ "src": "assets/icons/app-icon.png", "sizes": "192x192" }]
     }
   ]
 }
