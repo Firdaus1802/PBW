@@ -842,6 +842,10 @@ foreach ($kat_expenses as $ke) {
             .macos-sidebar, .macos-topbar, .btn, .modal, form { display: none !important; }
             .macos-main-viewport, .macos-content-area { overflow: visible !important; height: auto !important; width: 100% !important; padding: 0 !important; }
         }
+        .table-compact th, .table-compact td {
+            padding: 0.35rem 0.55rem !important;
+            font-size: 12.5px !important;
+        }
 
         .macos-sidebar::-webkit-scrollbar {
             width: 5px;
@@ -1804,6 +1808,10 @@ foreach ($kat_expenses as $ke) {
                     <span class="d-none d-sm-inline small fw-semibold">Web Mobile</span>
                 </a>
 
+                <button type="button" class="btn btn-ios-secondary py-1 px-2.5 d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#modalShortcutGuide" title="Panduan Shortcut (?)">
+                    <i class="bi bi-question-circle fs-6"></i>
+                </button>
+
                 <button type="button" onclick="toggleTheme()" class="btn btn-ios-secondary py-1 px-3 d-flex align-items-center gap-2" title="Ganti Mode Terang / Gelap">
                     <i class="theme-toggle-icon fs-6"></i>
                     <span class="d-none d-sm-inline small fw-semibold" id="themeModeText">Mode Tampilan</span>
@@ -1873,7 +1881,7 @@ foreach ($kat_expenses as $ke) {
                                     <i class="bi bi-wallet2"></i>
                                 </div>
                             </div>
-                            <h4 class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
+                            <h4 id="deskSaldoHero" data-saldo="<?= (int)$saldo_akhir ?>" class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
                                 <?= format_rupiah($saldo_akhir) ?>
                             </h4>
                         </div>
@@ -1909,7 +1917,16 @@ foreach ($kat_expenses as $ke) {
                             <h4 class="fw-bold mb-0" style="color: var(--app-text-primary); letter-spacing: -0.5px;">
                                 - <?= format_rupiah($total_keluar) ?>
                             </h4>
-                            <small style="color: var(--app-text-muted); font-size: 11px;">Bulan berjalan • Kas Keluar</small>
+                            <?php
+                            $keluar_hari_ini = 0;
+                            $today_ymd = date('Y-m-d');
+                            foreach ($daftar_transaksi as $tr) {
+                                if ($tr['jenis'] === 'Pengeluaran' && $tr['tanggal'] === $today_ymd) {
+                                    $keluar_hari_ini += (float)$tr['jumlah'];
+                                }
+                            }
+                            ?>
+                            <small style="color: var(--app-text-muted); font-size: 11px;">Hari ini: <strong><?= format_rupiah($keluar_hari_ini) ?></strong></small>
                         </div>
                     </div>
 
@@ -2249,6 +2266,9 @@ foreach ($kat_expenses as $ke) {
                         <button type="button" id="btnBulkDelete" class="btn btn-outline-danger btn-sm py-1 px-3 d-none align-items-center gap-1" onclick="submitBulkDelete()">
                             <i class="bi bi-trash3"></i> Hapus Terpilih (<span id="bulkCount">0</span>)
                         </button>
+                        <button type="button" id="btnTableDensity" onclick="toggleTableDensity()" class="btn btn-ios-secondary btn-sm py-1 px-2.5 d-flex align-items-center gap-1" title="Ubah Kepadatan Tabel">
+                            <i class="bi bi-arrows-collapse"></i> <span class="d-none d-sm-inline">Kompak</span>
+                        </button>
                         <a href="<?= base_url('export_json.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1" title="Unduh cadangan data JSON">
                             <i class="bi bi-filetype-json"></i> <span class="d-none d-sm-inline">Backup JSON</span>
                         </a>
@@ -2428,6 +2448,9 @@ foreach ($kat_expenses as $ke) {
                         </select>
                         <a id="deskExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1">
                             <i class="bi bi-file-earmark-excel text-success"></i> Unduh Excel (.xls)
+                        </a>
+                        <a href="<?= base_url('export_csv.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1" title="Unduh CSV untuk Google Sheets">
+                            <i class="bi bi-filetype-csv"></i> CSV
                         </a>
                         <button type="button" onclick="copyDeskWaSummary(this)" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1">
                             <i class="bi bi-whatsapp"></i> Salin WA
@@ -3465,6 +3488,24 @@ foreach ($kat_expenses as $ke) {
     }
 </script>
 
+<!-- Modal Panduan Shortcut (?) -->
+<div class="modal fade" id="modalShortcutGuide" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+        <div class="modal-content modal-ios-content p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0"><i class="bi bi-keyboard me-2"></i>Shortcut Keyboard</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="small" style="color: var(--app-text-secondary);">
+                <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: var(--app-border) !important;"><span>Command Palette</span><kbd>Ctrl + K</kbd></div>
+                <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: var(--app-border) !important;"><span>Catat Transaksi</span><kbd>N</kbd></div>
+                <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: var(--app-border) !important;"><span>Mode Privasi Saldo</span><kbd>P</kbd></div>
+                <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: var(--app-border) !important;"><span>Toggle Sidebar</span><kbd>Ctrl + B / [</kbd></div>
+                <div class="d-flex justify-content-between py-1"><span>Cari Transaksi</span><kbd>/</kbd></div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Command Palette Modal (Ctrl+K) -->
 <div class="modal fade" id="modalCommandPalette" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
@@ -3587,6 +3628,30 @@ function sortTrxTable(colIdx, isNum) {
         tb.appendChild(r);
     });
 }
+function toggleTableDensity() {
+    const tbl = document.getElementById('tableAdminTrx');
+    if (!tbl) return;
+    const compact = tbl.classList.toggle('table-compact');
+    localStorage.setItem('dompetku_tbl_compact', compact ? '1' : '0');
+}
+(function() {
+    const tbl = document.getElementById('tableAdminTrx');
+    if (tbl && localStorage.getItem('dompetku_tbl_compact') === '1') tbl.classList.add('table-compact');
+    const hero = document.getElementById('deskSaldoHero');
+    if (hero) {
+        const target = parseInt(hero.getAttribute('data-saldo') || '0', 10);
+        if (target > 0) {
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 18));
+            const tick = () => {
+                cur = Math.min(target, cur + step);
+                hero.textContent = 'Rp ' + cur.toLocaleString('id-ID');
+                if (cur < target) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        }
+    }
+})();
 function copyDeskWaSummary(btn) {
     const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
     if (navigator.clipboard) {

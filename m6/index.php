@@ -792,6 +792,10 @@ try {
                         <i class="bi bi-laptop"></i>
                     </a>
 
+                    <button type="button" onclick="location.reload()" class="ios-circle-btn" title="Segarkan Data">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+
                     <button type="button" id="mobPrivacyBtn" onclick="toggleMobPrivacy()" class="ios-circle-btn" title="Mode Privasi (Sembunyikan Saldo)">
                         <i class="bi bi-eye" id="mobPrivacyIcon"></i>
                     </button>
@@ -840,7 +844,7 @@ try {
                         <div>
                             <span class="artosku-sub-label">Total kekayaan / Saldo kas</span>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <h1 class="artosku-main-balance mb-0" id="mainBalanceDisplay">
+                                <h1 class="artosku-main-balance mb-0" id="mainBalanceDisplay" data-saldo="<?= (int)$saldo_akhir ?>">
                                     <?= format_rupiah($saldo_akhir) ?>
                                 </h1>
                                 <button type="button" class="artosku-eye-btn" onclick="toggleBalanceVisibility()" title="Sembunyikan / Tampilkan Saldo">
@@ -872,9 +876,19 @@ try {
                                 <div class="artosku-subcard-icon" style="background: var(--boss-segmented-bg); border: 1px solid var(--boss-border); color: var(--boss-text-primary);">
                                     <i class="bi bi-arrow-up-right"></i>
                                 </div>
+                                <?php
+                                $mob_keluar_hari_ini = 0;
+                                $mob_today = date('Y-m-d');
+                                foreach ($daftar_transaksi as $tr) {
+                                    if ($tr['jenis'] === 'Pengeluaran' && $tr['tanggal'] === $mob_today) {
+                                        $mob_keluar_hari_ini += (float)$tr['jumlah'];
+                                    }
+                                }
+                                ?>
                                 <div class="min-w-0 flex-grow-1">
                                     <span class="artosku-subcard-title text-truncate">Aset / Keluar</span>
                                     <strong class="artosku-subcard-val text-truncate" style="color: var(--boss-text-primary);">- <?= format_rupiah($total_keluar) ?></strong>
+                                    <small class="d-block text-secondary text-truncate" style="font-size: 9.5px;">Hari ini: <?= format_rupiah($mob_keluar_hari_ini) ?></small>
                                 </div>
                             </div>
                         </div>
@@ -1250,6 +1264,9 @@ try {
                         </select>
                         <a id="mobExportExcelLink" href="<?= base_url('export_excel.php') ?>" class="btn btn-ios-secondary btn-sm px-3 d-flex align-items-center gap-1" title="Unduh File Excel" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
                             <i class="bi bi-file-earmark-excel"></i> Excel
+                        </a>
+                        <a href="<?= base_url('export_csv.php') ?>" class="btn btn-ios-secondary btn-sm px-2.5 d-flex align-items-center gap-1" title="Unduh CSV" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
+                            <i class="bi bi-filetype-csv"></i>
                         </a>
                         <button type="button" onclick="copyMobWaSummary(this)" class="btn btn-ios-secondary btn-sm px-2.5 d-flex align-items-center gap-1" title="Salin Ringkasan WhatsApp" style="font-size: 12px; border-radius: 10px; height: 36px; white-space: nowrap;">
                             <i class="bi bi-whatsapp"></i> WA
@@ -2619,6 +2636,20 @@ try {
         }
         const hero = document.getElementById('iosHeroHeader');
         if (hero) hero.addEventListener('dblclick', window.toggleMobPrivacy);
+        const mobBal = document.getElementById('mainBalanceDisplay');
+        if (mobBal) {
+            const target = parseInt(mobBal.getAttribute('data-saldo') || '0', 10);
+            if (target > 0) {
+                let cur = 0;
+                const step = Math.max(1, Math.ceil(target / 18));
+                const tick = () => {
+                    cur = Math.min(target, cur + step);
+                    mobBal.textContent = 'Rp ' + cur.toLocaleString('id-ID');
+                    if (cur < target) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }
+        }
 
         window.sortMobMutasi = function(mode) {
             const list = document.getElementById('laporanMutasiList');
