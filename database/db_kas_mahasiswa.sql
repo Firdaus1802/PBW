@@ -99,3 +99,24 @@ CREATE TABLE IF NOT EXISTS `kategori_budget` (
   `limit_kategori` decimal(12,2) NOT NULL DEFAULT 0.00,
   PRIMARY KEY (`id_user`, `id_kategori`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `wallets` (
+  `id_wallet` int(11) NOT NULL AUTO_INCREMENT,
+  `id_user` int(11) NOT NULL,
+  `nama_wallet` varchar(60) NOT NULL,
+  `saldo_awal` decimal(12,2) NOT NULL DEFAULT 0.00,
+  PRIMARY KEY (`id_wallet`),
+  KEY `idx_wallets_user` (`id_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `debts` (
+  `id_debt` int(11) NOT NULL AUTO_INCREMENT,
+  `id_user` int(11) NOT NULL,
+  `nama_pihak` varchar(100) NOT NULL,
+  `jenis` ENUM('Hutang', 'Piutang') NOT NULL DEFAULT 'Piutang',
+  `nominal` decimal(12,2) NOT NULL,
+  `status` ENUM('Belum Lunas', 'Lunas') NOT NULL DEFAULT 'Belum Lunas',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_debt`),
+  KEY `idx_debts_user` (`id_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -2592,6 +2592,47 @@ foreach ($kat_expenses as $ke) {
                             </tbody>
                         </table>
                     </div>
+
+                    <?php
+                    $cal_ym = date('Y-m');
+                    $cal_days = (int)date('t');
+                    $cal_first_dow = (int)date('N', strtotime($cal_ym . '-01'));
+                    $cal_map = [];
+                    foreach ($daftar_transaksi as $tr) {
+                        if (strpos($tr['tanggal'], $cal_ym) === 0) {
+                            $d = (int)substr($tr['tanggal'], 8, 2);
+                            if (!isset($cal_map[$d])) $cal_map[$d] = ['in' => 0, 'out' => 0];
+                            if ($tr['jenis'] === 'Pemasukan') $cal_map[$d]['in'] += (float)$tr['jumlah'];
+                            else $cal_map[$d]['out'] += (float)$tr['jumlah'];
+                        }
+                    }
+                    $today_day = (int)date('j');
+                    ?>
+                    <div class="mt-4 pt-3" style="border-top: 1px solid var(--app-border);">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-calendar3 me-1"></i> Kalender Arus Kas (<?= date('M Y') ?>)</h6>
+                            <small style="color: var(--app-text-muted); font-size: 11px;">Ringkasan harian</small>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 11px;">
+                            <?php foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $dn): ?>
+                                <div class="fw-bold py-1" style="color: var(--app-text-muted);"><?= $dn ?></div>
+                            <?php endforeach; ?>
+                            <?php for ($e = 1; $e < $cal_first_dow; $e++): ?>
+                                <div></div>
+                            <?php endfor; ?>
+                            <?php for ($d = 1; $d <= $cal_days; $d++):
+                                $has_in = ($cal_map[$d]['in'] ?? 0) > 0;
+                                $has_out = ($cal_map[$d]['out'] ?? 0) > 0;
+                                $is_today = ($d === $today_day);
+                            ?>
+                                <div class="p-2 rounded-3" style="background: var(--app-card-inner); border: 1px solid <?= $is_today ? 'var(--app-text-primary)' : 'var(--app-border)' ?>; min-height: 48px;">
+                                    <div class="fw-bold" style="color: var(--app-text-primary);"><?= $d ?></div>
+                                    <?php if ($has_in): ?><div style="font-size: 9px; color: var(--app-text-secondary);">+<?= number_format($cal_map[$d]['in']/1000, 0) ?>k</div><?php endif; ?>
+                                    <?php if ($has_out): ?><div style="font-size: 9px; color: var(--app-text-muted);">-<?= number_format($cal_map[$d]['out']/1000, 0) ?>k</div><?php endif; ?>
+                                </div>
+                            <?php endfor; ?>
+                        </div>
+                    </div>
                 </div>
             </div>
 
