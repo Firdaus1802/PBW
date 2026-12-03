@@ -973,25 +973,29 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         body {
             position: relative;
             overflow-x: hidden;
+            background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 45%, #F3E8FF 100%) !important;
+        }
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #090D16 0%, #111827 50%, #1E1B4B 100%) !important;
         }
         body::before, body::after {
             content: '';
             position: fixed;
-            width: 360px;
-            height: 360px;
+            width: 440px;
+            height: 440px;
             border-radius: 50%;
             pointer-events: none;
-            filter: blur(80px);
+            filter: blur(70px);
             z-index: 0;
-            opacity: 0.35;
+            opacity: 0.75;
         }
         body::before {
-            top: -120px; left: -100px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+            top: -100px; left: -80px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 68%);
         }
         body::after {
-            bottom: -120px; right: -100px;
-            background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%);
+            bottom: -100px; right: -80px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.42), transparent 68%);
         }
         .auth-container {
             position: relative;
@@ -1000,22 +1004,22 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             max-width: 900px;
         }
         .auth-card {
-            background-color: rgba(255, 255, 255, 0.68) !important;
-            backdrop-filter: blur(24px) saturate(160%);
-            -webkit-backdrop-filter: blur(24px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.6) !important;
-            border-radius: 22px;
+            background-color: rgba(255, 255, 255, 0.48) !important;
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+            border-radius: 26px;
             padding: 0;
-            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            box-shadow: 0 28px 64px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
             overflow: hidden;
             display: grid;
             grid-template-columns: 1fr;
             transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         [data-theme="dark"] .auth-card {
-            background-color: rgba(22, 24, 32, 0.72) !important;
-            border-color: rgba(255, 255, 255, 0.14) !important;
-            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background-color: rgba(15, 23, 42, 0.56) !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
         }
         .auth-left {
             padding: 32px 26px;
@@ -1172,12 +1176,20 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         @media (min-width: 768px) {
             .auth-card {
-                grid-template-columns: 1fr 1.05fr;
+                grid-template-columns: 1.05fr 1fr;
             }
             .auth-left {
                 padding: 38px 36px;
+                order: 2;
             }
-            @keyframes cardSweep {
+            .auth-right {
+                display: flex;
+                order: 1;
+                border-left: none !important;
+                border-right: 1px solid rgba(255, 255, 255, 0.35);
+            }
+        }
+        @keyframes cardSweep {
             0% { transform: translateX(-140%) skewX(-22deg); }
             100% { transform: translateX(240%) skewX(-22deg); }
         }
