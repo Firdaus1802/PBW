@@ -626,6 +626,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 cardPopped = true;
                 coin.style.opacity = '0';
                 coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
+                if (armSvgPath) armSvgPath.style.opacity = '0';
                 wallet.style.width = '196px';
                 wallet.style.height = '96px';
                 wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
@@ -1072,8 +1073,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         #atmCard3d.popped {
             animation: atmHover 3s ease-in-out 0.45s infinite;
-            border-color: rgba(250, 204, 21, 0.5) !important;
-            box-shadow: 0 24px 48px rgba(0,0,0,0.55), 0 0 22px rgba(250, 204, 21, 0.18) !important;
+            border-color: rgba(255, 255, 255, 0.45) !important;
+            box-shadow: 0 22px 44px rgba(15, 23, 42, 0.28) !important;
         }
         .auth-grid-bg {
             position: absolute; inset: 0; pointer-events: none;
@@ -1237,8 +1238,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
         #atmCard3d.popped {
             animation: atmHover 3s ease-in-out 0.45s infinite;
-            border-color: rgba(250, 204, 21, 0.5) !important;
-            box-shadow: 0 24px 48px rgba(0,0,0,0.55), 0 0 22px rgba(250, 204, 21, 0.18) !important;
+            border-color: rgba(255, 255, 255, 0.45) !important;
+            box-shadow: 0 22px 44px rgba(15, 23, 42, 0.28) !important;
         }
         .auth-grid-bg {
             position: absolute; inset: 0; pointer-events: none;
@@ -1743,41 +1744,28 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
                         <!-- Right Side: Small Wallet -> Expands to 2-Layer Wallet + Pop-up 3D ATM Card -->
                         <div style="position: relative; width: 204px; height: 185px; display: flex; align-items: flex-end; justify-content: center;">
-                            <!-- Layer 1 (Back Pocket Layer - appears when expanded) -->
-                            <div id="walletBackLayer" style="position: absolute; bottom: 12px; width: 146px; height: 74px; border-radius: 18px; background: linear-gradient(160deg, #3F3F46 0%, #18181B 100%); border: 1px solid rgba(255,255,255,0.2); z-index: 1; transform: translateY(0px) translateZ(8px); opacity: 0; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);"></div>
+                            <!-- Layer 1 (Back Leather Pocket Layer) -->
+                            <div id="walletBackLayer" style="position: absolute; bottom: 12px; width: 146px; height: 74px; border-radius: 12px; background: linear-gradient(160deg, #27272A 0%, #18181B 100%); border: 1px solid rgba(255,255,255,0.14); z-index: 1; transform: translateY(0px) translateZ(8px); opacity: 0; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);"></div>
 
-                            <!-- 3D Platinum Glass ATM Card (pops up from between the 2 wallet layers) -->
-                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 188px; height: 114px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 100%); border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.5); backdrop-filter: blur(20px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.82) translateZ(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none;">
+                            <!-- Pure iOS Apple-Card Style Titanium Card -->
+                            <div id="atmCard3d" style="position: absolute; bottom: 32px; width: 188px; height: 112px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(226,232,240,0.88) 100%); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 18px 36px rgba(15,23,42,0.22); backdrop-filter: blur(20px); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transform: translateY(32px) scale(0.82) translateZ(14px); opacity: 0; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; z-index: 2; pointer-events: none; color: #0F172A;">
                                 <div class="atm-sweep"></div>
-                                <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 62%); opacity: 0.75;"></div>
+                                <div id="cardGlare" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5) 0%, transparent 62%); opacity: 0.75;"></div>
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div style="width: 26px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.6);"></div>
-                                    <div class="d-flex align-items-center gap-1" style="color: rgba(248,250,252,0.85);">
-                                        <i class="bi bi-wifi" style="font-size: 12px; transform: rotate(90deg);"></i>
-                                        <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;">DompetKu</span>
-                                    </div>
+                                    <div style="width: 24px; height: 17px; border-radius: 4px; background: linear-gradient(135deg, #CBD5E1 0%, #94A3B8 100%); border: 0.5px solid rgba(15,23,42,0.15);"></div>
+                                    <span style="font-size: 10px; font-weight: 700; letter-spacing: -0.2px; opacity: 0.75;">DompetKu</span>
                                 </div>
                                 <div>
-                                    <div style="font-size: 9.5px; color: rgba(248,250,252,0.7);">Saldo Masuk</div>
-                                    <div id="atmAmountText" class="fw-bold" style="font-size: 17px; letter-spacing: -0.4px; color: #FFFFFF;">+ Rp 0</div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-between" style="font-size: 8.5px; color: rgba(248,250,252,0.65); letter-spacing: 0.4px;">
-                                    <span>•••• 1802</span>
-                                    <span style="color: #FDE047; font-weight: 700;">VERIFIED</span>
+                                    <div style="font-size: 9.5px; opacity: 0.6;">Saldo Masuk</div>
+                                    <div id="atmAmountText" class="fw-bold" style="font-size: 17px; letter-spacing: -0.5px;">+ Rp 0</div>
                                 </div>
                             </div>
 
-                            <!-- Layer 2 (Front Wallet - starts small, expands to big) -->
-                            <div id="wallet3d" style="position: relative; width: 146px; height: 74px; border-radius: 16px; background: linear-gradient(160deg, #27272A 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 20px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; transform: translateZ(26px); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
-                                <div id="walletRipple" class="wallet-ripple"></div>
-                                <span class="spark-dot" style="background:#FACC15; top:-8px; left:24%;"></span>
-                                <span class="spark-dot" style="background:#38BDF8; top:-12px; left:52%; animation-delay:0.06s;"></span>
-                                <span class="spark-dot" style="background:#FB7185; top:-6px; left:78%; animation-delay:0.12s;"></span>
-                                <div style="position: absolute; top: 9px; left: 14px; right: 14px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 99px;"></div>
-                                <div style="font-size: 10.5px; font-weight: 600; color: rgba(248,250,252,0.72); margin-top: 5px;">DompetKu</div>
-                                <div style="width: 30px; height: 16px; border-radius: 999px; background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 100%); display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-top: 5px;">
-                                    <div style="width: 4.5px; height: 4.5px; border-radius: 50%; background: #0F172A;"></div>
-                                </div>
+                            <!-- Layer 2 (Masculine Stitched Leather Bifold Wallet) -->
+                            <div id="wallet3d" style="position: relative; width: 146px; height: 74px; border-radius: 12px; background: linear-gradient(160deg, #1F2937 0%, #09090B 100%); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 20px 40px rgba(0,0,0,0.45), inset 0 0 0 4px rgba(255,255,255,0.03); z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 16px; transform: translateZ(26px); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);">
+                                <div style="position: absolute; inset: 5px; border: 1px dashed rgba(255,255,255,0.14); border-radius: 8px; pointer-events: none;"></div>
+                                <div style="font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(248,250,252,0.55);">DOMPETKU</div>
+                                <div style="font-size: 9px; color: rgba(248,250,252,0.35);">LEATHER</div>
                             </div>
                         </div>
 
@@ -1948,6 +1936,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 cardPopped = true;
                 coin.style.opacity = '0';
                 coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
+                if (armSvgPath) armSvgPath.style.opacity = '0';
                 wallet.style.width = '196px';
                 wallet.style.height = '96px';
                 wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
