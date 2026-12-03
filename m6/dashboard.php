@@ -565,7 +565,7 @@ foreach ($kat_expenses as $ke) {
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     
-    <link href="<?= base_url('assets/css/ios-theme.css?v=' . time()) ?>" rel="stylesheet">
+    <link href="<?= asset_url('assets/css/ios-theme.css') ?>" rel="stylesheet">
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
@@ -2243,11 +2243,11 @@ foreach ($kat_expenses as $ke) {
                         <thead>
                             <tr>
                                 <th style="width: 5%;" class="text-center">No</th>
-                                <th style="width: 14%;">Tanggal</th>
-                                <th style="width: 22%;">Kategori</th>
-                                <th style="width: 32%;">Keterangan & Catatan</th>
+                                <th style="width: 14%; cursor: pointer;" onclick="sortTrxTable(1, false)" title="Urutkan Tanggal">Tanggal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 22%; cursor: pointer;" onclick="sortTrxTable(2, false)" title="Urutkan Kategori">Kategori <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 32%; cursor: pointer;" onclick="sortTrxTable(3, false)" title="Urutkan Keterangan">Keterangan & Catatan <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
                                 <th style="width: 10%;" class="text-center">Jenis</th>
-                                <th style="width: 12%;" class="text-end">Nominal</th>
+                                <th style="width: 12%; cursor: pointer;" class="text-end" onclick="sortTrxTable(5, true)" title="Urutkan Nominal">Nominal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
                                 <th style="width: 7%;" class="text-center">Aksi</th>
                             </tr>
                         </thead>
@@ -3423,7 +3423,7 @@ foreach ($kat_expenses as $ke) {
     </div>
 </div>
 
-<script src="<?= base_url('assets/js/smart-input.js?v=' . time()) ?>"></script>
+<script src="<?= asset_url('assets/js/smart-input.js') ?>"></script>
 <script>
     if (window.DompetKuSmart) {
         window.DompetKuSmart.registerDompetkuSW('<?= base_url('sw.js') ?>');
@@ -3451,6 +3451,29 @@ foreach ($kat_expenses as $ke) {
     </div>
 </div>
 <script>
+function sortTrxTable(colIdx, isNum) {
+    const tb = document.querySelector('#transaksiSection table tbody');
+    if (!tb) return;
+    const rows = Array.from(tb.querySelectorAll('tr')).filter(r => r.cells.length > 5);
+    if (!rows.length) return;
+    const asc = tb.getAttribute('data-sort-col') != colIdx || tb.getAttribute('data-sort-dir') === 'desc';
+    tb.setAttribute('data-sort-col', colIdx);
+    tb.setAttribute('data-sort-dir', asc ? 'asc' : 'desc');
+    rows.sort((a, b) => {
+        const va = (a.cells[colIdx]?.innerText || '').trim();
+        const vb = (b.cells[colIdx]?.innerText || '').trim();
+        if (isNum) {
+            const na = parseFloat(va.replace(/[^\d.-]/g, '')) || 0;
+            const nb = parseFloat(vb.replace(/[^\d.-]/g, '')) || 0;
+            return asc ? na - nb : nb - na;
+        }
+        return asc ? va.localeCompare(vb, 'id') : vb.localeCompare(va, 'id');
+    });
+    rows.forEach((r, i) => {
+        if (r.cells[0]) r.cells[0].textContent = i + 1;
+        tb.appendChild(r);
+    });
+}
 function copyDeskWaSummary(btn) {
     const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
     if (navigator.clipboard) {

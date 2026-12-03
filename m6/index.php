@@ -586,7 +586,7 @@ try {
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
-    <link href="<?= base_url('assets/css/ios-theme.css?v=' . time()) ?>" rel="stylesheet">
+    <link href="<?= asset_url('assets/css/ios-theme.css') ?>" rel="stylesheet">
     
     <script src="<?= base_url('assets/js/theme.js') ?>"></script>
 
@@ -2535,7 +2535,7 @@ try {
         </div>
     </div>
 
-    <script src="<?= base_url('assets/js/smart-input.js?v=' . time()) ?>"></script>
+    <script src="<?= asset_url('assets/js/smart-input.js') ?>"></script>
     <script>
         if (window.DompetKuSmart) {
             window.DompetKuSmart.registerDompetkuSW('<?= base_url('sw.js') ?>');

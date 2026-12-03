@@ -41,6 +41,8 @@ CREATE TABLE `transaksi` (
   PRIMARY KEY (`id_transaksi`),
   KEY `fk_transaksi_user` (`id_user`),
   KEY `fk_transaksi_kategori` (`id_kategori`),
+  KEY `idx_transaksi_user_tanggal` (`id_user`, `tanggal`),
+  KEY `idx_transaksi_user_kategori` (`id_user`, `id_kategori`),
   CONSTRAINT `fk_transaksi_user` FOREIGN KEY (`id_user`) 
     REFERENCES `users` (`id_user`) ON UPDATE CASCADE ON DELETE CASCADE,
   CONSTRAINT `fk_transaksi_kategori` FOREIGN KEY (`id_kategori`) 

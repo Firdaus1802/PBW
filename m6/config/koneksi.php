@@ -320,3 +320,10 @@ function tgl_indo($tanggal) {
     $thn = date('Y', $timestamp);
     return "{$hari} " . ($bulan[$bln] ?? '') . " {$thn}";
 }
+
+function asset_url($relPath) {
+    $clean = ltrim($relPath, '/');
+    $fullPath = dirname(__DIR__) . '/' . $clean;
+    $ver = file_exists($fullPath) ? filemtime($fullPath) : 1;
+    return base_url($clean . '?v=' . $ver);
+}

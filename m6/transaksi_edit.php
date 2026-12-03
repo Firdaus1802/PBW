@@ -73,7 +73,7 @@ $kategori_list = $pdo->query("SELECT * FROM kategori ORDER BY jenis ASC, nama_ka
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     
-    <link href="<?= base_url('assets/css/ios-theme.css?v=' . time()) ?>" rel="stylesheet">
+    <link href="<?= asset_url('assets/css/ios-theme.css') ?>" rel="stylesheet">
     
     <script src="<?= base_url('assets/js/theme.js') ?>"></script>
 </head>
