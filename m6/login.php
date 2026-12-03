@@ -607,12 +607,16 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
-            const arm = document.getElementById('guyArm3d');
+            const armSvgPath = document.getElementById('lgDynamicArmPath');
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
-                if (arm) {
-                    const deg = Math.max(-42, Math.min(28, (cy - 65) * 0.45));
-                    arm.style.transform = `rotate(${deg}deg)`;
+                if (armSvgPath) {
+                    const hx = 142 + cx;
+                    const hy = 34 + cy;
+                    const qx = (92 + hx) / 2 - 6;
+                    const qy = Math.max(hy, 184) + 10;
+                    armSvgPath.setAttribute('d', `M92 184 Q${qx} ${qy} ${hx} ${hy}`);
+                    armSvgPath.style.opacity = '1';
                 }
             }
 
@@ -848,8 +852,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 wBack.style.opacity = '0';
                 wBack.style.transform = 'translateY(0px) translateZ(8px)';
             }
-            const arm = document.getElementById('guyArm3d');
-            if (arm) arm.style.transform = 'rotate(-28deg)';
+            const armSvgPath = document.getElementById('lgDynamicArmPath');
+            if (armSvgPath) {
+                armSvgPath.setAttribute('d', 'M92 184 Q122 140 145 58');
+                armSvgPath.style.opacity = '1';
+            }
             document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(0px) skewX(-22deg)'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
@@ -1727,12 +1734,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <div style="width: 18px; height: 12px; background: #C6845C; margin-top: -4px; z-index: 1;"></div>
                             <div style="position: relative; width: 96px; height: 56px; border-radius: 34px 34px 14px 14px; background: linear-gradient(155deg, #475569 0%, #1E293B 55%, #0F172A 100%); box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22); margin-top: -3px; display: flex; justify-content: center;">
                                 <div style="width: 24px; height: 16px; border-bottom: 2px solid rgba(255,255,255,0.22); border-radius: 0 0 16px 16px;"></div>
-                                <!-- 3D Arm + Hand anchored at right shoulder -->
-                                <div id="guyArm3d" style="position: absolute; right: -2px; top: 14px; width: 52px; height: 14px; border-radius: 99px; background: linear-gradient(135deg, #475569 0%, #1E293B 100%); box-shadow: 0 6px 12px rgba(0,0,0,0.35); transform-origin: 4px 7px; transform: rotate(-28deg); transition: transform 0.12s ease-out; display: flex; align-items: center; justify-content: flex-end; z-index: 4;">
-                                    <div style="width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 60%, #C6845C 100%); box-shadow: 0 3px 6px rgba(0,0,0,0.35); margin-right: -4px;"></div>
-                                </div>
                             </div>
                         </div>
+                        <!-- Dynamic Connected Arm (from shoulder to hand gripping bill) -->
+                        <svg id="lgDynamicArmSvg" viewBox="0 0 330 230" width="330" height="230" style="position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible;">
+                            <path id="lgDynamicArmPath" d="M92 184 Q122 140 145 58" stroke="#1E293B" stroke-width="14" stroke-linecap="round" fill="none" style="filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3)); transition: opacity 0.25s ease;"/>
+                        </svg>
 
                         <!-- Right Side: Small Wallet -> Expands to 2-Layer Wallet + Pop-up 3D ATM Card -->
                         <div style="position: relative; width: 204px; height: 185px; display: flex; align-items: flex-end; justify-content: center;">
@@ -1774,8 +1781,14 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             </div>
                         </div>
 
-                        <!-- Floating iOS-Style Currency Pass (follows cursor) -->
-                        <div id="coin3d" style="position: absolute; top: 8px; left: 43%; width: 112px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(225, 29, 72, 0.92) 0%, rgba(159, 18, 57, 0.95) 100%); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 14px 28px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.35); display: flex; flex-direction: column; justify-content: space-between; padding: 7px 11px; color: #FFFFFF; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                        <!-- Floating iOS-Style Currency Pass with 3D Hand & Fingers Gripping -->
+                        <div id="coin3d" style="position: absolute; top: 8px; left: 43%; width: 112px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(225, 29, 72, 0.92) 0%, rgba(159, 18, 57, 0.95) 100%); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 14px 28px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.35); display: flex; flex-direction: column; justify-content: space-between; padding: 7px 11px 7px 16px; color: #FFFFFF; z-index: 4; transform: translateZ(42px) rotate(-6deg); transition: transform 0.1s ease-out, opacity 0.25s ease; pointer-events: none;">
+                            <!-- 3D Hand + Thumb + Fingers Gripping Left Edge -->
+                            <div style="position: absolute; left: -11px; top: 14px; width: 18px; height: 22px; border-radius: 9px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 60%, #C6845C 100%); box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-around; padding: 2px 0;">
+                                <div style="width: 11px; height: 5px; border-radius: 4px; background: #F5C6A5; margin-left: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                                <div style="width: 12px; height: 5px; border-radius: 4px; background: #F5C6A5; margin-left: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                                <div style="width: 10px; height: 5px; border-radius: 4px; background: #E8B490; margin-left: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                            </div>
                             <div class="d-flex align-items-center justify-content-between" style="font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.85;">
                                 <span>IDR</span>
                                 <i class="bi bi-cash-stack"></i>
@@ -1916,12 +1929,16 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
 
             const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
             const cy = Math.max(-10, Math.min(130, y - 32));
-            const arm = document.getElementById('guyArm3d');
+            const armSvgPath = document.getElementById('lgDynamicArmPath');
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
-                if (arm) {
-                    const deg = Math.max(-42, Math.min(28, (cy - 65) * 0.45));
-                    arm.style.transform = `rotate(${deg}deg)`;
+                if (armSvgPath) {
+                    const hx = 142 + cx;
+                    const hy = 34 + cy;
+                    const qx = (92 + hx) / 2 - 6;
+                    const qy = Math.max(hy, 184) + 10;
+                    armSvgPath.setAttribute('d', `M92 184 Q${qx} ${qy} ${hx} ${hy}`);
+                    armSvgPath.style.opacity = '1';
                 }
             }
 
@@ -2157,8 +2174,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 wBack.style.opacity = '0';
                 wBack.style.transform = 'translateY(0px) translateZ(8px)';
             }
-            const arm = document.getElementById('guyArm3d');
-            if (arm) arm.style.transform = 'rotate(-28deg)';
+            const armSvgPath = document.getElementById('lgDynamicArmPath');
+            if (armSvgPath) {
+                armSvgPath.setAttribute('d', 'M92 184 Q122 140 145 58');
+                armSvgPath.style.opacity = '1';
+            }
             document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(0px) skewX(-22deg)'; });
             const gm = document.getElementById('guyMouth3d');
             if (gm) {
