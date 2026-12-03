@@ -356,11 +356,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         }
         .auth-card { animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         body::before, body::after {
-            content: ''; position: fixed; width: 360px; height: 360px; border-radius: 50%;
-            pointer-events: none; filter: blur(80px); z-index: 0; opacity: 0.32;
+            content: ''; position: fixed; width: 420px; height: 420px; border-radius: 50%;
+            pointer-events: none; filter: blur(75px); z-index: 0; opacity: 0.65;
         }
-        body::before { top: -120px; left: -100px; background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%); }
-        body::after { bottom: -120px; right: -100px; background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%); }
+        body::before { top: -110px; left: -90px; background: radial-gradient(circle, rgba(148, 163, 184, 0.55), transparent 68%); }
+        body::after { bottom: -110px; right: -90px; background: radial-gradient(circle, rgba(100, 116, 139, 0.45), transparent 68%); }
     </style>
 </head>
 <body>
@@ -502,35 +502,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
 
     <style>
         :root, [data-theme="dark"], [data-bs-theme="dark"] {
-            --auth-bg: #0C0D12;
-            --auth-card-bg: #141620;
-            --auth-border: rgba(255, 255, 255, 0.08);
-            --auth-border-focus: rgba(255, 255, 255, 0.28);
-            --auth-focus-ring: rgba(255, 255, 255, 0.06);
-            --auth-input-bg: #1A1D27;
+            --auth-bg: #05070B;
+            --auth-card-bg: rgba(15, 23, 42, 0.56);
+            --auth-border: rgba(255, 255, 255, 0.18);
+            --auth-border-focus: rgba(255, 255, 255, 0.38);
+            --auth-focus-ring: rgba(248, 250, 252, 0.14);
+            --auth-input-bg: rgba(30, 41, 59, 0.52);
             --auth-text-title: #F8FAFC;
             --auth-text-label: #94A3B8;
-            --auth-text-muted: #64748B;
+            --auth-text-muted: #94A3B8;
             --auth-text-body: #F8FAFC;
-            --auth-placeholder: #475569;
+            --auth-placeholder: #64748B;
             --auth-btn-primary-bg: #FFFFFF;
             --auth-btn-primary-text: #090A0F;
-            --auth-btn-sec-bg: #1C1E2A;
+            --auth-btn-sec-bg: rgba(30, 41, 59, 0.55);
             --auth-btn-sec-text: #CBD5E1;
-            --auth-btn-sec-border: rgba(255, 255, 255, 0.08);
-            --auth-icon-bg: #1C1E2A;
+            --auth-btn-sec-border: rgba(255, 255, 255, 0.16);
+            --auth-icon-bg: rgba(255, 255, 255, 0.1);
             --auth-icon-color: #F8FAFC;
-            --auth-icon-border: rgba(255, 255, 255, 0.1);
-            --auth-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            --auth-icon-border: rgba(255, 255, 255, 0.2);
+            --auth-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
         }
 
         [data-theme="light"], [data-bs-theme="light"] {
-            --auth-bg: #F8F9FA;
-            --auth-card-bg: #FFFFFF;
-            --auth-border: #E2E8F0;
-            --auth-border-focus: #0F172A;
-            --auth-focus-ring: rgba(15, 23, 42, 0.06);
-            --auth-input-bg: #F8FAFC;
+            --auth-bg: #E2E8F0;
+            --auth-card-bg: rgba(255, 255, 255, 0.52);
+            --auth-border: rgba(255, 255, 255, 0.78);
+            --auth-border-focus: rgba(15, 23, 42, 0.32);
+            --auth-focus-ring: rgba(15, 23, 42, 0.1);
+            --auth-input-bg: rgba(255, 255, 255, 0.58);
             --auth-text-title: #0F172A;
             --auth-text-label: #475569;
             --auth-text-muted: #64748B;
@@ -538,13 +538,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             --auth-placeholder: #94A3B8;
             --auth-btn-primary-bg: #0F172A;
             --auth-btn-primary-text: #FFFFFF;
-            --auth-btn-sec-bg: #F1F5F9;
+            --auth-btn-sec-bg: rgba(255, 255, 255, 0.55);
             --auth-btn-sec-text: #334155;
-            --auth-btn-sec-border: #E2E8F0;
-            --auth-icon-bg: #F1F5F9;
+            --auth-btn-sec-border: rgba(255, 255, 255, 0.78);
+            --auth-icon-bg: rgba(255, 255, 255, 0.7);
             --auth-icon-color: #0F172A;
-            --auth-icon-border: #E2E8F0;
-            --auth-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            --auth-icon-border: rgba(255, 255, 255, 0.9);
+            --auth-shadow: 0 28px 64px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
         }
 
         * {
@@ -558,25 +558,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             align-items: center;
             justify-content: center;
             padding: 24px 16px;
-            background-color: var(--auth-bg);
+            position: relative;
+            overflow-x: hidden;
+            background: linear-gradient(145deg, #CBD5E1 0%, #E2E8F0 50%, #F1F5F9 100%);
             color: var(--auth-text-body);
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        [data-theme="dark"] body, [data-bs-theme="dark"] body {
+            background: linear-gradient(145deg, #05070B 0%, #0F172A 55%, #1E293B 100%);
         }
 
         .auth-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
-            max-width: 440px;
+            max-width: 430px;
             margin: auto;
         }
 
         .auth-card {
             background-color: var(--auth-card-bg);
-            border: 1px solid var(--auth-border);
-            border-radius: 20px;
-            padding: 28px 24px;
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1.5px solid var(--auth-border);
+            border-radius: 28px;
+            padding: 30px 26px;
             box-shadow: var(--auth-shadow);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .auth-header {
@@ -593,10 +603,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         }
 
         .auth-brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background-color: var(--auth-icon-bg);
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--auth-icon-bg);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--auth-icon-border);
             color: var(--auth-icon-color);
             display: flex;
@@ -604,6 +615,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             justify-content: center;
             font-size: 19px;
             flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.35);
             transition: all 0.2s ease;
         }
 
@@ -623,10 +635,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         }
 
         .auth-theme-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background-color: var(--auth-btn-sec-bg);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--auth-btn-sec-bg);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--auth-btn-sec-border);
             color: var(--auth-text-label);
             display: inline-flex;
@@ -642,7 +655,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         }
 
         .form-label-custom {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -654,17 +667,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         .auth-input-group {
             display: flex;
             align-items: center;
-            background-color: var(--auth-input-bg);
+            background: var(--auth-input-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--auth-border);
-            border-radius: 10px;
+            border-radius: 14px;
             padding: 0 14px;
-            height: 44px;
+            height: 46px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.45);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        [data-theme="dark"] .auth-input-group, [data-bs-theme="dark"] .auth-input-group {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
         .auth-input-group:focus-within {
             border-color: var(--auth-border-focus);
-            box-shadow: 0 0 0 3px var(--auth-focus-ring);
+            box-shadow: 0 0 0 3.5px var(--auth-focus-ring);
         }
 
         .auth-input-group input {
@@ -698,8 +718,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             background-color: var(--auth-btn-primary-bg);
             color: var(--auth-btn-primary-text) !important;
             border: none;
-            border-radius: 10px;
-            height: 44px;
+            border-radius: 14px;
+            height: 46px;
             width: 100%;
             font-size: 14px;
             font-weight: 600;
@@ -708,16 +728,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             justify-content: center;
             gap: 6px;
             cursor: pointer;
-            transition: opacity 0.15s ease, transform 0.15s ease;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+            transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
             margin-top: 10px;
         }
 
         .btn-auth-primary:hover {
-            opacity: 0.92;
+            opacity: 0.94;
+            transform: translateY(-1.5px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.24);
         }
 
         .btn-auth-primary:active {
-            transform: scale(0.99);
+            transform: scale(0.98);
         }
 
         .auth-footer {
@@ -758,11 +781,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         }
         .auth-card { animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         body::before, body::after {
-            content: ''; position: fixed; width: 360px; height: 360px; border-radius: 50%;
-            pointer-events: none; filter: blur(80px); z-index: 0; opacity: 0.32;
+            content: ''; position: fixed; width: 420px; height: 420px; border-radius: 50%;
+            pointer-events: none; filter: blur(75px); z-index: 0; opacity: 0.65;
         }
-        body::before { top: -120px; left: -100px; background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%); }
-        body::after { bottom: -120px; right: -100px; background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%); }
+        body::before { top: -110px; left: -90px; background: radial-gradient(circle, rgba(148, 163, 184, 0.55), transparent 68%); }
+        body::after { bottom: -110px; right: -90px; background: radial-gradient(circle, rgba(100, 116, 139, 0.45), transparent 68%); }
     </style>
 </head>
 <body>

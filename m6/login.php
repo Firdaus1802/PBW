@@ -611,11 +611,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
                 if (armSvgPath) {
-                    const hx = 142 + cx;
+                    const hx = Math.max(108, 142 + cx);
                     const hy = 34 + cy;
-                    const qx = (92 + hx) / 2 - 6;
-                    const qy = Math.max(hy, 184) + 10;
-                    armSvgPath.setAttribute('d', `M92 184 Q${qx} ${qy} ${hx} ${hy}`);
+                    const qx = Math.max(118, (92 + hx) / 2 + 22);
+                    const qy = Math.max(hy + 26, 178);
+                    armSvgPath.setAttribute('d', `M92 182 Q${qx} ${qy} ${hx} ${hy}`);
                     armSvgPath.style.opacity = '1';
                 }
             }
@@ -1683,63 +1683,119 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                     <div class="auth-aurora"></div>
                     <div id="scene3d" style="transform-style: preserve-3d; transition: transform 0.14s ease-out; width: 330px; height: 230px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px;">
 
-                        <!-- 3D Guy with Sunglasses (always visible on the left) -->
-                        <div id="guy3d" style="position: relative; width: 110px; height: 156px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
-                            <!-- Stylish Side-Swept Quiff Hair -->
-                            <svg viewBox="0 0 80 42" width="76" height="40" style="margin-bottom: -19px; z-index: 3; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); overflow: visible;">
+                        <!-- 3D Apple-Memoji Style Character (always visible on the left) -->
+                        <div id="guy3d" style="position: relative; width: 118px; height: 162px; transform: translateZ(26px); flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
+                            <!-- Ground Contact Shadow -->
+                            <div style="position: absolute; bottom: -6px; width: 88px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, transparent 72%); filter: blur(4px); pointer-events: none; z-index: 0;"></div>
+
+                            <!-- 3D Sculpted Quiff Hair -->
+                            <svg viewBox="0 0 96 52" width="84" height="46" style="margin-bottom: -24px; z-index: 4; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.42)); overflow: visible;">
                                 <defs>
-                                    <linearGradient id="quiffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#475569"/>
-                                        <stop offset="45%" stop-color="#1E293B"/>
+                                    <radialGradient id="quiff3dGrad" cx="35%" cy="25%" r="75%">
+                                        <stop offset="0%" stop-color="#64748B"/>
+                                        <stop offset="35%" stop-color="#334155"/>
+                                        <stop offset="75%" stop-color="#0F172A"/>
                                         <stop offset="100%" stop-color="#020617"/>
+                                    </radialGradient>
+                                    <linearGradient id="quiffRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
+                                        <stop offset="50%" stop-color="rgba(255,255,255,0.12)"/>
+                                        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
                                     </linearGradient>
                                 </defs>
-                                <path d="M10 38 C8 22 14 10 32 6 C46 3 62 7 68 18 C72 24 72 32 69 38 C66 28 58 23 44 24 C32 25 22 28 14 38 Z" fill="url(#quiffGrad)"/>
-                                <path d="M22 14 C35 7 52 9 62 17 C50 13 35 13 22 14 Z" fill="rgba(255,255,255,0.25)"/>
+                                <path d="M14 44 C10 24 18 8 42 5 C62 2 79 10 83 26 C85 33 83 41 79 45 C75 33 65 26 48 27 C34 28 22 33 14 44 Z" fill="url(#quiff3dGrad)"/>
+                                <path d="M22 20 C34 9 58 8 73 20 C60 14 38 14 22 20 Z" fill="url(#quiffRimGrad)"/>
+                                <path d="M18 35 C28 24 52 21 74 28" stroke="rgba(255,255,255,0.14)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
                             </svg>
-                            <!-- Head + Ears -->
-                            <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;">
-                                <div style="width: 10px; height: 16px; border-radius: 6px 0 0 6px; background: #D99B72; margin-right: -4px;"></div>
-                                <div style="width: 60px; height: 64px; border-radius: 26px 26px 22px 22px; background: radial-gradient(circle at 35% 30%, #FFF1E6 0%, #F5C6A5 55%, #C6845C 100%); box-shadow: 0 12px 24px rgba(0,0,0,0.38), inset -4px -6px 10px rgba(140,74,47,0.35); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                    <!-- Real Eyes Underneath (hidden until sunglasses lift to peek) -->
-                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 11px; margin-top: 10px; margin-bottom: -15px; z-index: 1; opacity: 0; transition: opacity 0.2s ease;">
-                                        <div style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
-                                            <div id="pupilLeft" style="width: 5.5px; height: 5.5px; border-radius: 50%; background: #0F172A; position: relative; transition: transform 0.1s ease-out;">
-                                                <div style="width: 2px; height: 2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1px;"></div>
-                                            </div>
-                                        </div>
-                                        <div style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
-                                            <div id="pupilRight" style="width: 5.5px; height: 5.5px; border-radius: 50%; background: #0F172A; position: relative; transition: transform 0.1s ease-out;">
-                                                <div style="width: 2px; height: 2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1px;"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- Sleek Big Matte-Black Rectangular Sunglasses -->
-                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 2px; margin-top: 0px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);">
-                                        <div style="width: 24px; height: 15px; border-radius: 5px; background: linear-gradient(145deg, #1E293B 0%, #020617 100%); border: 1.8px solid #020617; box-shadow: 0 4px 10px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 24px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
-                                        </div>
-                                        <div style="width: 5px; height: 3px; background: #020617; border-radius: 2px; margin-top: -4px;"></div>
-                                        <div style="width: 24px; height: 15px; border-radius: 5px; background: linear-gradient(145deg, #1E293B 0%, #020617 100%); border: 1.8px solid #020617; box-shadow: 0 4px 10px rgba(0,0,0,0.45); position: relative; overflow: hidden;">
-                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 24px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
-                                        </div>
-                                    </div>
-                                    <!-- Subtle Nose -->
-                                    <div style="width: 4px; height: 6px; border-right: 1.5px solid rgba(140,74,47,0.35); border-bottom: 1.5px solid rgba(140,74,47,0.35); border-radius: 0 0 3px 0; margin-top: 2px;"></div>
-                                    <!-- Mouth (turns into happy white-teeth grin) -->
-                                    <div id="guyMouth3d" style="width: 16px; height: 6px; border-bottom: 2.5px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 4px; transition: all 0.2s ease;"></div>
+
+                            <!-- 3D Sculpted Head + Ears -->
+                            <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center;">
+                                <!-- Left 3D Ear -->
+                                <div style="width: 12px; height: 20px; border-radius: 9px 2px 2px 9px; background: radial-gradient(circle at 35% 35%, #F8D1B5 0%, #DF9E74 65%, #B8734B 100%); box-shadow: inset 2px 2px 4px rgba(255,255,255,0.35), inset -2px -2px 4px rgba(120,53,15,0.35), -2px 4px 8px rgba(0,0,0,0.22); margin-right: -5px; display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 5px; height: 10px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
                                 </div>
-                                <div style="width: 10px; height: 16px; border-radius: 0 6px 6px 0; background: #C6845C; margin-left: -4px;"></div>
+
+                                <!-- 3D Face Sphere/Squircle with Subsurface Warmth & Specular Highlights -->
+                                <div style="width: 64px; height: 68px; border-radius: 30px 30px 26px 26px; background: radial-gradient(circle at 32% 24%, #FFF5EC 0%, #FAD4B8 38%, #E5A57B 76%, #BD754E 100%); box-shadow: 0 14px 26px rgba(0,0,0,0.36), inset 2px 3px 6px rgba(255,255,255,0.65), inset -5px -8px 14px rgba(138, 66, 36, 0.38); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                    <!-- Forehead Hair Ambient Occlusion Shadow -->
+                                    <div style="position: absolute; top: 0; left: 8px; right: 8px; height: 12px; border-radius: 20px 20px 0 0; background: linear-gradient(180deg, rgba(15,23,42,0.22) 0%, transparent 100%); pointer-events: none;"></div>
+                                    <!-- Soft Subsurface Cheek Blush -->
+                                    <div style="position: absolute; top: 34px; left: 6px; width: 13px; height: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.28) 0%, transparent 72%); pointer-events: none;"></div>
+                                    <div style="position: absolute; top: 34px; right: 6px; width: 13px; height: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 114, 0.28) 0%, transparent 72%); pointer-events: none;"></div>
+
+                                    <!-- 3D Eyebrows -->
+                                    <div style="display: flex; align-items: center; gap: 15px; margin-top: 6px; margin-bottom: 1px; z-index: 1;">
+                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                                        <div style="width: 13px; height: 3.5px; border-radius: 99px; background: linear-gradient(180deg, #334155 0%, #0F172A 100%); transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+                                    </div>
+
+                                    <!-- Real 3D Eyes Underneath (hidden until sunglasses lift to peek) -->
+                                    <div id="guyEyesUnder" style="display: flex; align-items: center; gap: 12px; margin-top: 1px; margin-bottom: -15px; z-index: 1; opacity: 0; transition: opacity 0.2s ease;">
+                                        <div style="width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF 60%, #E2E8F0 100%); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(255,255,255,0.5);">
+                                            <div id="pupilLeft" style="width: 6.5px; height: 6.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #334155 0%, #020617 100%); position: relative; transition: transform 0.1s ease-out;">
+                                                <div style="width: 2.2px; height: 2.2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1.2px;"></div>
+                                            </div>
+                                        </div>
+                                        <div style="width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF 60%, #E2E8F0 100%); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(255,255,255,0.5);">
+                                            <div id="pupilRight" style="width: 6.5px; height: 6.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #334155 0%, #020617 100%); position: relative; transition: transform 0.1s ease-out;">
+                                                <div style="width: 2.2px; height: 2.2px; border-radius: 50%; background: #FFFFFF; position: absolute; top: 1px; left: 1.2px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3D Sculpted Acetate Sunglasses -->
+                                    <div id="guySunglasses" style="display: flex; align-items: center; gap: 0px; margin-top: 0px; position: relative; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 5px 8px rgba(0,0,0,0.38));">
+                                        <div style="width: 26px; height: 17px; border-radius: 6px 6px 8px 8px; background: linear-gradient(155deg, #334155 0%, #0F172A 45%, #020617 100%); border: 1.6px solid #1E293B; box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.28), inset 0 -2px 3px rgba(0,0,0,0.7); position: relative; overflow: hidden;">
+                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
+                                            <div style="position: absolute; top: 3px; left: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.7;"></div>
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 26px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
+                                        </div>
+                                        <div style="width: 6px; height: 3.5px; background: linear-gradient(180deg, #334155 0%, #020617 100%); border-radius: 2px; margin-top: -5px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);"></div>
+                                        <div style="width: 26px; height: 17px; border-radius: 6px 6px 8px 8px; background: linear-gradient(155deg, #334155 0%, #0F172A 45%, #020617 100%); border: 1.6px solid #1E293B; box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.28), inset 0 -2px 3px rgba(0,0,0,0.7); position: relative; overflow: hidden;">
+                                            <div style="position: absolute; top: -3px; left: 3px; width: 12px; height: 22px; background: linear-gradient(90deg, rgba(255,255,255,0.18), transparent); transform: skewX(-24deg); pointer-events: none;"></div>
+                                            <div style="position: absolute; top: 3px; right: 2px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #CBD5E1; opacity: 0.7;"></div>
+                                            <div class="guy-glint" style="position: absolute; top: -4px; left: -18px; width: 10px; height: 26px; background: rgba(255,255,255,0.85); transform: skewX(-22deg); transition: transform 0.5s ease;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3D Sculpted Nose -->
+                                    <div style="width: 8px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #FFF0E5 0%, #E5A57B 65%, #B8734B 100%); box-shadow: 0 2px 3px rgba(120, 53, 15, 0.25); margin-top: 2px;"></div>
+
+                                    <!-- 3D Mouth (turns into happy white-teeth grin) -->
+                                    <div id="guyMouth3d" style="width: 18px; height: 7px; border-bottom: 2.8px solid #8C4A2F; border-radius: 0 0 12px 12px; margin-top: 4px; box-shadow: 0 1px 0 rgba(255,255,255,0.28); transition: all 0.2s ease;"></div>
+                                </div>
+
+                                <!-- Right 3D Ear -->
+                                <div style="width: 12px; height: 20px; border-radius: 2px 9px 9px 2px; background: radial-gradient(circle at 65% 35%, #FAD4B8 0%, #D9956A 65%, #AC643D 100%); box-shadow: inset -2px 2px 4px rgba(255,255,255,0.3), inset 2px -2px 4px rgba(120,53,15,0.35), 2px 4px 8px rgba(0,0,0,0.22); margin-left: -5px; display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 5px; height: 10px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
+                                </div>
                             </div>
-                            <!-- Neck + Hoodie Torso + 3D Arm -->
-                            <div style="width: 18px; height: 12px; background: #C6845C; margin-top: -4px; z-index: 1;"></div>
-                            <div style="position: relative; width: 96px; height: 56px; border-radius: 34px 34px 14px 14px; background: linear-gradient(155deg, #475569 0%, #1E293B 55%, #0F172A 100%); box-shadow: 0 14px 28px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22); margin-top: -3px; display: flex; justify-content: center;">
-                                <div style="width: 24px; height: 16px; border-bottom: 2px solid rgba(255,255,255,0.22); border-radius: 0 0 16px 16px;"></div>
+
+                            <!-- 3D Neck with Chin Ambient Occlusion -->
+                            <div style="width: 20px; height: 14px; background: linear-gradient(180deg, #9A5833 0%, #D9956A 65%, #E5A57B 100%); box-shadow: inset 0 4px 5px rgba(80, 30, 10, 0.35); margin-top: -5px; z-index: 2; border-radius: 0 0 8px 8px;"></div>
+
+                            <!-- 3D Sculpted Hoodie Torso -->
+                            <div style="position: relative; width: 102px; height: 60px; border-radius: 38px 38px 18px 18px; background: radial-gradient(circle at 28% 18%, #64748B 0%, #334155 38%, #1E293B 72%, #090D16 100%); box-shadow: 0 16px 30px rgba(0,0,0,0.48), inset 2px 3px 6px rgba(255,255,255,0.32), inset -6px -8px 14px rgba(2,6,23,0.65); margin-top: -5px; z-index: 2; display: flex; flex-direction: column; align-items: center;">
+                                <!-- Hoodie Collar Rim -->
+                                <div style="width: 34px; height: 14px; border-bottom: 3px solid rgba(255,255,255,0.22); border-left: 2px solid rgba(255,255,255,0.12); border-right: 2px solid rgba(255,255,255,0.12); border-radius: 0 0 18px 18px; background: linear-gradient(180deg, rgba(2,6,23,0.55) 0%, rgba(15,23,42,0.2) 100%); margin-top: 2px;"></div>
+                                <!-- 3D Hoodie Drawstrings -->
+                                <div style="display: flex; gap: 14px; margin-top: -2px;">
+                                    <div style="width: 2.5px; height: 16px; border-radius: 99px; background: linear-gradient(180deg, #CBD5E1 0%, #64748B 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.4);"></div>
+                                    <div style="width: 2.5px; height: 16px; border-radius: 99px; background: linear-gradient(180deg, #CBD5E1 0%, #64748B 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.4);"></div>
+                                </div>
                             </div>
                         </div>
-                        <!-- Dynamic Connected Arm (from shoulder to hand gripping bill) -->
+
+                        <!-- Dynamic 3D Shaded Arm (from shoulder to hand gripping bill) -->
                         <svg id="lgDynamicArmSvg" viewBox="0 0 330 230" width="330" height="230" style="position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible;">
-                            <path id="lgDynamicArmPath" d="M92 184 Q122 140 145 58" stroke="#1E293B" stroke-width="14" stroke-linecap="round" fill="none" style="filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3)); transition: opacity 0.25s ease;"/>
+                            <defs>
+                                <linearGradient id="armSleeve3dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#475569"/>
+                                    <stop offset="50%" stop-color="#1E293B"/>
+                                    <stop offset="100%" stop-color="#090D16"/>
+                                </linearGradient>
+                            </defs>
+                            <path id="lgDynamicArmPath" d="M92 182 Q132 154 145 58" stroke="url(#armSleeve3dGrad)" stroke-width="15" stroke-linecap="round" fill="none" style="filter: drop-shadow(0 8px 12px rgba(0,0,0,0.38)); transition: opacity 0.25s ease;"/>
                         </svg>
 
                         <!-- Right Side: Small Wallet -> Expands to 2-Layer Wallet + Pop-up 3D ATM Card -->
@@ -1809,39 +1865,136 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         </div>
     </div>
 
-    <!-- Modal Lupa Kata Sandi -->
+    <!-- Modal Lupa Kata Sandi (iOS Liquid Glass Sheet) -->
+    <style>
+        #modalLupaPassword .modal-backdrop,
+        .modal-backdrop.show {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .ios-reset-sheet {
+            background: rgba(255, 255, 255, 0.78) !important;
+            backdrop-filter: blur(36px) saturate(180%);
+            -webkit-backdrop-filter: blur(36px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+            border-radius: 28px !important;
+            color: var(--auth-text-title);
+            box-shadow: 0 28px 64px rgba(15, 23, 42, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+            padding: 12px 22px 22px;
+        }
+        [data-theme="dark"] .ios-reset-sheet,
+        [data-bs-theme="dark"] .ios-reset-sheet {
+            background: rgba(15, 23, 42, 0.78) !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
+        }
+        .ios-sheet-grabber {
+            width: 38px;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(100, 116, 139, 0.35);
+            margin: 0 auto 14px;
+        }
+        [data-theme="dark"] .ios-sheet-grabber,
+        [data-bs-theme="dark"] .ios-sheet-grabber {
+            background: rgba(255, 255, 255, 0.24);
+        }
+        .ios-sheet-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: rgba(15, 23, 42, 0.06);
+            color: var(--auth-text-label);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        [data-theme="dark"] .ios-sheet-close,
+        [data-bs-theme="dark"] .ios-sheet-close {
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.1);
+            color: #E2E8F0;
+        }
+        .ios-sheet-close:active { transform: scale(0.9); }
+        .ios-sheet-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.07);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            color: var(--auth-text-title);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        [data-theme="dark"] .ios-sheet-icon,
+        [data-bs-theme="dark"] .ios-sheet-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+    </style>
     <div class="modal fade" id="modalLupaPassword" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content p-3 rounded-4 border" style="background: var(--auth-card-bg); color: var(--auth-text-title); border-color: var(--auth-card-border) !important;">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">Reset Kata Sandi</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+            <div class="modal-content ios-reset-sheet">
+                <div class="ios-sheet-grabber"></div>
+                <div class="modal-header border-0 p-0 pb-2 align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="ios-sheet-icon">
+                            <i class="bi bi-key"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" style="font-size: 17px; letter-spacing: -0.2px;">Reset Kata Sandi</h5>
+                            <div style="font-size: 11.5px; color: var(--auth-text-muted);">Pemulihan Akun DompetKu</div>
+                        </div>
+                    </div>
+                    <button type="button" class="ios-sheet-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="bi bi-x-lg" style="font-size: 12px;"></i>
+                    </button>
                 </div>
                 <form action="login.php" method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="reset_password_action" value="1">
-                    <div class="modal-body py-3">
-                        <p class="small mb-3" style="color: var(--auth-text-muted);">Masukkan username dan <strong>Kode Pemulihan</strong> (<code>DKU-...</code>) yang Anda simpan saat daftar atau dari menu Profil.</p>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold">Username</label>
-                            <input type="text" name="reset_username" class="form-control form-control-sm rounded-3" placeholder="Username Anda" required>
+                    <div class="modal-body px-0 py-3">
+                        <p class="small mb-3" style="color: var(--auth-text-muted); line-height: 1.45;">Masukkan username dan <strong>Kode Pemulihan</strong> (<code>DKU-...</code>) yang Anda simpan saat daftar atau dari menu Profil.</p>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Username</label>
+                            <div class="auth-input-group" style="border-radius: 14px; height: 44px;">
+                                <input type="text" name="reset_username" placeholder="Username Anda" autocomplete="username" required>
+                            </div>
                         </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold">Kode Pemulihan</label>
-                            <input type="text" name="recovery_code" class="form-control form-control-sm rounded-3 text-uppercase" placeholder="DKU-XXXX-XXXX" required>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Kode Pemulihan</label>
+                            <div class="auth-input-group" style="border-radius: 14px; height: 44px;">
+                                <input type="text" name="recovery_code" class="text-uppercase" placeholder="DKU-XXXX-XXXX" autocomplete="off" required>
+                            </div>
                         </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold">Kata Sandi Baru (min. 6 karakter)</label>
-                            <input type="password" name="new_password" class="form-control form-control-sm rounded-3" minlength="6" required>
+                        <div class="mb-3">
+                            <label class="form-label-custom">Kata Sandi Baru (Min. 6 Karakter)</label>
+                            <div class="auth-input-group" style="border-radius: 14px; height: 44px;">
+                                <input type="password" name="new_password" id="resetNewPassword" placeholder="Buat kata sandi baru" minlength="6" autocomplete="new-password" required>
+                                <button type="button" class="auth-eye-btn" onclick="toggleResetPass('resetNewPassword', 'resetEye1')" tabindex="-1">
+                                    <i class="bi bi-eye" id="resetEye1"></i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold">Konfirmasi Kata Sandi Baru</label>
-                            <input type="password" name="confirm_password" class="form-control form-control-sm rounded-3" minlength="6" required>
+                        <div class="mb-1">
+                            <label class="form-label-custom">Konfirmasi Kata Sandi Baru</label>
+                            <div class="auth-input-group" style="border-radius: 14px; height: 44px;">
+                                <input type="password" name="confirm_password" id="resetConfirmPassword" placeholder="Ketik ulang kata sandi" minlength="6" autocomplete="new-password" required>
+                                <button type="button" class="auth-eye-btn" onclick="toggleResetPass('resetConfirmPassword', 'resetEye2')" tabindex="-1">
+                                    <i class="bi bi-eye" id="resetEye2"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    <div class="modal-footer border-0 pt-0">
-                        <button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-sm btn-dark rounded-3 px-3">Reset Kata Sandi</button>
+                    <div class="modal-footer border-0 p-0 pt-2 d-flex gap-2">
+                        <button type="button" class="btn-auth-secondary flex-fill m-0" data-bs-dismiss="modal" style="height: 44px; border-radius: 14px; font-size: 13.5px; font-weight: 600;">Batal</button>
+                        <button type="submit" class="btn-auth-primary flex-fill m-0" style="height: 44px; border-radius: 14px; font-size: 13.5px; font-weight: 600;">Reset Kata Sandi</button>
                     </div>
                 </form>
             </div>
@@ -1851,6 +2004,18 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+        function toggleResetPass(inputId, iconId) {
+            const inp = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!inp || !icon) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                inp.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
         function togglePassVisibility() {
             const passInput = document.getElementById('inputPassword');
             const icon = document.getElementById('toggleEyeIcon');
@@ -1921,11 +2086,11 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             if (!cardPopped) {
                 coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
                 if (armSvgPath) {
-                    const hx = 142 + cx;
+                    const hx = Math.max(108, 142 + cx);
                     const hy = 34 + cy;
-                    const qx = (92 + hx) / 2 - 6;
-                    const qy = Math.max(hy, 184) + 10;
-                    armSvgPath.setAttribute('d', `M92 184 Q${qx} ${qy} ${hx} ${hy}`);
+                    const qx = Math.max(118, (92 + hx) / 2 + 22);
+                    const qy = Math.max(hy + 26, 178);
+                    armSvgPath.setAttribute('d', `M92 182 Q${qx} ${qy} ${hx} ${hy}`);
                     armSvgPath.style.opacity = '1';
                 }
             }
