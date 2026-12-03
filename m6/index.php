@@ -661,6 +661,14 @@ try {
             box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
         }
         .alert .btn-close:focus { box-shadow: none !important; }
+        body.privacy-mode .wallet-hero-card strong,
+        body.privacy-mode .wallet-hero-card .fw-bold,
+        body.privacy-mode .artosku-subcard-val,
+        body.privacy-mode .ios-card .fw-bold {
+            filter: blur(7px);
+            user-select: none;
+            transition: filter 0.2s ease;
+        }
         .artosku-subcard-val, strong {
             font-variant-numeric: tabular-nums;
         }
@@ -783,6 +791,10 @@ try {
                     <a href="<?= base_url('dashboard.php?view=desktop') ?>" class="ios-circle-btn d-none d-md-flex" title="Kembali ke Dashboard PC">
                         <i class="bi bi-laptop"></i>
                     </a>
+
+                    <button type="button" id="mobPrivacyBtn" onclick="toggleMobPrivacy()" class="ios-circle-btn" title="Mode Privasi (Sembunyikan Saldo)">
+                        <i class="bi bi-eye" id="mobPrivacyIcon"></i>
+                    </button>
 
                     <button type="button" onclick="toggleTheme()" class="ios-circle-btn" title="Ganti Mode Terang / Gelap">
                         <i class="theme-toggle-icon"></i>
@@ -1335,14 +1347,22 @@ try {
                 </div>
 
                 <div class="mb-2 d-print-none">
-                    <div class="ios-search-wrapper mb-2">
+                    <div class="ios-search-wrapper mb-2 position-relative">
                         <i class="bi bi-search ios-search-icon"></i>
-                        <input type="text" id="laporanSearchInput" class="ios-input ios-search-input" placeholder="Cari di riwayat mutasi..." oninput="filterMobileLaporan()">
+                        <input type="text" id="laporanSearchInput" class="ios-input ios-search-input" placeholder="Cari di riwayat mutasi..." oninput="filterMobileLaporan(); document.getElementById('mobSearchClear').style.display = this.value ? 'block' : 'none';">
+                        <button type="button" id="mobSearchClear" onclick="const i=document.getElementById('laporanSearchInput'); i.value=''; this.style.display='none'; filterMobileLaporan(); i.focus();" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--boss-text-muted); font-size:16px; line-height:1; padding:2px 4px;" aria-label="Bersihkan">&times;</button>
                     </div>
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-sm btn-ios-primary py-1 px-3 laporan-filter-btn active" data-jenis="Semua" onclick="setLaporanFilter('Semua', this)">Semua</button>
-                        <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-3 laporan-filter-btn" data-jenis="Pemasukan" onclick="setLaporanFilter('Pemasukan', this)">Masuk</button>
-                        <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-3 laporan-filter-btn" data-jenis="Pengeluaran" onclick="setLaporanFilter('Pengeluaran', this)">Keluar</button>
+                    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-ios-primary py-1 px-3 laporan-filter-btn active" data-jenis="Semua" onclick="setLaporanFilter('Semua', this)">Semua</button>
+                            <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-3 laporan-filter-btn" data-jenis="Pemasukan" onclick="setLaporanFilter('Pemasukan', this)">Masuk</button>
+                            <button type="button" class="btn btn-sm btn-ios-secondary py-1 px-3 laporan-filter-btn" data-jenis="Pengeluaran" onclick="setLaporanFilter('Pengeluaran', this)">Keluar</button>
+                        </div>
+                        <select id="mobMutasiSort" class="ios-select form-select-sm py-1 px-2" style="width:auto; font-size:11.5px; border-radius:9px;" onchange="sortMobMutasi(this.value)">
+                            <option value="default">Urutan: Terbaru</option>
+                            <option value="high">Nominal Terbesar</option>
+                            <option value="low">Nominal Terkecil</option>
+                        </select>
                     </div>
                 </div>
 
@@ -2565,6 +2585,35 @@ try {
                 navigator.vibrate(8);
             }
         }, { passive: true });
+        window.toggleMobPrivacy = function() {
+            const active = document.body.classList.toggle('privacy-mode');
+            localStorage.setItem('dompetku_privacy', active ? '1' : '0');
+            const ic = document.getElementById('mobPrivacyIcon');
+            if (ic) ic.className = active ? 'bi bi-eye-slash' : 'bi bi-eye';
+        };
+        if (localStorage.getItem('dompetku_privacy') === '1') {
+            document.body.classList.add('privacy-mode');
+            const ic = document.getElementById('mobPrivacyIcon');
+            if (ic) ic.className = 'bi bi-eye-slash';
+        }
+        const hero = document.getElementById('iosHeroHeader');
+        if (hero) hero.addEventListener('dblclick', window.toggleMobPrivacy);
+
+        window.sortMobMutasi = function(mode) {
+            const list = document.getElementById('laporanMutasiList');
+            if (!list) return;
+            const items = Array.from(list.querySelectorAll('.laporan-mutasi-item'));
+            if (!items.length) return;
+            items.sort((a, b) => {
+                const va = parseFloat((a.textContent.match(/Rp\s*([\d.]+)/)?.[1] || '0').replace(/\./g, '')) || 0;
+                const vb = parseFloat((b.textContent.match(/Rp\s*([\d.]+)/)?.[1] || '0').replace(/\./g, '')) || 0;
+                if (mode === 'high') return vb - va;
+                if (mode === 'low') return va - vb;
+                return 0;
+            });
+            if (mode !== 'default') items.forEach(el => list.appendChild(el));
+        };
+
         window.copyMobWaSummary = function(btn) {
             const text = `*Ringkasan DompetKu*\n• Pemasukan: + <?= format_rupiah($total_masuk) ?>\n• Pengeluaran: - <?= format_rupiah($total_keluar) ?>\n• Sisa Saldo: <?= format_rupiah($saldo_akhir) ?>`;
             if (navigator.clipboard) {
