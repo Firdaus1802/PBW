@@ -962,7 +962,25 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         }
 
         .auth-input-group {
+            background: rgba(255, 255, 255, 0.55) !important;
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.75) !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
             transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        [data-theme="dark"] .auth-input-group {
+            background: rgba(30, 41, 59, 0.52) !important;
+            border-color: rgba(255, 255, 255, 0.16) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .btn-auth-outline, .btn-auth-secondary {
+            background: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.75) !important;
+        }
+        [data-theme="dark"] .btn-auth-outline, [data-theme="dark"] .btn-auth-secondary {
+            background: rgba(30, 41, 59, 0.5) !important;
+            border-color: rgba(255, 255, 255, 0.16) !important;
         }
         .auth-input-group:focus-within {
             box-shadow: 0 0 0 3.5px rgba(15, 23, 42, 0.12);
@@ -973,29 +991,29 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
         body {
             position: relative;
             overflow-x: hidden;
-            background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 45%, #F3E8FF 100%) !important;
+            background: linear-gradient(145deg, #CBD5E1 0%, #E2E8F0 50%, #F1F5F9 100%) !important;
         }
         [data-theme="dark"] body {
-            background: linear-gradient(135deg, #090D16 0%, #111827 50%, #1E1B4B 100%) !important;
+            background: linear-gradient(145deg, #05070B 0%, #0F172A 55%, #1E293B 100%) !important;
         }
         body::before, body::after {
             content: '';
             position: fixed;
-            width: 440px;
-            height: 440px;
+            width: 420px;
+            height: 420px;
             border-radius: 50%;
             pointer-events: none;
-            filter: blur(70px);
+            filter: blur(75px);
             z-index: 0;
-            opacity: 0.75;
+            opacity: 0.65;
         }
         body::before {
-            top: -100px; left: -80px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 68%);
+            top: -110px; left: -90px;
+            background: radial-gradient(circle, rgba(148, 163, 184, 0.55), transparent 68%);
         }
         body::after {
-            bottom: -100px; right: -80px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.42), transparent 68%);
+            bottom: -110px; right: -90px;
+            background: radial-gradient(circle, rgba(100, 116, 139, 0.45), transparent 68%);
         }
         .auth-container {
             position: relative;
@@ -1559,11 +1577,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             <div class="auth-left">
             <div class="auth-header">
                 <div class="auth-brand">
-                    <div class="auth-brand-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-                            <path d="M21 12a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2Z"/>
-                            <circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"/>
+                    <div class="auth-brand-icon" style="border-radius: 13px; background: linear-gradient(145deg, #1E293B 0%, #090D16 100%); color: #FFFFFF; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="4" rx="1.8" fill="rgba(255,255,255,0.45)"/>
+                            <rect x="3" y="8" width="18" height="4" rx="1.8" fill="rgba(255,255,255,0.72)"/>
+                            <rect x="3" y="11" width="18" height="9" rx="2.5" fill="#FFFFFF"/>
+                            <path d="M9.5 14.5 C9.5 15.8 10.6 16.8 12 16.8 C13.4 16.8 14.5 15.8 14.5 14.5" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div>
