@@ -2673,10 +2673,10 @@ foreach ($kat_expenses as $ke) {
                     <div class="mb-3">
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-sm btn-ios-secondary flex-fill py-2 d-flex align-items-center justify-content-center gap-1" style="border-radius: 10px; font-size: 12px;" onclick="DompetKuSmart.startVoiceTransaction({ statusId: 'deskSmartStatus', setJenis: selectDeskModalJenis })">
-                                <i class="bi bi-mic-fill text-primary"></i> Ngomong (Suara)
+                                <i class="bi bi-mic"></i> Input Suara
                             </button>
                             <label class="btn btn-sm btn-ios-secondary flex-fill py-2 d-flex align-items-center justify-content-center gap-1 mb-0 cursor-pointer" style="border-radius: 10px; font-size: 12px;">
-                                <i class="bi bi-camera-fill text-success"></i> Scan Struk / Foto
+                                <i class="bi bi-upc-scan"></i> Scan Struk / Foto
                                 <input type="file" accept="image/*" capture="environment" class="d-none" onchange="DompetKuSmart.scanReceiptImage(this, { statusId: 'deskSmartStatus', setJenis: selectDeskModalJenis })">
                             </label>
                         </div>
