@@ -181,6 +181,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf_token() && isset($_POST
     }
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && verify_csrf_token() && isset($_POST['hapus_massal']) && !empty($_POST['bulk_ids']) && is_array($_POST['bulk_ids'])) {
+    $ids = array_values(array_filter(array_map('intval', $_POST['bulk_ids']), fn($v) => $v > 0));
+    if (!empty($ids)) {
+        try {
+            $ph = implode(',', array_fill(0, count($ids), '?'));
+            $stmt_bulk = $pdo->prepare("DELETE FROM transaksi WHERE id_user = ? AND id_transaksi IN ($ph)");
+            $stmt_bulk->execute(array_merge([$user_id], $ids));
+            dompetku_sync_trx_cookie($pdo, $user_id);
+            header("Location: " . base_url("dashboard.php?msg=deleted#transaksiSection"));
+            exit;
+        } catch (PDOException $e) {}
+    }
+}
+
 if (isset($_GET['hapus_trx'])) {
     $id_trx_del = (int)$_GET['hapus_trx'];
     if ($id_trx_del > 0) {
@@ -2232,6 +2246,9 @@ foreach ($kat_expenses as $ke) {
                         <input type="date" id="filterTglDari" class="form-control form-control-sm" style="width: 130px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterByDateRange()" title="Dari Tanggal" aria-label="Dari Tanggal">
                         <input type="date" id="filterTglSampai" class="form-control form-control-sm" style="width: 130px; border-radius: 12px; background: var(--app-input-bg); border-color: var(--app-input-border); color: var(--app-text-primary);" onchange="filterByDateRange()" title="Sampai Tanggal" aria-label="Sampai Tanggal">
                         <button type="button" id="btnResetDateFilter" class="btn btn-ios-secondary btn-sm py-1 px-2 d-none" onclick="document.getElementById('filterTglDari').value=''; document.getElementById('filterTglSampai').value=''; filterByDateRange();" title="Reset Tanggal">&times;</button>
+                        <button type="button" id="btnBulkDelete" class="btn btn-outline-danger btn-sm py-1 px-3 d-none align-items-center gap-1" onclick="submitBulkDelete()">
+                            <i class="bi bi-trash3"></i> Hapus Terpilih (<span id="bulkCount">0</span>)
+                        </button>
                         <a href="<?= base_url('export_json.php') ?>" class="btn btn-ios-secondary btn-sm py-1 px-3 d-flex align-items-center gap-1" title="Unduh cadangan data JSON">
                             <i class="bi bi-filetype-json"></i> <span class="d-none d-sm-inline">Backup JSON</span>
                         </a>
@@ -2241,16 +2258,22 @@ foreach ($kat_expenses as $ke) {
                     </div>
                 </div>
 
+                <form id="bulkDeleteForm" action="dashboard.php" method="POST" class="d-none">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="hapus_massal" value="1">
+                    <div id="bulkDeleteInputs"></div>
+                </form>
                 <div class="table-responsive">
                     <table class="table table-ios align-middle" id="tableAdminTrx">
                         <thead>
                             <tr>
+                                <th style="width: 3%;" class="text-center"><input type="checkbox" class="form-check-input" id="selectAllTrx" onchange="toggleAllBulkTrx(this)" aria-label="Pilih semua"></th>
                                 <th style="width: 5%;" class="text-center">No</th>
-                                <th style="width: 14%; cursor: pointer;" onclick="sortTrxTable(1, false)" title="Urutkan Tanggal">Tanggal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
-                                <th style="width: 22%; cursor: pointer;" onclick="sortTrxTable(2, false)" title="Urutkan Kategori">Kategori <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
-                                <th style="width: 32%; cursor: pointer;" onclick="sortTrxTable(3, false)" title="Urutkan Keterangan">Keterangan & Catatan <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 14%; cursor: pointer;" onclick="sortTrxTable(2, false)" title="Urutkan Tanggal">Tanggal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 21%; cursor: pointer;" onclick="sortTrxTable(3, false)" title="Urutkan Kategori">Kategori <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 30%; cursor: pointer;" onclick="sortTrxTable(4, false)" title="Urutkan Keterangan">Keterangan & Catatan <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
                                 <th style="width: 10%;" class="text-center">Jenis</th>
-                                <th style="width: 12%; cursor: pointer;" class="text-end" onclick="sortTrxTable(5, true)" title="Urutkan Nominal">Nominal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
+                                <th style="width: 12%; cursor: pointer;" class="text-end" onclick="sortTrxTable(6, true)" title="Urutkan Nominal">Nominal <i class="bi bi-arrow-down-up opacity-50" style="font-size:10px;"></i></th>
                                 <th style="width: 7%;" class="text-center">Aksi</th>
                             </tr>
                         </thead>
@@ -2266,7 +2289,8 @@ foreach ($kat_expenses as $ke) {
                             <?php $no = 1; foreach ($daftar_transaksi as $row): 
                                 $is_masuk = ($row['jenis'] === 'Pemasukan');
                             ?>
-                            <tr class="admin-trx-row" data-jenis="<?= htmlspecialchars($row['jenis']) ?>" data-search="<?= strtolower(htmlspecialchars($row['judul'] . ' ' . $row['nama_kategori'] . ' ' . $row['catatan'])) ?>">
+                            <tr class="admin-trx-row" data-tanggal="<?= htmlspecialchars($row['tanggal']) ?>" data-jenis="<?= htmlspecialchars($row['jenis']) ?>" data-search="<?= strtolower(htmlspecialchars($row['judul'] . ' ' . $row['nama_kategori'] . ' ' . $row['catatan'])) ?>">
+                                <td class="text-center"><input type="checkbox" class="form-check-input trx-bulk-cb" value="<?= (int)$row['id_transaksi'] ?>" onchange="syncBulkDeleteBtn()" aria-label="Pilih transaksi"></td>
                                 <td class="text-center" style="color: var(--app-text-muted);"><?= $no++ ?></td>
                                 <td>
                                     <span class="table-date-text"><?= tgl_indo($row['tanggal']) ?></span>
@@ -3462,6 +3486,36 @@ foreach ($kat_expenses as $ke) {
     </div>
 </div>
 <script>
+function toggleAllBulkTrx(master) {
+    document.querySelectorAll('.trx-bulk-cb').forEach(cb => {
+        if (cb.closest('tr')?.style.display !== 'none') cb.checked = master.checked;
+    });
+    syncBulkDeleteBtn();
+}
+function syncBulkDeleteBtn() {
+    const checked = document.querySelectorAll('.trx-bulk-cb:checked');
+    const btn = document.getElementById('btnBulkDelete');
+    const cnt = document.getElementById('bulkCount');
+    if (cnt) cnt.textContent = checked.length;
+    if (btn) {
+        btn.classList.toggle('d-none', checked.length === 0);
+        btn.classList.toggle('d-flex', checked.length > 0);
+    }
+}
+function submitBulkDelete() {
+    const checked = Array.from(document.querySelectorAll('.trx-bulk-cb:checked'));
+    if (!checked.length || !confirm('Hapus ' + checked.length + ' transaksi terpilih?')) return;
+    const box = document.getElementById('bulkDeleteInputs');
+    const form = document.getElementById('bulkDeleteForm');
+    if (!box || !form) return;
+    box.innerHTML = '';
+    checked.forEach(cb => {
+        const inp = document.createElement('input');
+        inp.type = 'hidden'; inp.name = 'bulk_ids[]'; inp.value = cb.value;
+        box.appendChild(inp);
+    });
+    form.submit();
+}
 function filterByDateRange() {
     const dari = document.getElementById('filterTglDari')?.value || '';
     const sampai = document.getElementById('filterTglSampai')?.value || '';
@@ -3529,7 +3583,7 @@ function sortTrxTable(colIdx, isNum) {
         return asc ? va.localeCompare(vb, 'id') : vb.localeCompare(va, 'id');
     });
     rows.forEach((r, i) => {
-        if (r.cells[0]) r.cells[0].textContent = i + 1;
+        if (r.cells[1]) r.cells[1].textContent = i + 1;
         tb.appendChild(r);
     });
 }

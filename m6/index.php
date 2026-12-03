@@ -1375,6 +1375,11 @@ try {
                             <option value="low">Nominal Terkecil</option>
                         </select>
                     </div>
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                        <input type="date" id="mobTglDari" class="ios-input form-control-sm py-1 px-2 flex-grow-1" style="font-size:11.5px; border-radius:9px;" onchange="filterMobByDate()" aria-label="Dari Tanggal">
+                        <input type="date" id="mobTglSampai" class="ios-input form-control-sm py-1 px-2 flex-grow-1" style="font-size:11.5px; border-radius:9px;" onchange="filterMobByDate()" aria-label="Sampai Tanggal">
+                        <button type="button" id="mobResetDateBtn" class="btn btn-sm btn-ios-secondary py-1 px-2 d-none" style="border-radius:9px;" onclick="document.getElementById('mobTglDari').value=''; document.getElementById('mobTglSampai').value=''; filterMobByDate();">&times;</button>
+                    </div>
                 </div>
 
                 <div class="ios-card-group mb-4 d-print-none" id="laporanMutasiList">
@@ -2630,6 +2635,19 @@ try {
             if (mode !== 'default') items.forEach(el => list.appendChild(el));
         };
 
+        window.filterMobByDate = function() {
+            const dari = document.getElementById('mobTglDari')?.value || '';
+            const sampai = document.getElementById('mobTglSampai')?.value || '';
+            const rst = document.getElementById('mobResetDateBtn');
+            if (rst) rst.classList.toggle('d-none', !dari && !sampai);
+            if (typeof filterMobileLaporan === 'function') filterMobileLaporan();
+            document.querySelectorAll('#laporanMutasiList .laporan-mutasi-item').forEach(el => {
+                const dt = el.getAttribute('data-tanggal') || '';
+                if (dt && ((dari && dt < dari) || (sampai && dt > sampai))) {
+                    el.style.display = 'none';
+                }
+            });
+        };
         window.duplicateMobTrx = function(trx) {
             if (!trx) return;
             const jEl = document.getElementById('inputJudul');
