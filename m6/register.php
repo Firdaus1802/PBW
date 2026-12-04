@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.06) 0%, rgba(9, 10, 15, 0) 70%), #090A0F;
+            background: linear-gradient(145deg, #05070B 0%, #0F172A 55%, #1E293B 100%);
             color: #F8FAFC;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
             overflow: hidden;
@@ -106,27 +106,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
             padding: 24px;
         }
         [data-theme="light"] body, [data-bs-theme="light"] body {
-            background: radial-gradient(circle at 50% 32%, rgba(0, 0, 0, 0.04) 0%, rgba(248, 250, 252, 0) 70%), #F8FAFC;
+            background: linear-gradient(145deg, #CBD5E1 0%, #E2E8F0 50%, #F1F5F9 100%);
             color: #0F172A;
         }
         .auth-vault-card {
-            background: rgba(18, 20, 28, 0.88);
-            backdrop-filter: blur(36px);
-            -webkit-backdrop-filter: blur(36px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.56);
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 28px;
             padding: 40px 28px;
             text-align: center;
             max-width: 380px;
             width: 100%;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.2);
             animation: authCardScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
             position: relative;
+            z-index: 1;
         }
         [data-theme="light"] .auth-vault-card, [data-bs-theme="light"] .auth-vault-card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 24px 50px rgba(100, 116, 139, 0.16), inset 0 1px 1px #FFFFFF;
+            background: rgba(255, 255, 255, 0.52);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 28px 64px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
         }
         .apple-wallet-showcase {
             position: relative;
@@ -407,25 +408,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
                 </defs>
                 <ellipse cx="60" cy="72" rx="46" ry="16" fill="rgba(255,255,255,0.05)"/>
                 <g class="aw-wallet-back-group">
-                    <rect x="18" y="38" width="84" height="60" rx="16" fill="url(#awLeatherBackReg)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-                    <rect x="22" y="42" width="76" height="52" rx="12" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
+                    <rect x="18" y="38" width="84" height="58" rx="10" fill="url(#awLeatherBackReg)" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+                    <rect x="22" y="42" width="76" height="50" rx="7" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 3"/>
                 </g>
                 <g class="aw-money-item" filter="url(#billShadowReg)">
-                    <rect x="30" y="10" width="60" height="38" rx="7" fill="url(#awCardGradReg)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                    <rect x="37" y="18" width="10" height="8" rx="2" fill="url(#awGoldChipReg)" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
-                    <text x="76" y="25" font-family="-apple-system, SF Pro Text, sans-serif" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.5">RP</text>
-                    <circle cx="76" cy="22" r="7" stroke="#64748B" stroke-width="0.8" fill="none" opacity="0.6"/>
-                    <line x1="37" y1="31" x2="52" y2="31" stroke="#64748B" stroke-width="1" stroke-linecap="round"/>
-                    <line x1="37" y1="34" x2="47" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
-                    <line x1="70" y1="34" x2="82" y2="34" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
+                    <rect x="30" y="10" width="60" height="38" rx="7" fill="url(#awCardGradReg)" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+                    <rect x="37" y="18" width="10" height="7.5" rx="2" fill="#CBD5E1" stroke="rgba(15,23,42,0.18)" stroke-width="0.6"/>
+                    <text x="77" y="24" font-family="-apple-system, SF Pro Text, sans-serif" font-size="6.5" font-weight="700" fill="#0F172A" text-anchor="end" opacity="0.7">DompetKu</text>
+                    <line x1="37" y1="31" x2="54" y2="31" stroke="#475569" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="37" y1="35" x2="48" y2="35" stroke="#94A3B8" stroke-width="1" stroke-linecap="round"/>
                     <rect class="aw-card-shimmer" x="30" y="10" width="60" height="38" rx="7" fill="url(#shimmerBeamReg)" opacity="0.45"/>
                 </g>
                 <g class="aw-wallet-front-group">
-                    <path d="M18 56 C18 50 24 50 32 50 L46 50 C50 50 54 55 60 55 C66 55 70 50 74 50 L88 50 C96 50 102 50 102 56 L102 82 C102 91 93 98 84 98 L36 98 C27 98 18 91 18 82 Z" fill="url(#awLeatherFrontReg)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
-                    <path d="M22 60 L44 60 C49 60 53 64 60 64 C67 64 71 60 76 60 L98 60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
-                    <rect class="aw-clasp" x="51" y="47" width="18" height="10" rx="5" fill="url(#awPlatinumClaspReg)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-                    <circle cx="60" cy="52" r="2" fill="#0F172A"/>
-                    <circle class="aw-clasp-gleam" cx="54" cy="50" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+                    <rect x="18" y="52" width="84" height="46" rx="10" fill="url(#awLeatherFrontReg)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+                    <rect x="22" y="56" width="76" height="38" rx="7" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 3"/>
+                    <line x1="26" y1="60" x2="94" y2="60" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                    <text x="27" y="88" font-family="-apple-system, SF Pro Text, sans-serif" font-size="6" font-weight="700" fill="rgba(255,255,255,0.45)" letter-spacing="0.8">DOMPETKU</text>
+                    <text x="93" y="88" font-family="-apple-system, SF Pro Text, sans-serif" font-size="5" font-weight="600" fill="rgba(255,255,255,0.28)" text-anchor="end" letter-spacing="0.5">LEATHER</text>
                 </g>
             </svg>
         </div>
@@ -451,15 +450,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         const p1 = document.getElementById('inputPassword');
         const p2 = document.getElementById('inputConfirmPassword');
         const sTxt = document.getElementById('pwStrengthText');
+        const sBars = document.querySelectorAll('#pwStrengthBars span');
         const mTxt = document.getElementById('pwMatchText');
         if (p1 && sTxt) {
             p1.addEventListener('input', () => {
                 const v = p1.value;
-                if (!v) { sTxt.textContent = ''; return; }
+                if (!v) {
+                    sTxt.textContent = '';
+                    sBars.forEach(b => b.style.background = 'rgba(148,163,184,0.25)');
+                    return;
+                }
                 let score = 0;
                 if (v.length >= 6) score++;
                 if (v.length >= 10) score++;
                 if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+                const activeColor = score <= 1 ? '#DC2626' : (score === 2 ? '#D97706' : '#059669');
+                const activeCount = score <= 1 ? 1 : (score === 2 ? 2 : 3);
+                sBars.forEach((b, idx) => {
+                    b.style.background = idx < activeCount ? activeColor : 'rgba(148,163,184,0.25)';
+                });
                 if (score <= 1) { sTxt.textContent = 'Kekuatan: Lemah'; sTxt.style.color = '#DC2626'; }
                 else if (score === 2) { sTxt.textContent = 'Kekuatan: Sedang'; sTxt.style.color = '#D97706'; }
                 else { sTxt.textContent = 'Kekuatan: Kuat'; sTxt.style.color = '#059669'; }
@@ -842,6 +851,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
                             <i class="bi bi-eye" id="toggleEyeIcon1"></i>
                         </button>
                     </div>
+                    <div class="d-flex gap-1 mt-2" id="pwStrengthBars" aria-hidden="true">
+                        <span class="flex-fill rounded-pill" style="height: 4px; background: rgba(148,163,184,0.25); transition: background-color 0.2s ease;"></span>
+                        <span class="flex-fill rounded-pill" style="height: 4px; background: rgba(148,163,184,0.25); transition: background-color 0.2s ease;"></span>
+                        <span class="flex-fill rounded-pill" style="height: 4px; background: rgba(148,163,184,0.25); transition: background-color 0.2s ease;"></span>
+                    </div>
                     <small id="pwStrengthText" class="d-block mt-1" style="font-size: 11px; color: var(--auth-text-muted);"></small>
                 </div>
 
@@ -917,15 +931,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_csrf_token()) {
         const p1 = document.getElementById('inputPassword');
         const p2 = document.getElementById('inputConfirmPassword');
         const sTxt = document.getElementById('pwStrengthText');
+        const sBars = document.querySelectorAll('#pwStrengthBars span');
         const mTxt = document.getElementById('pwMatchText');
         if (p1 && sTxt) {
             p1.addEventListener('input', () => {
                 const v = p1.value;
-                if (!v) { sTxt.textContent = ''; return; }
+                if (!v) {
+                    sTxt.textContent = '';
+                    sBars.forEach(b => b.style.background = 'rgba(148,163,184,0.25)');
+                    return;
+                }
                 let score = 0;
                 if (v.length >= 6) score++;
                 if (v.length >= 10) score++;
                 if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+                const activeColor = score <= 1 ? '#DC2626' : (score === 2 ? '#D97706' : '#059669');
+                const activeCount = score <= 1 ? 1 : (score === 2 ? 2 : 3);
+                sBars.forEach((b, idx) => {
+                    b.style.background = idx < activeCount ? activeColor : 'rgba(148,163,184,0.25)';
+                });
                 if (score <= 1) { sTxt.textContent = 'Kekuatan: Lemah'; sTxt.style.color = '#DC2626'; }
                 else if (score === 2) { sTxt.textContent = 'Kekuatan: Sedang'; sTxt.style.color = '#D97706'; }
                 else { sTxt.textContent = 'Kekuatan: Kuat'; sTxt.style.color = '#059669'; }
