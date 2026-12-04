@@ -1383,20 +1383,8 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                             <!-- Ground Contact Shadow -->
                             <div style="position: absolute; bottom: -8px; width: 96px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.45) 0%, transparent 72%); filter: blur(5px); pointer-events: none; transform: translateZ(-4px);"></div>
 
-                            <!-- Back Hair / Taper Fade Base (Z: 12px) -->
-                            <svg viewBox="0 0 100 72" width="84" height="60" style="position: absolute; top: 8px; left: 20px; z-index: 2; transform: translateZ(12px); pointer-events: none; overflow: visible;">
-                                <defs>
-                                    <linearGradient id="hairFadeBase" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#334155"/>
-                                        <stop offset="55%" stop-color="#0F172A"/>
-                                        <stop offset="100%" stop-color="#020617"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M16 32 C12 20 22 6 50 6 C78 6 88 20 84 32 L82 48 C79 44 76 34 74 28 C64 22 36 22 26 28 C24 34 21 44 18 48 Z" fill="url(#hairFadeBase)"/>
-                            </svg>
-
                             <!-- 4D Sculpted Head + Ears (Z: 18px) -->
-                            <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transform: translateZ(18px); margin-top: 22px;">
+                            <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transform: translateZ(18px); margin-top: 26px;">
                                 <!-- Left 3D Ear -->
                                 <div style="width: 11px; height: 19px; border-radius: 9px 2px 2px 9px; background: radial-gradient(circle at 35% 35%, #F8D1B5 0%, #DF9E74 65%, #B8734B 100%); box-shadow: inset 2px 2px 4px rgba(255,255,255,0.35), inset -2px -2px 4px rgba(120,53,15,0.35), -2px 4px 8px rgba(0,0,0,0.22); margin-right: -4px; transform: translateZ(-4px); display: flex; align-items: center; justify-content: center;">
                                     <div style="width: 4.5px; height: 9px; border-radius: 4px; background: rgba(140, 74, 47, 0.35);"></div>
@@ -1458,12 +1446,12 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                 </div>
                             </div>
 
-                            <!-- 4D Textured Comma / Layered Hair Crown (Z: 28px - overlaps forehead with real volume) -->
-                            <svg viewBox="0 0 100 56" width="90" height="50" style="position: absolute; top: 4px; left: 17px; z-index: 5; transform: translateZ(28px); filter: drop-shadow(0 8px 12px rgba(0,0,0,0.42)); pointer-events: none; overflow: visible;">
+                            <!-- 4D Textured Modern Crop / Comma Hair (Z: 28px - hugs temples & dips onto forehead) -->
+                            <svg viewBox="0 0 100 80" width="78" height="64" style="position: absolute; top: 15px; left: 23px; z-index: 5; transform: translateZ(28px); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.38)); pointer-events: none; overflow: visible;">
                                 <defs>
-                                    <radialGradient id="hairLockMain" cx="35%" cy="22%" r="78%">
+                                    <radialGradient id="hairLockMain" cx="35%" cy="20%" r="80%">
                                         <stop offset="0%" stop-color="#64748B"/>
-                                        <stop offset="32%" stop-color="#334155"/>
+                                        <stop offset="30%" stop-color="#334155"/>
                                         <stop offset="72%" stop-color="#0F172A"/>
                                         <stop offset="100%" stop-color="#020617"/>
                                     </radialGradient>
@@ -1473,15 +1461,21 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                                     </linearGradient>
                                     <linearGradient id="hairSheen" x1="0%" y1="0%" x2="100%" y2="0%">
                                         <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                                        <stop offset="45%" stop-color="rgba(255,255,255,0.38)"/>
+                                        <stop offset="50%" stop-color="rgba(255,255,255,0.34)"/>
                                         <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
                                     </linearGradient>
                                 </defs>
-                                <path d="M16 32 C12 16 24 4 46 3 C66 2 84 12 85 28 C86 35 83 41 79 44 C76 34 72 26 62 22 C48 16 30 22 18 35 Z" fill="url(#hairLockShadow)"/>
-                                <path d="M18 36 C16 18 28 6 48 6 C65 6 78 14 82 26 C73 20 62 19 52 24 C42 29 36 37 26 39 C21 40 19 38 18 36 Z" fill="url(#hairLockMain)"/>
-                                <path d="M52 10 C68 10 81 18 82 32 C82 37 78 40 73 37 C70 34 68 27 58 24 C50 22 46 14 52 10 Z" fill="url(#hairLockMain)"/>
-                                <path d="M22 25 C28 16 40 13 48 16 C40 20 34 28 25 32 C21 34 20 29 22 25 Z" fill="url(#hairLockMain)"/>
-                                <path d="M27 14 C38 8 56 8 68 15 C56 12 40 13 27 14 Z" fill="url(#hairSheen)"/>
+                                <!-- Tapered Sideburns & Crown Base -->
+                                <path d="M12 62 C9 44 10 22 24 12 C38 3 64 3 77 13 C90 23 91 44 88 62 C85 57 83 45 81 36 C74 28 62 25 50 25 C38 25 26 28 19 36 C17 45 15 57 12 62 Z" fill="url(#hairLockShadow)"/>
+                                <!-- Main Textured Top Volume -->
+                                <path d="M14 40 C13 20 28 7 50 7 C72 7 87 20 86 40 C80 33 70 29 58 30 C44 31 28 33 14 40 Z" fill="url(#hairLockMain)"/>
+                                <!-- Layered Bangs Dipping onto Forehead -->
+                                <path d="M18 33 C25 26 35 28 38 43 C32 41 25 38 18 44 Z" fill="url(#hairLockMain)"/>
+                                <path d="M35 27 C46 25 55 31 54 47 C47 43 40 41 34 45 Z" fill="url(#hairLockMain)"/>
+                                <path d="M51 26 C64 25 74 31 73 46 C66 42 58 41 52 45 Z" fill="url(#hairLockMain)"/>
+                                <path d="M68 29 C77 29 84 35 83 47 C78 43 73 41 68 43 Z" fill="url(#hairLockMain)"/>
+                                <!-- Soft Specular Hair Sheen -->
+                                <path d="M26 16 C38 10 60 10 74 17 C60 14 40 14 26 16 Z" fill="url(#hairSheen)"/>
                             </svg>
 
                             <!-- 3D Neck with Chin Ambient Occlusion (Z: 14px) -->
