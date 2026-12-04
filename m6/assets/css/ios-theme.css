@@ -42,9 +42,9 @@
   --boss-radius-lg: 18px;
   --boss-radius-xl: 22px;
 
-  --ios-nav-bg: rgba(255, 255, 255, 0.94);
-  --ios-tab-bg: rgba(255, 255, 255, 0.96);
-  --ios-tab-border: #E2E8F0;
+  --ios-nav-bg: rgba(255, 255, 255, 0.72);
+  --ios-tab-bg: rgba(255, 255, 255, 0.76);
+  --ios-tab-border: rgba(255, 255, 255, 0.82);
   --ios-btn-circle-bg: #F1F5F9;
   --ios-btn-circle-border: #E2E8F0;
   --ios-btn-circle-color: #1E293B;
@@ -97,9 +97,9 @@
   --boss-dropdown-bg: #1E293B;
   --boss-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 
-  --ios-nav-bg: rgba(17, 24, 39, 0.92);
-  --ios-tab-bg: rgba(17, 24, 39, 0.95);
-  --ios-tab-border: rgba(148, 163, 184, 0.14);
+  --ios-nav-bg: rgba(15, 23, 42, 0.72);
+  --ios-tab-bg: rgba(15, 23, 42, 0.76);
+  --ios-tab-border: rgba(255, 255, 255, 0.14);
   --ios-btn-circle-bg: #1E293B;
   --ios-btn-circle-border: rgba(148, 163, 184, 0.18);
   --ios-btn-circle-color: #F8FAFC;
@@ -155,8 +155,39 @@ body {
 .ios-app-shell {
   width: 100%;
   min-height: 100vh;
-  background-color: var(--boss-bg);
+  background: linear-gradient(155deg, #CBD5E1 0%, #E2E8F0 45%, #F1F5F9 100%);
   position: relative;
+  overflow-x: hidden;
+}
+
+[data-theme="dark"] .ios-app-shell,
+[data-bs-theme="dark"] .ios-app-shell {
+  background: linear-gradient(155deg, #05070B 0%, #0F172A 55%, #1E293B 100%);
+}
+
+.ios-app-shell::before,
+.ios-app-shell::after {
+  content: '';
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.ios-app-shell::before {
+  top: -80px;
+  left: -70px;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.5), transparent 70%);
+}
+
+.ios-app-shell::after {
+  bottom: 40px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(100, 116, 139, 0.4), transparent 70%);
 }
 
 .ios-main-content {
@@ -165,6 +196,8 @@ body {
   margin: 0 auto;
   padding: 14px 14px calc(95px + max(env(safe-area-inset-bottom, 16px), 16px)) 14px;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
 .ios-navbar .container-xl {
@@ -513,19 +546,37 @@ body {
 }
 
 .ios-card {
-  background-color: var(--boss-card);
-  border-radius: 20px;
-  border: 1px solid var(--boss-neu-border);
-  box-shadow: var(--boss-neu-shadow);
+  background-color: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+[data-theme="dark"] .ios-card,
+[data-bs-theme="dark"] .ios-card {
+  background-color: rgba(15, 23, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
 .ios-card-group {
-  background-color: var(--boss-card);
-  border-radius: 20px;
-  border: 1px solid var(--boss-neu-border);
-  box-shadow: var(--boss-neu-shadow);
+  background-color: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: visible !important;
+}
+
+[data-theme="dark"] .ios-card-group,
+[data-bs-theme="dark"] .ios-card-group {
+  background-color: rgba(15, 23, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .ios-card-group > .ios-list-row:first-child {
