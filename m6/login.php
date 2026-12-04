@@ -565,345 +565,6 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             window.location.replace("<?= $target_url ?>");
         }, 2100);
     </script>
-    <script>
-    (function() {
-        const showcase = document.getElementById('authShowcase');
-        const scene = document.getElementById('scene3d');
-        const coin = document.getElementById('coin3d');
-        const wallet = document.getElementById('wallet3d');
-        const atm = document.getElementById('atmCard3d');
-        const glare = document.getElementById('cardGlare');
-        if (!showcase || !scene || !coin || !wallet || !atm) return;
-
-        let cardPopped = false;
-        let activeBillValue = 100000;
-        window.setBillAmount = function(val, grad, label, btnEl) {
-            activeBillValue = val;
-            document.querySelectorAll('.bill-opt-btn').forEach(b => { b.style.background = 'transparent'; b.style.fontWeight = '600'; });
-            if (btnEl) { btnEl.style.background = 'rgba(255,255,255,0.2)'; btnEl.style.fontWeight = '700'; }
-            coin.style.background = grad;
-            const spans = coin.querySelectorAll('span');
-            if (spans[1]) spans[1].textContent = label;
-            cardPopped = false;
-            coin.style.opacity = '1';
-            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
-            atm.style.opacity = '0';
-            atm.classList.remove('popped');
-            setIslandState(false, 'DompetKu Siap');
-            wallet.style.width = '146px';
-            wallet.style.height = '74px';
-            const wBack = document.getElementById('walletBackLayer');
-            if (wBack) { wBack.style.opacity = '0'; wBack.style.width = '146px'; wBack.style.height = '74px'; }
-        };
-        showcase.addEventListener('mousemove', (e) => {
-            const rect = scene.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rotY = Math.max(-14, Math.min(14, ((x - rect.width / 2) / (rect.width / 2)) * 12));
-            const rotX = Math.max(-10, Math.min(10, -((y - rect.height / 2) / (rect.height / 2)) * 10));
-            scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-
-            const cx = Math.max(-105, Math.min(105, x - rect.width / 2));
-            const cy = Math.max(-10, Math.min(130, y - 32));
-            const armSvgPath = document.getElementById('lgDynamicArmPath');
-            if (!cardPopped) {
-                coin.style.transform = `translate3d(${cx}px, ${cy}px, 42px) rotate(-6deg)`;
-                if (armSvgPath) {
-                    const hx = Math.max(108, 142 + cx);
-                    const hy = 34 + cy;
-                    const qx = Math.max(118, (92 + hx) / 2 + 22);
-                    const qy = Math.max(hy + 26, 178);
-                    armSvgPath.setAttribute('d', `M92 182 Q${qx} ${qy} ${hx} ${hy}`);
-                    armSvgPath.style.opacity = '1';
-                }
-            }
-
-            const wRect = wallet.getBoundingClientRect();
-            const nearWallet = (e.clientX >= wRect.left && e.clientX <= wRect.right && e.clientY >= wRect.top - 15 && e.clientY <= wRect.bottom);
-            if (nearWallet && !cardPopped) {
-                cardPopped = true;
-                coin.style.opacity = '0';
-                coin.style.transform = `translate3d(0px, 115px, 10px) scale(0.5)`;
-                if (armSvgPath) armSvgPath.style.opacity = '0';
-                wallet.style.width = '196px';
-                wallet.style.height = '96px';
-                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
-                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
-                const wBack = document.getElementById('walletBackLayer');
-                if (wBack) {
-                    wBack.style.width = '196px';
-                    wBack.style.height = '96px';
-                    wBack.style.opacity = '1';
-                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
-                }
-                atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
-                atm.classList.add('popped');
-                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
-                const wr = document.getElementById('walletRipple');
-                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
-                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
-                const guyEl = document.getElementById('guy3d');
-                if (guyEl) {
-                    guyEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
-                    guyEl.style.transform = 'translateZ(26px) translateY(-6px)';
-                    setTimeout(() => { guyEl.style.transform = 'translateZ(26px) translateY(0px)'; }, 260);
-                }
-                const amtEl = document.getElementById('atmAmountText');
-                if (amtEl) {
-                    let cur = 0;
-                    const stepSize = Math.ceil(activeBillValue / 14);
-                    const step = () => {
-                        cur = Math.min(activeBillValue, cur + stepSize);
-                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < activeBillValue) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                }
-                const gm = document.getElementById('guyMouth3d');
-                if (gm) {
-                    gm.style.height = '10px';
-                    gm.style.background = '#FFFFFF';
-                    gm.style.border = '1.5px solid #7F1D1D';
-                    gm.style.borderRadius = '2px 2px 12px 12px';
-                }
-            }
-
-            if (glare && cardPopped) {
-                const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
-                const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
-                glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
-            }
-        });
-
-        const pwInput = document.getElementById('inputPassword');
-        const userInput = document.querySelector('input[name="username"]');
-        const guyEl2 = document.getElementById('guy3d');
-        const glassesEl = document.getElementById('guySunglasses');
-        const eyeBtn = document.querySelector('.auth-eye-btn');
-        const pL = document.getElementById('pupilLeft');
-        const pR = document.getElementById('pupilRight');
-        function setPupils(px, py) {
-            if (pL) pL.style.transform = `translate(${px}px, ${py}px)`;
-            if (pR) pR.style.transform = `translate(${px}px, ${py}px)`;
-        }
-        function updatePrivacyPeek() {
-            if (!pwInput || !guyEl2) return;
-            const isShown = pwInput.type === 'text';
-            const isFocused = document.activeElement === pwInput;
-            guyEl2.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
-            const eyesUnder = document.getElementById('guyEyesUnder');
-            if (isShown || isFocused) {
-                if (glassesEl) glassesEl.style.transform = 'translateY(-15px) rotate(6deg)';
-                if (eyesUnder) eyesUnder.style.opacity = '1';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(14deg) scale(1)';
-                setPupils(2, 0.5);
-            } else {
-                if (glassesEl) glassesEl.style.transform = 'translateY(0px) rotate(0deg)';
-                if (eyesUnder) eyesUnder.style.opacity = '0';
-                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg) scale(1)';
-                setPupils(0, 0);
-            }
-        }
-        if (pwInput && guyEl2) {
-            pwInput.addEventListener('focus', updatePrivacyPeek);
-            pwInput.addEventListener('blur', () => {
-                setTimeout(updatePrivacyPeek, 120);
-                const ch = document.getElementById('capsLockHint');
-                if (ch) ch.classList.add('d-none');
-            });
-            pwInput.addEventListener('keyup', (e) => {
-                const ch = document.getElementById('capsLockHint');
-                if (ch && e.getModifierState) {
-                    ch.classList.toggle('d-none', !e.getModifierState('CapsLock'));
-                }
-            });
-        }
-        if (eyeBtn) {
-            eyeBtn.addEventListener('click', () => setTimeout(updatePrivacyPeek, 20));
-        }
-        if (userInput && guyEl2) {
-            userInput.addEventListener('input', () => {
-                const len = Math.min(20, userInput.value.length);
-                guyEl2.style.transform = `translateZ(26px) rotateY(${-8 + len * 0.4}deg)`;
-                setPupils(-1.5 + (len * 0.1), 0.5);
-            });
-            userInput.addEventListener('blur', () => {
-                guyEl2.style.transform = 'translateZ(26px) rotateY(0deg)';
-                setPupils(0, 0);
-            });
-        }
-        document.addEventListener('mousemove', (e) => {
-            if (!guyEl2 || document.activeElement === pwInput) return;
-            const r = guyEl2.getBoundingClientRect();
-            const dx = Math.max(-2.2, Math.min(2.2, (e.clientX - (r.left + r.width / 2)) / 80));
-            const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top + 45)) / 80));
-            setPupils(dx, dy);
-        });
-
-        wallet.style.cursor = 'pointer';
-        wallet.title = 'Klik dompet untuk ulangi animasi';
-        wallet.addEventListener('click', (ev) => {
-            if (!cardPopped) return;
-            ev.stopPropagation();
-            cardPopped = false;
-            coin.style.opacity = '1';
-            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
-            const armSvgPath = document.getElementById('lgDynamicArmPath');
-            if (armSvgPath) {
-                armSvgPath.setAttribute('d', 'M92 182 Q132 154 145 58');
-                armSvgPath.style.opacity = '1';
-            }
-            atm.style.opacity = '0';
-            atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
-            atm.classList.remove('popped');
-            wallet.style.width = '146px';
-            wallet.style.height = '74px';
-            const wBack = document.getElementById('walletBackLayer');
-            if (wBack) {
-                wBack.style.opacity = '0';
-                wBack.style.width = '146px';
-                wBack.style.height = '74px';
-                wBack.style.transform = 'translateY(0px) translateZ(8px)';
-            }
-            const gm = document.getElementById('guyMouth3d');
-            if (gm) {
-                gm.style.height = '7px';
-                gm.style.background = 'transparent';
-                gm.style.border = 'none';
-                gm.style.borderBottom = '2.8px solid #8C4A2F';
-                gm.style.borderRadius = '0 0 12px 12px';
-            }
-            setIslandState(false, 'DompetKu Siap');
-        });
-
-        showcase.addEventListener('click', () => {
-            if (!cardPopped) {
-                cardPopped = true;
-                coin.style.opacity = '0';
-                coin.style.transform = 'translate3d(0px, 115px, 10px) scale(0.5)';
-                wallet.style.width = '196px';
-                wallet.style.height = '96px';
-                wallet.style.transform = 'translateZ(26px) scale(1.04, 0.96)';
-                setTimeout(() => { wallet.style.transform = 'translateZ(26px) scale(1)'; }, 180);
-                const wBack = document.getElementById('walletBackLayer');
-                if (wBack) {
-                    wBack.style.width = '196px';
-                    wBack.style.height = '96px';
-                    wBack.style.opacity = '1';
-                    wBack.style.transform = 'translateY(-14px) translateZ(8px)';
-                }
-                atm.style.opacity = '1';
-                atm.style.transform = 'translateY(-54px) scale(1) translateZ(16px)';
-                atm.classList.add('popped');
-                setIslandState(true, '+ Rp ' + activeBillValue.toLocaleString('id-ID') + ' Masuk');
-                const wr = document.getElementById('walletRipple');
-                if (wr) { wr.classList.remove('active'); void wr.offsetWidth; wr.classList.add('active'); }
-                document.querySelectorAll('.spark-dot').forEach(s => { s.classList.remove('active'); void s.offsetWidth; s.classList.add('active'); });
-                document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(84px) skewX(-22deg)'; });
-                const gm = document.getElementById('guyMouth3d');
-                if (gm) {
-                    gm.style.height = '10px';
-                    gm.style.background = '#FFFFFF';
-                    gm.style.border = '1.5px solid #7F1D1D';
-                    gm.style.borderRadius = '2px 2px 12px 12px';
-                }
-                const amtEl = document.getElementById('atmAmountText');
-                if (amtEl) {
-                    let cur = 0;
-                    const stepSize = Math.ceil(activeBillValue / 14);
-                    const step = () => {
-                        cur = Math.min(activeBillValue, cur + stepSize);
-                        amtEl.textContent = '+ Rp ' + cur.toLocaleString('id-ID');
-                        if (cur < activeBillValue) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                }
-            }
-        });
-
-        const atmAmtEl = document.getElementById('atmAmountText');
-        let balanceMasked = false;
-        if (atm) {
-            atm.style.pointerEvents = 'auto';
-            atm.style.cursor = 'pointer';
-            atm.title = 'Klik untuk sembunyikan/tampilkan nominal';
-            atm.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                balanceMasked = !balanceMasked;
-                if (atmAmtEl) {
-                    atmAmtEl.textContent = balanceMasked ? '+ Rp •••••••' : '+ Rp ' + activeBillValue.toLocaleString('id-ID');
-                }
-            });
-        }
-
-        function setIslandState(active, text) {
-            const isl = document.getElementById('statusIsland');
-            const dot = document.getElementById('islandDot');
-            const txt = document.getElementById('islandText');
-            if (isl) isl.classList.toggle('active', active);
-            if (dot) dot.style.background = active ? '#FACC15' : '#94A3B8';
-            if (txt) txt.textContent = text;
-        }
-
-        const loginFormEl = document.querySelector('form[action*="login.php"], form');
-        if (userInput) {
-            const savedUser = localStorage.getItem('dompetku_last_user');
-            if (savedUser && !userInput.value) userInput.value = savedUser;
-            userInput.addEventListener('keydown', (ev) => {
-                if (ev.key === 'Enter' && pwInput) {
-                    ev.preventDefault();
-                    pwInput.focus();
-                }
-            });
-        }
-        if (loginFormEl) {
-            loginFormEl.addEventListener('submit', () => {
-                if (userInput && userInput.value.trim()) {
-                    localStorage.setItem('dompetku_last_user', userInput.value.trim());
-                }
-            });
-        }
-
-        showcase.addEventListener('mouseleave', () => {
-            scene.style.transform = 'rotateY(0deg) rotateX(0deg)';
-            cardPopped = false;
-            coin.style.opacity = '1';
-            coin.style.transform = 'translate3d(0px, 0px, 42px) rotate(-6deg)';
-            atm.style.opacity = '0';
-            atm.style.transform = 'translateY(32px) scale(0.82) translateZ(14px)';
-            atm.classList.remove('popped');
-            setIslandState(false, 'DompetKu Siap');
-            document.querySelectorAll('.spark-dot').forEach(s => s.classList.remove('active'));
-            const amtEl = document.getElementById('atmAmountText');
-            if (amtEl) amtEl.textContent = '+ Rp 0';
-            wallet.style.width = '146px';
-            wallet.style.height = '74px';
-            const wBack = document.getElementById('walletBackLayer');
-            if (wBack) {
-                wBack.style.width = '146px';
-                wBack.style.height = '74px';
-                wBack.style.opacity = '0';
-                wBack.style.transform = 'translateY(0px) translateZ(8px)';
-            }
-            const armSvgPath = document.getElementById('lgDynamicArmPath');
-            if (armSvgPath) {
-                armSvgPath.setAttribute('d', 'M92 184 Q122 140 145 58');
-                armSvgPath.style.opacity = '1';
-            }
-            document.querySelectorAll('.guy-glint').forEach(g => { g.style.transform = 'translateX(0px) skewX(-22deg)'; });
-            const gm = document.getElementById('guyMouth3d');
-            if (gm) {
-                gm.style.height = '6px';
-                gm.style.background = 'transparent';
-                gm.style.border = 'none';
-                gm.style.borderBottom = '2.5px solid #8C4A2F';
-                gm.style.borderRadius = '0 0 12px 12px';
-            }
-        });
-    })();
-    </script>
 </body>
 </html>
 <?php
@@ -2083,6 +1744,23 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 rp1.addEventListener('input', checkResetMatch);
                 rp2.addEventListener('input', checkResetMatch);
             }
+            const resetModal = document.getElementById('modalLupaPassword');
+            if (resetModal) {
+                resetModal.addEventListener('shown.bs.modal', () => {
+                    const uInp = resetModal.querySelector('input[name="reset_username"]');
+                    if (uInp) uInp.focus();
+                });
+                const resetForm = resetModal.querySelector('form');
+                if (resetForm) {
+                    resetForm.addEventListener('submit', () => {
+                        const submitBtn = resetForm.querySelector('button[type="submit"]');
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memproses...';
+                        }
+                    });
+                }
+            }
         })();
         function togglePassVisibility() {
             const passInput = document.getElementById('inputPassword');
@@ -2140,10 +1818,10 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             const wBack = document.getElementById('walletBackLayer');
             if (wBack) { wBack.style.opacity = '0'; wBack.style.width = '146px'; wBack.style.height = '74px'; }
         };
-        showcase.addEventListener('mousemove', (e) => {
+        function handleShowcaseMove(clientX, clientY) {
             const rect = scene.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
             const rotY = Math.max(-14, Math.min(14, ((x - rect.width / 2) / (rect.width / 2)) * 12));
             const rotX = Math.max(-10, Math.min(10, -((y - rect.height / 2) / (rect.height / 2)) * 10));
             scene.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
@@ -2164,7 +1842,7 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
             }
 
             const wRect = wallet.getBoundingClientRect();
-            const nearWallet = (e.clientX >= wRect.left && e.clientX <= wRect.right && e.clientY >= wRect.top - 15 && e.clientY <= wRect.bottom);
+            const nearWallet = (clientX >= wRect.left && clientX <= wRect.right && clientY >= wRect.top - 15 && clientY <= wRect.bottom);
             if (nearWallet && !cardPopped) {
                 cardPopped = true;
                 coin.style.opacity = '0';
@@ -2220,7 +1898,13 @@ if ($fails['count'] >= 5 && (time() - $fails['last_time']) < 60) {
                 const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
                 glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.28) 0%, transparent 62%)`;
             }
-        });
+        }
+        showcase.addEventListener('mousemove', (e) => handleShowcaseMove(e.clientX, e.clientY));
+        showcase.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                handleShowcaseMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
 
         const pwInput = document.getElementById('inputPassword');
         const userInput = document.querySelector('input[name="username"]');
